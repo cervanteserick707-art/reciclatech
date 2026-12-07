@@ -255,7 +255,7 @@ export const CENTROS = [  // lista de centros de acopio, con coordenadas, materi
     condiciones: 'Verifica antes de acudir',
     horario: 'No publicado', 
     telefono: '998 839 0976',
-    verificado: null,
+    verificado: '2026-12-07 · llamada telefónica',
     fuente: 'CM y GM.',
     notaInterna: 'Las coordenadas quedan a unos 7.5 km al poniente del centro de Chetumal: confirmar si el predio está dentro de la ciudad. El teléfono tiene lada de Cancún (998).'
   }

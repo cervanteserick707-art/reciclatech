@@ -144,7 +144,7 @@ footer.pie {
     <h1>ReciclaTech — Manual del código</h1>
     <p>Explicación archivo por archivo, con números de línea, decisiones de diseño y pruebas.
     Este documento se genera a partir del código real, así que las líneas coinciden con los archivos.</p>
-    <p style="margin-top:.8rem;font-size:.9rem">Actualizado el 06/12/2026 · Licencia MIT</p>
+    <p style="margin-top:.8rem;font-size:.9rem">Actualizado el 07/12/2026 · Licencia MIT</p>
   </div>
 </header>
 
@@ -162,12 +162,13 @@ footer.pie {
 <li><a href="#sw"><span>9</span> sw.js</a></li>
 <li><a href="#manifest"><span>10</span> manifest.json</a></li>
 <li><a href="#css"><span>11</span> css/base.css</a></li>
-<li><a href="#html"><span>12</span> Las 5 páginas HTML</a></li>
+<li><a href="#html"><span>12</span> Las páginas HTML</a></li>
 <li><a href="#flujo"><span>13</span> Cómo se arma una pantalla, paso a paso</a></li>
 <li><a href="#ejecutar"><span>14</span> Cómo ejecutarlo y cómo publicarlo</a></li>
 <li><a href="#pruebas"><span>15</span> Pruebas realizadas</a></li>
 <li><a href="#limites"><span>16</span> Limitaciones y siguiente etapa</a></li>
-<li><a href="#glosario"><span>17</span> Glosario</a></li></ol>
+<li><a href="#glosario"><span>17</span> Glosario</a></li>
+<li><a href="#ia"><span>18</span> Asistencia de inteligencia artificial</a></li></ol>
   </nav>
 
   <main>
@@ -190,7 +191,7 @@ datos y no pide registro. Todo ocurre en el navegador y los datos viven en un so
   Cada pantalla lee los datos y construye su propio HTML.</div></div>
   <div class="capa"><span class="capa__n">3</span><div><strong>Presentación</strong><br>
   <code>css/base.css</code> con variables, modo oscuro y diseño móvil primero.<br>
-  Las 5 páginas HTML solo aportan estructura y atributos <code>data-*</code>.</div></div>
+  Las páginas HTML solo aportan estructura y atributos <code>data-*</code>.</div></div>
 </div>
 
 <h3>El contrato entre capas: los atributos <code>data-*</code></h3>
@@ -219,16 +220,21 @@ Eso permite cambiar el diseño sin tocar la lógica, y la lógica sin tocar el d
 <tr><td><code>mapa.html</code></td><td>Mapa Leaflet con marcadores por estado</td><td>—</td></tr>
 <tr><td><code>escanear.html</code></td><td>Cámara, captura y confirmación de material</td><td>—</td></tr>
 <tr><td><code>acerca.html</code></td><td>Metodología, fuentes, licencia y límites</td><td>—</td></tr>
-<tr><td><code>css/base.css</code></td><td>Todos los estilos y las variables de color</td><td>Las 5 páginas</td></tr>
+<tr><td><code>css/base.css</code></td><td>Todos los estilos y las variables de color</td><td>Las 6 páginas</td></tr>
 <tr><td><code>js/datos.js</code></td><td>Datos y funciones de dominio (distancia, precios, estados)</td><td>Las 4 pantallas con datos</td></tr>
 <tr><td><code>js/utils.js</code></td><td>Escapado, normalización, validación de coordenadas, evidencia</td><td>directorio, mapa, escanear</td></tr>
-<tr><td><code>js/app.js</code></td><td>Menú móvil, indicador de conexión, año, registro del service worker</td><td>Las 5 páginas</td></tr>
+<tr><td><code>js/app.js</code></td><td>Menú móvil, indicador de conexión, año, registro del service worker</td><td>Las 6 páginas</td></tr>
 <tr><td><code>js/directorio.js</code></td><td>Render del directorio</td><td>directorio.html</td></tr>
 <tr><td><code>js/mapa.js</code></td><td>Render del mapa</td><td>mapa.html</td></tr>
 <tr><td><code>js/escanear.js</code></td><td>Render del escáner</td><td>escanear.html</td></tr>
+<tr><td><code>js/detector.js</code></td><td>IA local: preprocesado, inferencia ONNX y NMS</td><td>escanear-ia.html</td></tr>
+<tr><td><code>js/escanear-ia.js</code></td><td>Escáner con IA + confirmación manual</td><td>escanear-ia.html</td></tr>
+<tr><td><code>modelo/basura.onnx</code></td><td>Modelo YOLOv8n (12.3 MB). Se descarga la primera vez y queda en caché</td><td>—</td></tr>
+<tr><td><code>NOTA_MODELO.md</code></td><td>Ficha técnica del modelo, pruebas y modelos descartados</td><td><a href="nota-modelo.html">nota-modelo.html</a></td></tr>
+<tr><td><code>docs/</code></td><td>Bitácora, nota del modelo y este manual (sin precachear)</td><td>—</td></tr>
 <tr><td><code>js/vendor/leaflet/</code></td><td>Copia local de Leaflet (JS, CSS e imágenes)</td><td>mapa.html</td></tr>
 <tr><td><code>sw.js</code></td><td>Service worker: precarga y modo sin conexión</td><td>Registrado por app.js</td></tr>
-<tr><td><code>manifest.json</code></td><td>Nombre, íconos y modo de instalación de la PWA</td><td>Las 5 páginas</td></tr>
+<tr><td><code>manifest.json</code></td><td>Nombre, íconos y modo de instalación de la PWA</td><td>Las 6 páginas</td></tr>
 </tbody></table>
 
 </section>
@@ -1663,7 +1669,7 @@ amplía para escritorio.</p>
 <span class="ln" id="css-l297">297</span> </pre></details>
 </section>
 <section id="html" class="seccion-manual">
-<h2><span class="num-seccion">12.</span> Las 5 páginas HTML</h2>
+<h2><span class="num-seccion">12.</span> Las páginas HTML</h2>
 
 <p>Las cinco páginas comparten la misma estructura. Cambia el contenido de <code>&lt;main&gt;</code>
 y los ganchos <code>data-*</code>, pero la cabecera, el pie y los scripts son iguales.
@@ -1851,6 +1857,9 @@ PWA se puede instalar. La app funciona sin conexión después de la primera visi
 <thead><tr><th>Prueba</th><th>Resultado</th></tr></thead>
 <tbody>
 <tr><td>Sintaxis de los 6 módulos y del service worker</td><td>Correcta con <code>node --check</code></td></tr>
+<tr><td>Modelo ONNX en el navegador</td><td>Carga e infiere; entrada [1,3,640,640], salida [1,9,8400]</td></tr>
+<tr><td>Detector con imágenes reales</td><td>Acierta en plástico (72 %); en latas, cartón y vidrio responde «no estoy seguro»</td></tr>
+<tr><td>Primera carga de la IA</td><td>~23 MB (12 MB modelo + 11 MB runtime); después queda en caché</td></tr>
 <tr><td>Las 21 rutas de precarga</td><td>Todas responden 200</td></tr>
 <tr><td>Instalación de la PWA en Android</td><td>Ícono en pantalla de inicio, abre sin barra de direcciones</td></tr>
 <tr><td>Apertura en modo avión</td><td>Las 5 pantallas y los 12 centros cargan desde caché</td></tr>
@@ -1872,8 +1881,9 @@ configuración concreta y qué alternativas se evaluaron.
 
 <h3>Lo que la app no hace (y no finge hacer)</h3>
 <ul>
-<li><strong>No clasifica residuos automáticamente.</strong> La persona confirma el material.
-El modelo queda para la etapa estatal, y solo si acierta al menos 16 de 20 fotos nuevas.</li>
+<li><strong>No clasifica todos los materiales.</strong> La beta detecta papel, plástico y metal
+(la clase <code>plastic</code> se mapea a PET); vidrio, cartón, electrónicos y tapas se
+eligen a mano. El modelo es conservador a propósito: si no está seguro, lo dice.</li>
 <li><strong>No conoce precios.</strong> Ninguna fuente los publica; el campo queda en
 <code>null</code> y la interfaz dice “Consultar el precio”.</li>
 <li><strong>No muestra calles sin internet.</strong> Los tiles de OpenStreetMap no se cachean
@@ -1889,6 +1899,7 @@ nuevas, 12 testers durante 14 días.</li>
 <li>Visitar los 3 centros que siguen sin verificar y actualizar su estado.</li>
 <li>Obtener precios por kilogramo directamente de cada centro.</li>
 <li>Integrar el clasificador con umbral de confianza y respaldo manual.</li>
+<li>Ampliar las clases del modelo para cubrir vidrio, cartón y electrónicos.</li>
 <li>Empaquetar con Capacitor si se decide publicar como app nativa.</li>
 </ol>
 
@@ -1911,12 +1922,54 @@ nuevas, 12 testers durante 14 días.</li>
 </tbody></table>
 
 </section>
+<section id="ia" class="seccion-manual">
+<h2><span class="num-seccion">18.</span> Asistencia de inteligencia artificial</h2>
+
+<p>Este proyecto se desarrolló con asistencia de inteligencia artificial. La IA propuso
+código y recomendaciones técnicas que permitieron avanzar el prototipo; el autor definió
+el alcance, recopiló y verificó los datos en campo, probó el funcionamiento sin conexión
+y validó cada cambio antes de integrarlo.</p>
+
+<p>La asistencia se usó en cuatro frentes concretos:</p>
+<ul>
+<li><strong>Revisión de código:</strong> detección de errores de lógica, de accesibilidad
+y de seguridad (por ejemplo, el escapado con <code>esc()</code>).</li>
+<li><strong>Recomendaciones de arquitectura:</strong> separar los datos en
+<code>datos.js</code>, usar módulos ES y elegir Leaflet local en lugar de un mapa
+embebido.</li>
+<li><strong>Documentación:</strong> redacción de esta bitácora y de las explicaciones
+archivo por archivo.</li>
+<li><strong>Depuración:</strong> interpretación de errores del service worker, del caché
+y de la cámara en el teléfono.</li>
+</ul>
+
+<p>Las decisiones que sostienen el proyecto son verificables y no dependen de la IA:
+qué centros entran, cuáles quedan en ámbar, qué se publica como desconocido
+(<code>null</code>) y qué se calla. Esa es la parte que el autor defiende.</p>
+
+<div class="aviso">
+<strong>Documentos relacionados.</strong> La ficha técnica del modelo, sus pruebas de
+aceptación y los modelos descartados están en
+<a href="nota-modelo.html"><code>nota-modelo.html</code></a>. El registro cronológico de
+errores y correcciones está en <a href="bitacora.html"><code>bitacora.html</code></a>.
+</div>
+
+<div class="nota">
+<strong>Alcance de este manual.</strong> Los rangos de líneas corresponden a los archivos
+al 6 de diciembre de 2026. El módulo de IA (<code>detector.js</code>,
+<code>escanear-ia.js</code>) y los estilos del visor se añadieron después y se documentan
+en <code>nota-modelo.html</code> para no desfasar la numeración del resto.
+</div>
+
+</section>
   </main>
 </div>
 
 <footer class="pie">
   ReciclaTech · Chetumal, Quintana Roo · Código abierto con licencia MIT<br>
-  Generado el 06/12/2026 a partir de los archivos del proyecto.
+  Generado el 07/12/2026 a partir de los archivos del proyecto.<br>
+  El desarrollo contó con asistencia de inteligencia artificial; las decisiones y la
+  verificación de datos son del autor.
 </footer>
 
 </body>

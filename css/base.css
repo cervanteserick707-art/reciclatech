@@ -294,3 +294,23 @@ a { color: var(--verde-oscuro) }
   border-radius: 16px; background: #000;
 }
 
+/* --- Detector IA (beta) --- */
+.visor { position: relative; width: 100%; max-width: 520px }
+.visor img {
+  display: block; width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;        /* no recorta: las cajas se ven completas */
+  border-radius: 16px; background: #000;
+}
+.visor canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  border-radius: 16px;
+}
+.ia-estado { min-height: 1.5rem; margin: .5rem 0 0; font-size: .9rem; color: var(--gris) }
+.ia-estado:not([hidden]) { margin: .75rem 0 1.25rem }
+.ia-estado[data-tono="ok"] { color: var(--verde-oscuro); font-weight: 600 }
+.ia-estado[data-tono="alerta"] { color: var(--gris); font-weight: 600 }
+
+

@@ -21,6 +21,7 @@ const estado = {
   posicion: null 
 };
 
+
 function crearFiltros() {
   const opciones = [{ id: 'todos', nombre: 'Todos', icono: '♻' }, ...MATERIALES];
 

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nota del modelo de IA — ReciclaTech</title>
+<style>
+:root {
+  --verde: #0f7a4d; --verde-oscuro: #0a5737; --ambar: #d08a00; --azul: #2a6fb0;
+  --fondo: #fbfdfc; --tinta: #12211c; --gris: #5b6b64;
+  --linea: #dbe5e0; --suave: #eef5f1; --codigo-fondo: #10201a; --codigo-texto: #e8f3ee;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--fondo); color: var(--tinta);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header.portada { background: var(--verde); color: #fff; padding: clamp(2.2rem, 5vw, 3.2rem) 1.25rem; }
+.ancho { max-width: 900px; margin: 0 auto }
+header.portada h1 { margin: 0 0 .4rem; font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.02em }
+header.portada p { margin: 0; opacity: .92; max-width: 65ch }
+main { max-width: 900px; margin: 0 auto; padding: 1rem 1.25rem 4rem }
+h2 { font-size: 1.35rem; margin: 2.5rem 0 .7rem; padding-bottom: .35rem; border-bottom: 2px solid var(--linea); scroll-margin-top: 1rem }
+h3 { font-size: 1.05rem; margin: 1.6rem 0 .4rem; color: var(--verde-oscuro) }
+p, li { max-width: 80ch }
+ul, ol { padding-left: 1.35rem }
+li { margin: .3rem 0 }
+strong { color: var(--verde-oscuro) }
+code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .88em;
+  background: var(--suave); padding: .08rem .35rem; border-radius: 4px; }
+pre { background: var(--codigo-fondo); color: var(--codigo-texto); padding: 1rem;
+  border-radius: 12px; overflow: auto; font-size: .82rem; line-height: 1.55; }
+pre code { background: none; color: inherit; padding: 0; font-size: 1em }
+table { width: 100%; border-collapse: collapse; margin: .9rem 0 1.4rem; font-size: .93rem }
+th, td { text-align: left; padding: .55rem .65rem; border-bottom: 1px solid var(--linea); vertical-align: top }
+th { background: var(--suave); font-weight: 600 }
+hr { border: 0; border-top: 1px solid var(--linea); margin: 2.5rem 0 }
+a { color: var(--verde-oscuro) }
+blockquote { margin: 1rem 0; padding: .8rem 1rem; background: var(--suave);
+  border-left: 4px solid var(--verde); border-radius: 6px }
+blockquote p { margin: 0 }
+.toc { background: var(--suave); border: 1px solid var(--linea); border-radius: 14px;
+  padding: 1rem 1.2rem; margin: 1.5rem 0 }
+.toc h2 { border: 0; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--gris); margin: 0 0 .5rem; padding: 0 }
+.toc ul { margin: 0; padding-left: 1.1rem }
+.toc a { text-decoration: none }
+.aviso-final { margin: 2rem 0 0; padding: 1rem 1.1rem; background: #fff8e9;
+  border-left: 4px solid var(--ambar); border-radius: 6px; font-size: .92rem }
+footer { border-top: 1px solid var(--linea); padding: 1.4rem 1.25rem; text-align: center;
+  color: var(--gris); font-size: .85rem }
+@media (prefers-color-scheme: dark) {
+  :root { --fondo: #0f1513; --tinta: #e6efea; --gris: #9fb0a8;
+    --linea: #26332e; --suave: #16211d; --codigo-fondo: #0a120f; }
+  header.portada { background: #0b5c3a }
+  .aviso-final { background: #2a2110 }
+}
+@media print {
+  header.portada { background: #fff; color: #000; border-bottom: 3px solid #0f7a4d }
+  .toc { display: none }
+  pre { background: #f4f4f4; color: #000; border: 1px solid #ccc }
+  h2 { page-break-after: avoid }
+}
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="ancho">
+    <h1>Nota del modelo de IA</h1>
+    <p>Ficha técnica del detector que corre en el dispositivo: arquitectura, clases, preprocesado, umbrales, pruebas de aceptación y modelos descartados.</p>
+  </div>
+</header>
+<main class="ancho">
+<div class="toc"><span class="toctitle">Contenido</span><ul>
+<li><a href="#nota-del-modelo-reciclatech-ia-beta">Nota del modelo — ReciclaTech IA (beta)</a><ul>
+<li><a href="#ficha">Ficha</a></li>
+<li><a href="#entrada-y-salida-verificadas-con-onnxruntime">Entrada y salida (verificadas con onnxruntime)</a></li>
+<li><a href="#clases">Clases</a></li>
+<li><a href="#preprocesado">Preprocesado</a></li>
+<li><a href="#postproceso">Postproceso</a></li>
+<li><a href="#runtime">Runtime</a></li>
+<li><a href="#rendimiento-medido">Rendimiento medido</a></li>
+<li><a href="#pruebas-de-aceptacion-imagenes-reales">Pruebas de aceptación (imágenes reales)</a></li>
+<li><a href="#prueba-de-aceptacion-propuesta-para-la-defensa">Prueba de aceptación propuesta para la defensa</a></li>
+<li><a href="#modelos-descartados-y-por-que">Modelos descartados y por qué</a></li>
+<li><a href="#como-actualizar-el-modelo">Cómo actualizar el modelo</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<h1 id="nota-del-modelo-reciclatech-ia-beta">Nota del modelo — ReciclaTech IA (beta)</h1>
+<p>Documento técnico de la IA de <code>escanear-ia.html</code>. Los valores están verificados
+contra los archivos reales del repositorio, no contra la documentación del autor.</p>
+<h2 id="ficha">Ficha</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre</td>
+<td><code>trashscan8n</code></td>
+</tr>
+<tr>
+<td>Autor</td>
+<td><code>ditoow</code> (Hugging Face)</td>
+</tr>
+<tr>
+<td>Tipo</td>
+<td>Detección de objetos (YOLOv8n)</td>
+</tr>
+<tr>
+<td>Exportador</td>
+<td>PyTorch 2.11.0 / Ultralytics</td>
+</tr>
+<tr>
+<td>Archivo</td>
+<td><code>modelo/basura.onnx</code> — 12 268 356 bytes</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td><code>16a67dd3155931cd00abd655dfaa11cc8fc564b3746c3f7c1da10a170c202b07</code></td>
+</tr>
+<tr>
+<td>Licencia</td>
+<td>MIT</td>
+</tr>
+</tbody>
+</table>
+<h2 id="entrada-y-salida-verificadas-con-onnxruntime">Entrada y salida (verificadas con onnxruntime)</h2>
+<pre><code class="language-text">entrada : images   [1, 3, 640, 640]  float32
+salida  : output0  [1, 9, 8400]      float32
+</code></pre>
+<p><code>9 = 4 coordenadas (cx, cy, w, h) + 5 clases</code>. <code>8400</code> son las anclas de las tres
+escalas del detector. <strong>No hay objectness</strong>: a diferencia de YOLOv5, la puntuación
+de cada caja es directamente la probabilidad de la clase.</p>
+<h2 id="clases">Clases</h2>
+<table>
+<thead>
+<tr>
+<th>Índice</th>
+<th>Clase</th>
+<th>id en <code>datos.js</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>paper</code></td>
+<td><code>papel</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>plastic</code></td>
+<td><code>pet</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>metal</code></td>
+<td><code>metal</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>organic</code></td>
+<td>— (no es material de la app)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>other</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Las clases 3 y 4 devuelven <code>id: null</code> y la interfaz responde «no estoy seguro».</p>
+<p><strong>Nota sobre <code>plastic</code>:</strong> el modelo no distingue PET de plástico rígido. Se mapea a
+<code>pet</code> porque el caso de uso principal es la botella y porque <code>pet</code> tiene 6 centros en
+el directorio, frente a 1 de <code>plastico</code>. La interfaz avisa de la ambigüedad y la
+persona siempre confirma.</p>
+<h2 id="preprocesado">Preprocesado</h2>
+<ol>
+<li>Letterbox a 640×640 conservando la proporción, relleno gris <code>rgb(114,114,114)</code>.</li>
+<li>Normalización a <code>[0, 1]</code> dividiendo entre 255.</li>
+<li>Reordenado de HWC a NCHW.</li>
+</ol>
+<p>El postproceso deshace el letterbox antes de dibujar, por eso las cajas coinciden
+con la foto original.</p>
+<h2 id="postproceso">Postproceso</h2>
+<ol>
+<li>Recorrer las 8400 anclas y quedarse con <code>max(probabilidades)</code>.</li>
+<li>Descartar por debajo de <strong>0.45</strong> (<code>CONF</code> en <code>js/detector.js</code>).</li>
+<li>NMS por clase con IoU <strong>0.45</strong> (<code>IOU</code>).</li>
+<li>Ordenar por confianza y mapear a id.</li>
+</ol>
+<h2 id="runtime">Runtime</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Librería</td>
+<td><code>onnxruntime-web</code> 1.20.1</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td><code>wasm</code></td>
+</tr>
+<tr>
+<td>Hilos</td>
+<td><strong>1</strong> — sin cabeceras COOP/COEP los hilos no arrancan</td>
+</tr>
+<tr>
+<td>Archivos</td>
+<td><code>js/vendor/ort.min.js</code>, <code>ort-wasm-simd-threaded.mjs</code>, <code>ort-wasm-simd-threaded.wasm</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="rendimiento-medido">Rendimiento medido</h2>
+<p>Chromium 131 headless, escritorio, servidor local:</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Tiempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carga del modelo + primera inferencia</td>
+<td>~0.8 s (local, sin red real)</td>
+</tr>
+<tr>
+<td>Inferencia posterior</td>
+<td>&lt; 0.2 s</td>
+</tr>
+</tbody>
+</table>
+<p>Pendiente: medir en un teléfono real con datos móviles. Esa cifra es la que
+importa para la entrega.</p>
+<h2 id="pruebas-de-aceptacion-imagenes-reales">Pruebas de aceptación (imágenes reales)</h2>
+<p>Umbral 0.45. Resultados obtenidos con el modelo actual:</p>
+<table>
+<thead>
+<tr>
+<th>Imagen</th>
+<th>Resultado</th>
+<th>¿Correcto?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Botella de plástico</td>
+<td><code>plastic</code> 72 %</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Montón de latas</td>
+<td>sin detección</td>
+<td>✅ (no inventa)</td>
+</tr>
+<tr>
+<td>Caja de cartón</td>
+<td>sin detección</td>
+<td>✅ (no inventa)</td>
+</tr>
+<tr>
+<td>Botellas de vidrio</td>
+<td><code>other</code> 90 % → rechazado</td>
+<td>✅ (no hay clase vidrio)</td>
+</tr>
+<tr>
+<td>Montón de basura</td>
+<td>sin detección</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>Conclusión honesta: el modelo es <strong>conservador</strong>. Acierta en plástico y prefiere
+callar antes que adivinar. Eso es aceptable para una beta con confirmación manual,
+pero <strong>no cubre los nueve materiales</strong>.</p>
+<h2 id="prueba-de-aceptacion-propuesta-para-la-defensa">Prueba de aceptación propuesta para la defensa</h2>
+<ol>
+<li>Abrir <code>escanear-ia.html</code>.</li>
+<li>Activar cámara, centrar una botella de plástico y tomar la foto.</li>
+<li>Pulsar «Analizar con IA (beta)».</li>
+<li>Verificar: caja verde sobre el residuo, sugerencia con porcentaje y chip
+   «Plástico rígido» preseleccionado.</li>
+<li>Repetir con un objeto que <strong>no</strong> sea residuo (una mano, la mesa).
+   Debe responder «No detecté un residuo claro».</li>
+<li>Activar el modo avión y repetir: debe seguir funcionando tras la primera carga.</li>
+</ol>
+<h2 id="modelos-descartados-y-por-que">Modelos descartados y por qué</h2>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Motivo del descarte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ditoow/trashscan8s</code></td>
+<td>43 MB, sin mejora medible frente a la 8n</td>
+</tr>
+<tr>
+<td><code>avgsoyam/yolo-garbage-detector-onnx</code></td>
+<td>Puntuaciones máximas de 0.03: modelo sin entrenar</td>
+</tr>
+<tr>
+<td><code>sengtha/iany-waste-v1</code></td>
+<td>Es un clasificador, no un detector; confianzas de 20-30 %</td>
+</tr>
+<tr>
+<td>COCO-SSD</td>
+<td>Solo conoce <code>bottle</code>, <code>wine glass</code> y <code>cup</code>; exige tfjs 4.x (incompatible con el entorno actual)</td>
+</tr>
+<tr>
+<td>Roboflow / APIs en la nube</td>
+<td>Envían la foto fuera del dispositivo; se descartó por privacidad</td>
+</tr>
+</tbody>
+</table>
+<h2 id="como-actualizar-el-modelo">Cómo actualizar el modelo</h2>
+<ol>
+<li>Sustituir <code>modelo/basura.onnx</code> por el nuevo export.</li>
+<li>Si cambian las clases, actualizar <code>A_ID</code> y <code>NOMBRES</code> en <code>js/detector.js</code>.</li>
+<li>Ajustar <code>CONF</code> si el nuevo modelo es más o menos conservador.</li>
+<li>Subir la versión de <code>CACHE</code> en <code>sw.js</code>.</li>
+<li>Repetir la tabla de pruebas de aceptación.</li>
+</ol>
+</main>
+<footer>
+  ReciclaTech · Chetumal, Quintana Roo · Código abierto con licencia MIT<br>
+  Documento generado a partir de <code>NOTA_MODELO.md</code>.
+  El desarrollo contó con asistencia de inteligencia artificial; las decisiones y la
+  verificación de datos son del autor.
+</footer>
+</body>
+</html>

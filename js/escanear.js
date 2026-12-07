@@ -25,6 +25,7 @@ function ocultarMensaje() {
   mensaje.hidden = true;
 }
 
+
 function detenerCamara() {
   if (!stream) return;
   stream.getTracks().forEach((pista) => pista.stop());

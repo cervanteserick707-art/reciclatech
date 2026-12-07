@@ -5,9 +5,8 @@
 
 export const MATERIALES = [ // lista de materiales que se pueden reciclar, con icono y nombre
   // id = identificador único, icono = emoji, nombre = texto
-  // El primer elemento es "Todos" para el filtro general.
-  //Catálogo maestro. Los id (pet, lata…) son las llaves que usan todos los filtros.
-  { id: 'todos',       nombre: 'Todos',         icono: '♻' },
+  // Catálogo maestro SIN "Todos": las pantallas que necesitan ese filtro lo
+  // agregan por su cuenta (directorio y mapa). El escáner solo lista materiales reales.
   { id: 'pet',         nombre: 'Botella PET',   icono: '🍶' },
   { id: 'lata',        nombre: 'Lata y aluminio', icono: '🥫' },
   { id: 'carton',      nombre: 'Cartón',        icono: '📦' },

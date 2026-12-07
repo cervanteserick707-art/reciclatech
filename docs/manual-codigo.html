@@ -239,8 +239,8 @@ Eso permite cambiar el diseño sin tocar la lógica, y la lógica sin tocar el d
 Eso lo hace fácil de probar y de defender. Si un centro está mal, se corrige aquí y cambia
 en todas las pantallas a la vez.</p>
 
-<p class="ruta-archivo"><code>js/datos.js</code> · 296 líneas</p>
-<table class="bloques"><thead><tr><th>Líneas</th><th>Qué hace y por qué</th></tr></thead><tbody><tr><td class="num">6–24</td><td><strong>Catálogo de materiales</strong><br><span class="desc">Nueve objetos con <code>id</code>, <code>nombre</code> e <code>icono</code>. El <code>id</code> es la llave que se usa en filtros, en <code>materiales</code> y en <code>precios</code>. El orden del arreglo define el orden de los chips.</span></td></tr><tr><td class="num">25–30</td><td><strong>Diccionario de estados</strong><br><span class="desc">Tres estados con <code>texto</code>, <code>clase</code> y <code>visible</code>. <code>visible</code> decide si la insignia se pinta; <code>clase</code> decide el color. Aquí ocurrió el error que se corrigió en la sesión 3: <code>visible: false</code> escondía “Sin verificar”.</span></td></tr><tr><td class="num">31–35</td><td><strong>estadoInfo()</strong><br><span class="desc">Traduce un estado a su objeto. Si el estado no existe, devuelve <code>{ texto: "", clase: "", visible: false }</code>: un dato desconocido se oculta, nunca se muestra como verificado.</span></td></tr><tr><td class="num">36–264</td><td><strong>Los 12 centros</strong><br><span class="desc">Un objeto por centro. Los campos se explican en la tabla siguiente. Los centros verificados llevan fecha y método en <code>verificado</code>; los que no se han visitado llevan <code>null</code> y estado <code>no-verificado</code>.</span></td></tr><tr><td class="num">265–268</td><td><strong>materialPorId()</strong><br><span class="desc">Convierte <code>"pet"</code> en <code>"Botella PET"</code> para mostrarlo. El <code>?.</code> evita romper si el id no existe.</span></td></tr><tr><td class="num">269–274</td><td><strong>centrosPorMaterial()</strong><br><span class="desc">Filtro reutilizable que hoy ninguna pantalla usa (cada una filtra a su modo). Se conserva porque documenta la intención y sirve para pruebas.</span></td></tr><tr><td class="num">275–288</td><td><strong>distanciaKm() — Haversine</strong><br><span class="desc">Convierte grados a radianes, aplica la fórmula del semiverseno y multiplica por el radio terrestre (6371 km). Devuelve kilómetros con decimales.</span></td></tr><tr><td class="num">289–295</td><td><strong>precioTexto()</strong><br><span class="desc">Regla del proyecto: <code>null</code> significa “no lo sabemos” y <code>0</code> significa “gratis”. Por eso <code>null</code> se muestra como “Consultar el precio” y <code>0</code> como “Gratis”.</span></td></tr></tbody></table>
+<p class="ruta-archivo"><code>js/datos.js</code> · 295 líneas</p>
+<table class="bloques"><thead><tr><th>Líneas</th><th>Qué hace y por qué</th></tr></thead><tbody><tr><td class="num">6–23</td><td><strong>Catálogo de materiales</strong><br><span class="desc">Nueve objetos con <code>id</code>, <code>nombre</code> e <code>icono</code>. El <code>id</code> es la llave que se usa en filtros, en <code>materiales</code> y en <code>precios</code>. El orden del arreglo define el orden de los chips.</span></td></tr><tr><td class="num">24–29</td><td><strong>Diccionario de estados</strong><br><span class="desc">Tres estados con <code>texto</code>, <code>clase</code> y <code>visible</code>. <code>visible</code> decide si la insignia se pinta; <code>clase</code> decide el color. Aquí ocurrió el error que se corrigió en la sesión 3: <code>visible: false</code> escondía “Sin verificar”.</span></td></tr><tr><td class="num">30–34</td><td><strong>estadoInfo()</strong><br><span class="desc">Traduce un estado a su objeto. Si el estado no existe, devuelve <code>{ texto: "", clase: "", visible: false }</code>: un dato desconocido se oculta, nunca se muestra como verificado.</span></td></tr><tr><td class="num">35–263</td><td><strong>Los 12 centros</strong><br><span class="desc">Un objeto por centro. Los campos se explican en la tabla siguiente. Los centros verificados llevan fecha y método en <code>verificado</code>; los que no se han visitado llevan <code>null</code> y estado <code>no-verificado</code>.</span></td></tr><tr><td class="num">264–267</td><td><strong>materialPorId()</strong><br><span class="desc">Convierte <code>"pet"</code> en <code>"Botella PET"</code> para mostrarlo. El <code>?.</code> evita romper si el id no existe.</span></td></tr><tr><td class="num">268–273</td><td><strong>centrosPorMaterial()</strong><br><span class="desc">Filtro reutilizable que hoy ninguna pantalla usa (cada una filtra a su modo). Se conserva porque documenta la intención y sirve para pruebas.</span></td></tr><tr><td class="num">274–287</td><td><strong>distanciaKm() — Haversine</strong><br><span class="desc">Convierte grados a radianes, aplica la fórmula del semiverseno y multiplica por el radio terrestre (6371 km). Devuelve kilómetros con decimales.</span></td></tr><tr><td class="num">288–294</td><td><strong>precioTexto()</strong><br><span class="desc">Regla del proyecto: <code>null</code> significa “no lo sabemos” y <code>0</code> significa “gratis”. Por eso <code>null</code> se muestra como “Consultar el precio” y <code>0</code> como “Gratis”.</span></td></tr></tbody></table>
 
 <h3>Los campos de un centro</h3>
 <table>
@@ -273,295 +273,294 @@ en todas las pantallas a la vez.</p>
 <span class="ln" id="datos-l5">5</span> 
 <span class="ln" id="datos-l6">6</span>export const MATERIALES = [ // lista de materiales que se pueden reciclar, con icono y nombre
 <span class="ln" id="datos-l7">7</span>  // id = identificador único, icono = emoji, nombre = texto
-<span class="ln" id="datos-l8">8</span>  // El primer elemento es "Todos" para el filtro general.
-<span class="ln" id="datos-l9">9</span>  //Catálogo maestro. Los id (pet, lata…) son las llaves que usan todos los filtros.
-<span class="ln" id="datos-l10">10</span>  { id: 'todos',       nombre: 'Todos',         icono: '♻' },
-<span class="ln" id="datos-l11">11</span>  { id: 'pet',         nombre: 'Botella PET',   icono: '🍶' },
-<span class="ln" id="datos-l12">12</span>  { id: 'lata',        nombre: 'Lata y aluminio', icono: '🥫' },
-<span class="ln" id="datos-l13">13</span>  { id: 'carton',      nombre: 'Cartón',        icono: '📦' },
-<span class="ln" id="datos-l14">14</span>  { id: 'papel',       nombre: 'Papel',         icono: '📄' },
-<span class="ln" id="datos-l15">15</span>  { id: 'vidrio',      nombre: 'Vidrio',        icono: '🍾' },
-<span class="ln" id="datos-l16">16</span>  { id: 'metal',       nombre: 'Metales',       icono: '🔩' },
-<span class="ln" id="datos-l17">17</span>  { id: 'plastico',    nombre: 'Plástico rígido', icono: '🧴' },
-<span class="ln" id="datos-l18">18</span>  { id: 'electronicos', nombre: 'Electrónicos', icono: '💻' },
-<span class="ln" id="datos-l19">19</span>  { id: 'tapa',        nombre: 'Tapa plástica', icono: '🔵' },
+<span class="ln" id="datos-l8">8</span>  // Catálogo maestro SIN "Todos": las pantallas que necesitan ese filtro lo
+<span class="ln" id="datos-l9">9</span>  // agregan por su cuenta (directorio y mapa). El escáner solo lista materiales reales.
+<span class="ln" id="datos-l10">10</span>  { id: 'pet',         nombre: 'Botella PET',   icono: '🍶' },
+<span class="ln" id="datos-l11">11</span>  { id: 'lata',        nombre: 'Lata y aluminio', icono: '🥫' },
+<span class="ln" id="datos-l12">12</span>  { id: 'carton',      nombre: 'Cartón',        icono: '📦' },
+<span class="ln" id="datos-l13">13</span>  { id: 'papel',       nombre: 'Papel',         icono: '📄' },
+<span class="ln" id="datos-l14">14</span>  { id: 'vidrio',      nombre: 'Vidrio',        icono: '🍾' },
+<span class="ln" id="datos-l15">15</span>  { id: 'metal',       nombre: 'Metales',       icono: '🔩' },
+<span class="ln" id="datos-l16">16</span>  { id: 'plastico',    nombre: 'Plástico rígido', icono: '🧴' },
+<span class="ln" id="datos-l17">17</span>  { id: 'electronicos', nombre: 'Electrónicos', icono: '💻' },
+<span class="ln" id="datos-l18">18</span>  { id: 'tapa',        nombre: 'Tapa plástica', icono: '🔵' },
+<span class="ln" id="datos-l19">19</span> 
 <span class="ln" id="datos-l20">20</span> 
-<span class="ln" id="datos-l21">21</span> 
-<span class="ln" id="datos-l22">22</span>];
-<span class="ln" id="datos-l23">23</span> 
-<span class="ln" id="datos-l24">24</span>// Etiquetas de estado para no repetir la lógica en cada pantalla. 
-<span class="ln" id="datos-l25">25</span>export const ESTADOS = { //Traduce 'itinerante' a texto y color. visible: false esconde "Sin verificar" sin borrar el dato.
-<span class="ln" id="datos-l26">26</span>  verificado:       { texto: 'Verificado',    clase: 'verificado',    visible: true  },
-<span class="ln" id="datos-l27">27</span>  'no-verificado':  { texto: 'Sin verificar', clase: 'no-verificado', visible: true },
-<span class="ln" id="datos-l28">28</span>  itinerante:       { texto: 'Itinerante',    clase: 'itinerante',    visible: true  }
-<span class="ln" id="datos-l29">29</span>};
-<span class="ln" id="datos-l30">30</span> 
-<span class="ln" id="datos-l31">31</span>export function estadoInfo(estado) { //Devuelve el objeto de ESTADOS para un centro dado. Si no existe, devuelve {visible: false}.
-<span class="ln" id="datos-l32">32</span>  return ESTADOS[estado] ?? { texto: '', clase: '', visible: false };
-<span class="ln" id="datos-l33">33</span>}
-<span class="ln" id="datos-l34">34</span> 
-<span class="ln" id="datos-l35">35</span>//DIRECCION, MATERIALES Y HORARIO DE CADA RECICLADORA 
-<span class="ln" id="datos-l36">36</span>export const CENTROS = [  // lista de centros de acopio, con coordenadas, materiales y precios
-<span class="ln" id="datos-l37">37</span>  // id = identificador único, nombre = texto, tipo = 'privada' o 'programa', esEjemplo = true/false, 
-<span class="ln" id="datos-l38">38</span>  // estado = 'verificado', 'no-verificado' o 'itinerante', direccion = texto, lat/lng = coordenadas, 
-<span class="ln" id="datos-l39">39</span>  // materiales = array de id de materiales, precios = objeto con precio por material, condiciones = texto, 
-<span class="ln" id="datos-l40">40</span>  // horario = texto, telefono = texto, verificado = fecha o null, fuente = texto, nota = texto o null
-<span class="ln" id="datos-l41">41</span>  // Los precios son opcionales y pueden omitirse si no se conocen.
-<span class="ln" id="datos-l42">42</span>  //La base real: 12 centros con dirección, coordenadas, materiales, precios, horario, fuente.
-<span class="ln" id="datos-l43">43</span>  // Los centros itinerantes no tienen dirección ni coordenadas fijas, solo el nombre del programa y la sede de la jornada.
-<span class="ln" id="datos-l44">44</span>  {
-<span class="ln" id="datos-l45">45</span>    id: 'chet-01',
-<span class="ln" id="datos-l46">46</span>    nombre: 'Recicla por tu Futuro',
-<span class="ln" id="datos-l47">47</span>    tipo: 'programa',
-<span class="ln" id="datos-l48">48</span>    esEjemplo: false,
-<span class="ln" id="datos-l49">49</span>    estado: 'itinerante',
-<span class="ln" id="datos-l50">50</span>    direccion: 'Domo Hábitat 1, C. Úrsulo Galván, Col. Proterritorio, C.P. 77086',
-<span class="ln" id="datos-l51">51</span>    lat: 18.53433,
-<span class="ln" id="datos-l52">52</span>    lng: -88.30371,
-<span class="ln" id="datos-l53">53</span>    materiales: ['lata', 'pet', 'papel', 'carton', 'plastico'],
-<span class="ln" id="datos-l54">54</span>    precios: {},
-<span class="ln" id="datos-l55">55</span>    condiciones:
-<span class="ln" id="datos-l56">56</span>      'Aluminio desde 2 kg, PET desde 10 kg, papel y cartón desde 30 kg, HDPE desde 30 kg. Todo limpio, separado y comprimido. Se cambia por canasta alimentaria; solo familias inscritas con identificación oficial vigente.',
-<span class="ln" id="datos-l57">57</span>    horario: 'Por jornada. Última confirmada: viernes 2 de octubre, 9:00 a 14:00. Sin fecha publicada para diciembre 2026.',
-<span class="ln" id="datos-l58">58</span>    telefono: null,
-<span class="ln" id="datos-l59">59</span>    verificado: null,
-<span class="ln" id="datos-l60">60</span>    fuente: 'Sede y fecha: HE. Dirección y coordenadas: GM.',
-<span class="ln" id="datos-l61">61</span>    nota: 'Programa estatal itinerante: la sede cambia en cada jornada.'
-<span class="ln" id="datos-l62">62</span>  },
-<span class="ln" id="datos-l63">63</span>  {
-<span class="ln" id="datos-l64">64</span>    id: 'chet-02',
-<span class="ln" id="datos-l65">65</span>    nombre: 'Transforma y Recolecta',
-<span class="ln" id="datos-l66">66</span>    tipo: 'programa',
-<span class="ln" id="datos-l67">67</span>    esEjemplo: false,
-<span class="ln" id="datos-l68">68</span>    estado: 'itinerante',
-<span class="ln" id="datos-l69">69</span>    direccion: 'Estacionamiento del Zoológico Payo Obispo, Av. Insurgentes s/n, Col. 17 de Octubre, C.P. 77015',
-<span class="ln" id="datos-l70">70</span>    lat: 18.51986,
-<span class="ln" id="datos-l71">71</span>    lng: -88.30382,
-<span class="ln" id="datos-l72">72</span>    materiales: ['electronicos'],
-<span class="ln" id="datos-l73">73</span>    precios: {},
-<span class="ln" id="datos-l74">74</span>    condiciones:
-<span class="ln" id="datos-l75">75</span>      'Recibe celulares, tabletas, computadoras, televisores, cafeteras, microondas, licuadoras, planchas, cargadores, baterías externas, impresoras y equipos de sonido.',
-<span class="ln" id="datos-l76">76</span>    horario: 'Por jornada. La de enero fue el sábado 17, 10:00 a 13:00. Sin fecha anunciada para 2026.',
-<span class="ln" id="datos-l77">77</span>    telefono: null,
-<span class="ln" id="datos-l78">78</span>    verificado: null,
-<span class="ln" id="datos-l79">79</span>    fuente: 'Sede y horario: HE. Materiales: LV y R360. Estado: QF.',
-<span class="ln" id="datos-l80">80</span>    nota: 'El 3 de noviembre de 2026 se reportó una jornada con 14 toneladas recolectadas. En 2025 también recibió llantas y aceite usado.'
-<span class="ln" id="datos-l81">81</span>  },
-<span class="ln" id="datos-l82">82</span>  {
-<span class="ln" id="datos-l83">83</span>    id: 'chet-03',
-<span class="ln" id="datos-l84">84</span>    nombre: "Recicladora Los Inge's",
-<span class="ln" id="datos-l85">85</span>    tipo: 'privada',
-<span class="ln" id="datos-l86">86</span>    esEjemplo: false,
-<span class="ln" id="datos-l87">87</span>    estado: 'verificado',
-<span class="ln" id="datos-l88">88</span>    direccion: 'Av. Constituyentes del 74, entre Otilio Montaño y Margarita Maza, C.P. 77086. Sin número exterior',
-<span class="ln" id="datos-l89">89</span>    lat: 18.5334,
-<span class="ln" id="datos-l90">90</span>    lng: -88.2956,
-<span class="ln" id="datos-l91">91</span>    materiales: ['lata', 'metal', 'pet'],
-<span class="ln" id="datos-l92">92</span>    precios: {},
-<span class="ln" id="datos-l93">93</span>    condiciones:
-<span class="ln" id="datos-l94">94</span>      'Compra aluminio (bote, perfil, traste, rin, spray), cobre, bronce, radiadores, acero inoxidable, fierro, baterías de auto y PET.',
-<span class="ln" id="datos-l95">95</span>    horario: 'Lun a Vie 9:00–17:00 · Sáb 9:00–15:30 · Dom cerrado',
-<span class="ln" id="datos-l96">96</span>    telefono: '983 141 1486',
-<span class="ln" id="datos-l97">97</span>    verificado: '2026-12-05 · llamada, en persona y Google Maps',
-<span class="ln" id="datos-l98">98</span>    fuente: 'Dirección, teléfono y materiales: RM. Horario: CM y GM.',
-<span class="ln" id="datos-l99">99</span>    nota: null
-<span class="ln" id="datos-l100">100</span>  },
-<span class="ln" id="datos-l101">101</span>  {
-<span class="ln" id="datos-l102">102</span>    id: 'chet-04',
-<span class="ln" id="datos-l103">103</span>    nombre: 'Recuperadora de Cartón del Sureste',
-<span class="ln" id="datos-l104">104</span>    tipo: 'privada',
-<span class="ln" id="datos-l105">105</span>    esEjemplo: false,
-<span class="ln" id="datos-l106">106</span>    estado: 'verificado',
-<span class="ln" id="datos-l107">107</span>    direccion: 'Zona Sin Asignación, C.P. 77014. Sin calle registrada',
-<span class="ln" id="datos-l108">108</span>    lat: 18.54259,
-<span class="ln" id="datos-l109">109</span>    lng: -88.27129,
-<span class="ln" id="datos-l110">110</span>    materiales: ['papel', 'carton'],
-<span class="ln" id="datos-l111">111</span>    precios: {},
-<span class="ln" id="datos-l112">112</span>    condiciones: 'Fibras secundarias (papel y cartón). Otros materiales requieren verificación.',
-<span class="ln" id="datos-l113">113</span>    horario: 'Lun a Vie 8:00–17:30 · Sáb 8:00–13:00 · Dom cerrado',
-<span class="ln" id="datos-l114">114</span>    telefono: '983 120 6388',
-<span class="ln" id="datos-l115">115</span>    verificado: '2026-12-05 · llamada telefónica',
-<span class="ln" id="datos-l116">116</span>    fuente: 'Dirección, teléfono y materiales: RM. Horario: CM y GM.',
-<span class="ln" id="datos-l117">117</span>    nota: null
-<span class="ln" id="datos-l118">118</span>  },
-<span class="ln" id="datos-l119">119</span>  {
-<span class="ln" id="datos-l120">120</span>    id: 'chet-05',
-<span class="ln" id="datos-l121">121</span>    nombre: 'Centro de Acopio CHETUMAL',
-<span class="ln" id="datos-l122">122</span>    tipo: 'privada',
-<span class="ln" id="datos-l123">123</span>    esEjemplo: false,
-<span class="ln" id="datos-l124">124</span>    estado: 'verificado',
-<span class="ln" id="datos-l125">125</span>    direccion: 'Col. David Gustavo, C.P. 77013. Sin calle ni número',
-<span class="ln" id="datos-l126">126</span>    lat: 18.50977,
-<span class="ln" id="datos-l127">127</span>    lng: -88.29897,
-<span class="ln" id="datos-l128">128</span>    materiales:['lata', 'carton', 'metal'],
-<span class="ln" id="datos-l129">129</span>    precios: {},
-<span class="ln" id="datos-l130">130</span>    condiciones: 'Confirmar por teléfono antes de llevar el material.',
-<span class="ln" id="datos-l131">131</span>    horario: 'Lun a Vie 8:30–16:00 · Sáb 8:30–14:00 · Dom cerrado',
-<span class="ln" id="datos-l132">132</span>    telefono: null,
-<span class="ln" id="datos-l133">133</span>    verificado: '2026-12-06 · en persona',
-<span class="ln" id="datos-l134">134</span>    fuente: 'CM y GM.',
-<span class="ln" id="datos-l135">135</span>    nota: null
-<span class="ln" id="datos-l136">136</span>  },
-<span class="ln" id="datos-l137">137</span>  {
-<span class="ln" id="datos-l138">138</span>    id: 'chet-06',
-<span class="ln" id="datos-l139">139</span>    nombre: 'Chatarrería Rogelio',
-<span class="ln" id="datos-l140">140</span>    tipo: 'privada',
-<span class="ln" id="datos-l141">141</span>    esEjemplo: false,
-<span class="ln" id="datos-l142">142</span>    estado: 'verificado',
-<span class="ln" id="datos-l143">143</span>    direccion: 'Av. Bugambilias, esquina C. Manuel Acuña 640, Col. Jardines, C.P. 77026',
-<span class="ln" id="datos-l144">144</span>    lat: 18.51245,
-<span class="ln" id="datos-l145">145</span>    lng: -88.32227,
-<span class="ln" id="datos-l146">146</span>    materiales: ['metal'],
-<span class="ln" id="datos-l147">147</span>    precios: {},
-<span class="ln" id="datos-l148">148</span>    condiciones: 'Chatarrería: compra metales. Materiales exactos no confirmados por la fuente.',
-<span class="ln" id="datos-l149">149</span>    horario: 'Lun a Vie 7:00–17:00 · Sáb 7:00–15:30 · Dom 8:00–13:00',
-<span class="ln" id="datos-l150">150</span>    telefono: '983 102 7403',
-<span class="ln" id="datos-l151">151</span>    verificado: '2026-12-05 · llamada telefónica',
-<span class="ln" id="datos-l152">152</span>    fuente: 'CM y GM.',
-<span class="ln" id="datos-l153">153</span>    notaInterna: 'La ficha no publica lista de materiales.'
-<span class="ln" id="datos-l154">154</span>  },
-<span class="ln" id="datos-l155">155</span>  {
-<span class="ln" id="datos-l156">156</span>    id: 'chet-07',
-<span class="ln" id="datos-l157">157</span>    nombre: 'Recicladora Los Chinitos 2',
-<span class="ln" id="datos-l158">158</span>    tipo: 'privada',
-<span class="ln" id="datos-l159">159</span>    esEjemplo: false,
-<span class="ln" id="datos-l160">160</span>    estado: 'no-verificado',
-<span class="ln" id="datos-l161">161</span>    direccion: 'Bermudas 280, Col. Caribe, C.P. 77086',
-<span class="ln" id="datos-l162">162</span>    lat: 18.54514,
-<span class="ln" id="datos-l163">163</span>    lng: -88.30025,
-<span class="ln" id="datos-l164">164</span>    materiales: ['pet', 'lata'],
-<span class="ln" id="datos-l165">165</span>    precios: {},
-<span class="ln" id="datos-l166">166</span>    condiciones: 'Confirmar por teléfono.',
-<span class="ln" id="datos-l167">167</span>    horario: 'Lun a Vie 9:00–18:00 · Sáb y Dom 10:00–13:00 (solo lo publica CM)',
-<span class="ln" id="datos-l168">168</span>    telefono: '983 177 3822',
-<span class="ln" id="datos-l169">169</span>    verificado: null,
-<span class="ln" id="datos-l170">170</span>    fuente: 'Dirección y teléfono: CM y GM. Horario: CM.',
-<span class="ln" id="datos-l171">171</span>    notaInterna: 'El horario de fin de semana proviene de una sola fuente.'
-<span class="ln" id="datos-l172">172</span>  },
-<span class="ln" id="datos-l173">173</span>  {
-<span class="ln" id="datos-l174">174</span>    id: 'chet-08',
-<span class="ln" id="datos-l175">175</span>    nombre: 'La Chatarra',
-<span class="ln" id="datos-l176">176</span>    tipo: 'privada',
-<span class="ln" id="datos-l177">177</span>    esEjemplo: false,
-<span class="ln" id="datos-l178">178</span>    estado: 'verificado',
-<span class="ln" id="datos-l179">179</span>    direccion: 'Av. Maxuxac Mz 230 Lt 7, Col. Proterritorio, C.P. 77086',
-<span class="ln" id="datos-l180">180</span>    lat: 18.53203,
-<span class="ln" id="datos-l181">181</span>    lng: -88.28703,
-<span class="ln" id="datos-l182">182</span>    materiales: ['metal'],
-<span class="ln" id="datos-l183">183</span>    precios: {},
-<span class="ln" id="datos-l184">184</span>    condiciones: 'Desechos metálicos. El registro la clasifica como comercio al por mayor de desechos metálicos.',
-<span class="ln" id="datos-l185">185</span>    horario: 'Horario sin confirmar',
-<span class="ln" id="datos-l186">186</span>    telefono: '983 118 4185',
-<span class="ln" id="datos-l187">187</span>    verificado: '2026-12-06 · en persona',
-<span class="ln" id="datos-l188">188</span>    fuente: 'GM, CM y ME.',
-<span class="ln" id="datos-l189">189</span>    notaInterna: 'Las fuentes dan dos domicilios distintos: Av. Maxuxac Mz 230 Lt 7 (GM) y Av. Machuxac 376 L3 (ME). También dos teléfonos: 983 118 4185 y 983 137 4397. Requiere verificación.'
-<span class="ln" id="datos-l190">190</span>  },
-<span class="ln" id="datos-l191">191</span>  {
-<span class="ln" id="datos-l192">192</span>    id: 'chet-09',
-<span class="ln" id="datos-l193">193</span>    nombre: 'Recuperadora del Sur',
-<span class="ln" id="datos-l194">194</span>    tipo: 'privada',
-<span class="ln" id="datos-l195">195</span>    esEjemplo: false,
-<span class="ln" id="datos-l196">196</span>    estado: 'verificado',
-<span class="ln" id="datos-l197">197</span>    direccion: 'C.P. 77086. Sin calle registrada',
-<span class="ln" id="datos-l198">198</span>    lat: 18.53219,
-<span class="ln" id="datos-l199">199</span>    lng: -88.2907,
-<span class="ln" id="datos-l200">200</span>    materiales: ['pet', 'metal', 'lata'],
-<span class="ln" id="datos-l201">201</span>    precios: {},
-<span class="ln" id="datos-l202">202</span>    condiciones: 'Materiales no documentados. Confirmar por teléfono.',
-<span class="ln" id="datos-l203">203</span>    horario: 'Lun a Vie 8:00–14:00 y 15:00–18:00 · Sáb 8:00–14:00 · Dom cerrado',
-<span class="ln" id="datos-l204">204</span>    telefono: null,
-<span class="ln" id="datos-l205">205</span>    verificado: '2026-12-06 · en persona',
-<span class="ln" id="datos-l206">206</span>    fuente: 'CM y GM.',
-<span class="ln" id="datos-l207">207</span>    nota: null
-<span class="ln" id="datos-l208">208</span>  },
-<span class="ln" id="datos-l209">209</span>  {
-<span class="ln" id="datos-l210">210</span>    id: 'chet-10',
-<span class="ln" id="datos-l211">211</span>    nombre: 'Recicladora Los Peques',
-<span class="ln" id="datos-l212">212</span>    tipo: 'privada',
-<span class="ln" id="datos-l213">213</span>    esEjemplo: false,
-<span class="ln" id="datos-l214">214</span>    estado: 'verificado',
-<span class="ln" id="datos-l215">215</span>    direccion: 'C.P. 77010. Sin calle registrada',
-<span class="ln" id="datos-l216">216</span>    lat: 18.52368,
-<span class="ln" id="datos-l217">217</span>    lng: -88.28434,
-<span class="ln" id="datos-l218">218</span>    materiales: ['metal', 'lata', 'carton', 'pet'],
-<span class="ln" id="datos-l219">219</span>    precios: {},
-<span class="ln" id="datos-l220">220</span>    condiciones: 'Confirmar por teléfono.',
-<span class="ln" id="datos-l221">221</span>    horario: 'Lun a Vie 8:00–17:00 · Sáb 8:00–14:00 · Dom cerrado',
-<span class="ln" id="datos-l222">222</span>    telefono: null,
-<span class="ln" id="datos-l223">223</span>    verificado: '2026-12-06 · en persona, antes de la lluvia', 
-<span class="ln" id="datos-l224">224</span>    fuente: 'CM y GM.',
-<span class="ln" id="datos-l225">225</span>    nota: null
-<span class="ln" id="datos-l226">226</span>  },
-<span class="ln" id="datos-l227">227</span>  {
-<span class="ln" id="datos-l228">228</span>    id: 'chet-11',
-<span class="ln" id="datos-l229">229</span>    nombre: 'Recicladora del Sureste',
-<span class="ln" id="datos-l230">230</span>    tipo: 'privada',
-<span class="ln" id="datos-l231">231</span>    esEjemplo: false,
-<span class="ln" id="datos-l232">232</span>    estado: 'no-verificado',
-<span class="ln" id="datos-l233">233</span>    direccion: 'Av. Insurgentes 118, C.P. 77010.',
-<span class="ln" id="datos-l234">234</span>    lat: 18.51776,
-<span class="ln" id="datos-l235">235</span>    lng: -88.2867,
-<span class="ln" id="datos-l236">236</span>    materiales: ['papel', 'carton'],
-<span class="ln" id="datos-l237">237</span>    precios: {},
-<span class="ln" id="datos-l238">238</span>    condiciones: 'Papel y cartón, según la categoría del directorio. Requiere verificación.',
-<span class="ln" id="datos-l239">239</span>    horario: 'Horario sin confirmar',
-<span class="ln" id="datos-l240">240</span>    telefono: null,
-<span class="ln" id="datos-l241">241</span>    verificado: null,
-<span class="ln" id="datos-l242">242</span>    fuente: 'PM, CM y GM.',
-<span class="ln" id="datos-l243">243</span>    notaInterna: ''
-<span class="ln" id="datos-l244">244</span>  },
-<span class="ln" id="datos-l245">245</span>  {
-<span class="ln" id="datos-l246">246</span>    id: 'chet-12',
-<span class="ln" id="datos-l247">247</span>    nombre: 'Centro Industrial de Reciclaje del Sur',
-<span class="ln" id="datos-l248">248</span>    tipo: 'privada',
-<span class="ln" id="datos-l249">249</span>    esEjemplo: false,
-<span class="ln" id="datos-l250">250</span>    estado: 'no-verificado',
-<span class="ln" id="datos-l251">251</span>    direccion: 'Carretera Federal s/n, C.P. 77965',
-<span class="ln" id="datos-l252">252</span>    lat: 18.51652,
-<span class="ln" id="datos-l253">253</span>    lng: -88.37513,
-<span class="ln" id="datos-l254">254</span>    materiales: ['pet', 'lata', 'vidrio', 'metal'],
-<span class="ln" id="datos-l255">255</span>    precios: {},
-<span class="ln" id="datos-l256">256</span>    condiciones: 'Verifica antes de acudir',
-<span class="ln" id="datos-l257">257</span>    horario: 'No publicado', 
-<span class="ln" id="datos-l258">258</span>    telefono: '998 839 0976',
-<span class="ln" id="datos-l259">259</span>    verificado: null,
-<span class="ln" id="datos-l260">260</span>    fuente: 'CM y GM.',
-<span class="ln" id="datos-l261">261</span>    notaInterna: 'Las coordenadas quedan a unos 7.5 km al poniente del centro de Chetumal: confirmar si el predio está dentro de la ciudad. El teléfono tiene lada de Cancún (998).'
-<span class="ln" id="datos-l262">262</span>  }
-<span class="ln" id="datos-l263">263</span>]
-<span class="ln" id="datos-l264">264</span> 
-<span class="ln" id="datos-l265">265</span>export function materialPorId(id) { //Convierte 'pet' en "Botella PET" para mostrarlo.
-<span class="ln" id="datos-l266">266</span>  return MATERIALES.find((m) =&gt; m.id === id) ?? null;
-<span class="ln" id="datos-l267">267</span>}
-<span class="ln" id="datos-l268">268</span> 
-<span class="ln" id="datos-l269">269</span>export function centrosPorMaterial(id) { //Filtra por material. Hoy nadie la usa (cada pantalla filtra a su modo).
-<span class="ln" id="datos-l270">270</span>  if (!id || id === 'todos') return CENTROS;
-<span class="ln" id="datos-l271">271</span>  return CENTROS.filter((c) =&gt; c.materiales.includes(id));
-<span class="ln" id="datos-l272">272</span>}
-<span class="ln" id="datos-l273">273</span> 
-<span class="ln" id="datos-l274">274</span>//Fórmula de Haversine: distancia real entre dos coordenadas.
-<span class="ln" id="datos-l275">275</span>export function distanciaKm(lat1, lng1, lat2, lng2) { //Calcula la distancia entre dos coordenadas geográficas en km usando la fórmula de Haversine.
-<span class="ln" id="datos-l276">276</span>  const R = 6371; //RADIO DE LA TIERRA EN KM
-<span class="ln" id="datos-l277">277</span>  const rad = (grados) =&gt; (grados * Math.PI) / 180;
-<span class="ln" id="datos-l278">278</span> 
-<span class="ln" id="datos-l279">279</span>  const dLat = rad(lat2 - lat1);
-<span class="ln" id="datos-l280">280</span>  const dLng = rad(lng2 - lng1);
-<span class="ln" id="datos-l281">281</span> 
-<span class="ln" id="datos-l282">282</span>  const a =
-<span class="ln" id="datos-l283">283</span>    Math.sin(dLat / 2) ** 2 +
-<span class="ln" id="datos-l284">284</span>    Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
-<span class="ln" id="datos-l285">285</span> 
-<span class="ln" id="datos-l286">286</span>  return 2 * R * Math.asin(Math.sqrt(a));
-<span class="ln" id="datos-l287">287</span>}
-<span class="ln" id="datos-l288">288</span> 
-<span class="ln" id="datos-l289">289</span>export function precioTexto(precio) { //Convierte un número en texto para mostrarlo. null o undefined → "Consultar el precio", 
-<span class="ln" id="datos-l290">290</span>                                      // 0 → "Sin costo", &gt;0 → "$X.XX / kg"
-<span class="ln" id="datos-l291">291</span>                                      //Convierte null → "Consultar el precio", 0 → "Sin costo".
-<span class="ln" id="datos-l292">292</span>  if (precio === null || precio === undefined) return 'Consultar el precio';
-<span class="ln" id="datos-l293">293</span>  if (precio === 0) return 'Sin costo';
-<span class="ln" id="datos-l294">294</span>  return `$${precio.toFixed(2)} / kg`;
-<span class="ln" id="datos-l295">295</span>}
-<span class="ln" id="datos-l296">296</span> </pre></details>
+<span class="ln" id="datos-l21">21</span>];
+<span class="ln" id="datos-l22">22</span> 
+<span class="ln" id="datos-l23">23</span>// Etiquetas de estado para no repetir la lógica en cada pantalla. 
+<span class="ln" id="datos-l24">24</span>export const ESTADOS = { //Traduce 'itinerante' a texto y color. visible: false esconde "Sin verificar" sin borrar el dato.
+<span class="ln" id="datos-l25">25</span>  verificado:       { texto: 'Verificado',    clase: 'verificado',    visible: true  },
+<span class="ln" id="datos-l26">26</span>  'no-verificado':  { texto: 'Sin verificar', clase: 'no-verificado', visible: true },
+<span class="ln" id="datos-l27">27</span>  itinerante:       { texto: 'Itinerante',    clase: 'itinerante',    visible: true  }
+<span class="ln" id="datos-l28">28</span>};
+<span class="ln" id="datos-l29">29</span> 
+<span class="ln" id="datos-l30">30</span>export function estadoInfo(estado) { //Devuelve el objeto de ESTADOS para un centro dado. Si no existe, devuelve {visible: false}.
+<span class="ln" id="datos-l31">31</span>  return ESTADOS[estado] ?? { texto: '', clase: '', visible: false };
+<span class="ln" id="datos-l32">32</span>}
+<span class="ln" id="datos-l33">33</span> 
+<span class="ln" id="datos-l34">34</span>//DIRECCION, MATERIALES Y HORARIO DE CADA RECICLADORA 
+<span class="ln" id="datos-l35">35</span>export const CENTROS = [  // lista de centros de acopio, con coordenadas, materiales y precios
+<span class="ln" id="datos-l36">36</span>  // id = identificador único, nombre = texto, tipo = 'privada' o 'programa', esEjemplo = true/false, 
+<span class="ln" id="datos-l37">37</span>  // estado = 'verificado', 'no-verificado' o 'itinerante', direccion = texto, lat/lng = coordenadas, 
+<span class="ln" id="datos-l38">38</span>  // materiales = array de id de materiales, precios = objeto con precio por material, condiciones = texto, 
+<span class="ln" id="datos-l39">39</span>  // horario = texto, telefono = texto, verificado = fecha o null, fuente = texto, nota = texto o null
+<span class="ln" id="datos-l40">40</span>  // Los precios son opcionales y pueden omitirse si no se conocen.
+<span class="ln" id="datos-l41">41</span>  //La base real: 12 centros con dirección, coordenadas, materiales, precios, horario, fuente.
+<span class="ln" id="datos-l42">42</span>  // Los centros itinerantes no tienen dirección ni coordenadas fijas, solo el nombre del programa y la sede de la jornada.
+<span class="ln" id="datos-l43">43</span>  {
+<span class="ln" id="datos-l44">44</span>    id: 'chet-01',
+<span class="ln" id="datos-l45">45</span>    nombre: 'Recicla por tu Futuro',
+<span class="ln" id="datos-l46">46</span>    tipo: 'programa',
+<span class="ln" id="datos-l47">47</span>    esEjemplo: false,
+<span class="ln" id="datos-l48">48</span>    estado: 'itinerante',
+<span class="ln" id="datos-l49">49</span>    direccion: 'Domo Hábitat 1, C. Úrsulo Galván, Col. Proterritorio, C.P. 77086',
+<span class="ln" id="datos-l50">50</span>    lat: 18.53433,
+<span class="ln" id="datos-l51">51</span>    lng: -88.30371,
+<span class="ln" id="datos-l52">52</span>    materiales: ['lata', 'pet', 'papel', 'carton', 'plastico'],
+<span class="ln" id="datos-l53">53</span>    precios: {},
+<span class="ln" id="datos-l54">54</span>    condiciones:
+<span class="ln" id="datos-l55">55</span>      'Aluminio desde 2 kg, PET desde 10 kg, papel y cartón desde 30 kg, HDPE desde 30 kg. Todo limpio, separado y comprimido. Se cambia por canasta alimentaria; solo familias inscritas con identificación oficial vigente.',
+<span class="ln" id="datos-l56">56</span>    horario: 'Por jornada. Última confirmada: viernes 2 de octubre, 9:00 a 14:00. Sin fecha publicada para diciembre 2026.',
+<span class="ln" id="datos-l57">57</span>    telefono: null,
+<span class="ln" id="datos-l58">58</span>    verificado: null,
+<span class="ln" id="datos-l59">59</span>    fuente: 'Sede y fecha: HE. Dirección y coordenadas: GM.',
+<span class="ln" id="datos-l60">60</span>    nota: 'Programa estatal itinerante: la sede cambia en cada jornada.'
+<span class="ln" id="datos-l61">61</span>  },
+<span class="ln" id="datos-l62">62</span>  {
+<span class="ln" id="datos-l63">63</span>    id: 'chet-02',
+<span class="ln" id="datos-l64">64</span>    nombre: 'Transforma y Recolecta',
+<span class="ln" id="datos-l65">65</span>    tipo: 'programa',
+<span class="ln" id="datos-l66">66</span>    esEjemplo: false,
+<span class="ln" id="datos-l67">67</span>    estado: 'itinerante',
+<span class="ln" id="datos-l68">68</span>    direccion: 'Estacionamiento del Zoológico Payo Obispo, Av. Insurgentes s/n, Col. 17 de Octubre, C.P. 77015',
+<span class="ln" id="datos-l69">69</span>    lat: 18.51986,
+<span class="ln" id="datos-l70">70</span>    lng: -88.30382,
+<span class="ln" id="datos-l71">71</span>    materiales: ['electronicos'],
+<span class="ln" id="datos-l72">72</span>    precios: {},
+<span class="ln" id="datos-l73">73</span>    condiciones:
+<span class="ln" id="datos-l74">74</span>      'Recibe celulares, tabletas, computadoras, televisores, cafeteras, microondas, licuadoras, planchas, cargadores, baterías externas, impresoras y equipos de sonido.',
+<span class="ln" id="datos-l75">75</span>    horario: 'Por jornada. La de enero fue el sábado 17, 10:00 a 13:00. Sin fecha anunciada para 2026.',
+<span class="ln" id="datos-l76">76</span>    telefono: null,
+<span class="ln" id="datos-l77">77</span>    verificado: null,
+<span class="ln" id="datos-l78">78</span>    fuente: 'Sede y horario: HE. Materiales: LV y R360. Estado: QF.',
+<span class="ln" id="datos-l79">79</span>    nota: 'El 3 de noviembre de 2026 se reportó una jornada con 14 toneladas recolectadas. En 2025 también recibió llantas y aceite usado.'
+<span class="ln" id="datos-l80">80</span>  },
+<span class="ln" id="datos-l81">81</span>  {
+<span class="ln" id="datos-l82">82</span>    id: 'chet-03',
+<span class="ln" id="datos-l83">83</span>    nombre: "Recicladora Los Inge's",
+<span class="ln" id="datos-l84">84</span>    tipo: 'privada',
+<span class="ln" id="datos-l85">85</span>    esEjemplo: false,
+<span class="ln" id="datos-l86">86</span>    estado: 'verificado',
+<span class="ln" id="datos-l87">87</span>    direccion: 'Av. Constituyentes del 74, entre Otilio Montaño y Margarita Maza, C.P. 77086. Sin número exterior',
+<span class="ln" id="datos-l88">88</span>    lat: 18.5334,
+<span class="ln" id="datos-l89">89</span>    lng: -88.2956,
+<span class="ln" id="datos-l90">90</span>    materiales: ['lata', 'metal', 'pet'],
+<span class="ln" id="datos-l91">91</span>    precios: {},
+<span class="ln" id="datos-l92">92</span>    condiciones:
+<span class="ln" id="datos-l93">93</span>      'Compra aluminio (bote, perfil, traste, rin, spray), cobre, bronce, radiadores, acero inoxidable, fierro, baterías de auto y PET.',
+<span class="ln" id="datos-l94">94</span>    horario: 'Lun a Vie 9:00–17:00 · Sáb 9:00–15:30 · Dom cerrado',
+<span class="ln" id="datos-l95">95</span>    telefono: '983 141 1486',
+<span class="ln" id="datos-l96">96</span>    verificado: '2026-12-05 · llamada, en persona y Google Maps',
+<span class="ln" id="datos-l97">97</span>    fuente: 'Dirección, teléfono y materiales: RM. Horario: CM y GM.',
+<span class="ln" id="datos-l98">98</span>    nota: null
+<span class="ln" id="datos-l99">99</span>  },
+<span class="ln" id="datos-l100">100</span>  {
+<span class="ln" id="datos-l101">101</span>    id: 'chet-04',
+<span class="ln" id="datos-l102">102</span>    nombre: 'Recuperadora de Cartón del Sureste',
+<span class="ln" id="datos-l103">103</span>    tipo: 'privada',
+<span class="ln" id="datos-l104">104</span>    esEjemplo: false,
+<span class="ln" id="datos-l105">105</span>    estado: 'verificado',
+<span class="ln" id="datos-l106">106</span>    direccion: 'Zona Sin Asignación, C.P. 77014. Sin calle registrada',
+<span class="ln" id="datos-l107">107</span>    lat: 18.54259,
+<span class="ln" id="datos-l108">108</span>    lng: -88.27129,
+<span class="ln" id="datos-l109">109</span>    materiales: ['papel', 'carton'],
+<span class="ln" id="datos-l110">110</span>    precios: {},
+<span class="ln" id="datos-l111">111</span>    condiciones: 'Fibras secundarias (papel y cartón). Otros materiales requieren verificación.',
+<span class="ln" id="datos-l112">112</span>    horario: 'Lun a Vie 8:00–17:30 · Sáb 8:00–13:00 · Dom cerrado',
+<span class="ln" id="datos-l113">113</span>    telefono: '983 120 6388',
+<span class="ln" id="datos-l114">114</span>    verificado: '2026-12-05 · llamada telefónica',
+<span class="ln" id="datos-l115">115</span>    fuente: 'Dirección, teléfono y materiales: RM. Horario: CM y GM.',
+<span class="ln" id="datos-l116">116</span>    nota: null
+<span class="ln" id="datos-l117">117</span>  },
+<span class="ln" id="datos-l118">118</span>  {
+<span class="ln" id="datos-l119">119</span>    id: 'chet-05',
+<span class="ln" id="datos-l120">120</span>    nombre: 'Centro de Acopio CHETUMAL',
+<span class="ln" id="datos-l121">121</span>    tipo: 'privada',
+<span class="ln" id="datos-l122">122</span>    esEjemplo: false,
+<span class="ln" id="datos-l123">123</span>    estado: 'verificado',
+<span class="ln" id="datos-l124">124</span>    direccion: 'Col. David Gustavo, C.P. 77013. Sin calle ni número',
+<span class="ln" id="datos-l125">125</span>    lat: 18.50977,
+<span class="ln" id="datos-l126">126</span>    lng: -88.29897,
+<span class="ln" id="datos-l127">127</span>    materiales:['lata', 'carton', 'metal'],
+<span class="ln" id="datos-l128">128</span>    precios: {},
+<span class="ln" id="datos-l129">129</span>    condiciones: 'Confirmar por teléfono antes de llevar el material.',
+<span class="ln" id="datos-l130">130</span>    horario: 'Lun a Vie 8:30–16:00 · Sáb 8:30–14:00 · Dom cerrado',
+<span class="ln" id="datos-l131">131</span>    telefono: null,
+<span class="ln" id="datos-l132">132</span>    verificado: '2026-12-06 · en persona',
+<span class="ln" id="datos-l133">133</span>    fuente: 'CM y GM.',
+<span class="ln" id="datos-l134">134</span>    nota: null
+<span class="ln" id="datos-l135">135</span>  },
+<span class="ln" id="datos-l136">136</span>  {
+<span class="ln" id="datos-l137">137</span>    id: 'chet-06',
+<span class="ln" id="datos-l138">138</span>    nombre: 'Chatarrería Rogelio',
+<span class="ln" id="datos-l139">139</span>    tipo: 'privada',
+<span class="ln" id="datos-l140">140</span>    esEjemplo: false,
+<span class="ln" id="datos-l141">141</span>    estado: 'verificado',
+<span class="ln" id="datos-l142">142</span>    direccion: 'Av. Bugambilias, esquina C. Manuel Acuña 640, Col. Jardines, C.P. 77026',
+<span class="ln" id="datos-l143">143</span>    lat: 18.51245,
+<span class="ln" id="datos-l144">144</span>    lng: -88.32227,
+<span class="ln" id="datos-l145">145</span>    materiales: ['metal'],
+<span class="ln" id="datos-l146">146</span>    precios: {},
+<span class="ln" id="datos-l147">147</span>    condiciones: 'Chatarrería: compra metales. Materiales exactos no confirmados por la fuente.',
+<span class="ln" id="datos-l148">148</span>    horario: 'Lun a Vie 7:00–17:00 · Sáb 7:00–15:30 · Dom 8:00–13:00',
+<span class="ln" id="datos-l149">149</span>    telefono: '983 102 7403',
+<span class="ln" id="datos-l150">150</span>    verificado: '2026-12-05 · llamada telefónica',
+<span class="ln" id="datos-l151">151</span>    fuente: 'CM y GM.',
+<span class="ln" id="datos-l152">152</span>    notaInterna: 'La ficha no publica lista de materiales.'
+<span class="ln" id="datos-l153">153</span>  },
+<span class="ln" id="datos-l154">154</span>  {
+<span class="ln" id="datos-l155">155</span>    id: 'chet-07',
+<span class="ln" id="datos-l156">156</span>    nombre: 'Recicladora Los Chinitos 2',
+<span class="ln" id="datos-l157">157</span>    tipo: 'privada',
+<span class="ln" id="datos-l158">158</span>    esEjemplo: false,
+<span class="ln" id="datos-l159">159</span>    estado: 'no-verificado',
+<span class="ln" id="datos-l160">160</span>    direccion: 'Bermudas 280, Col. Caribe, C.P. 77086',
+<span class="ln" id="datos-l161">161</span>    lat: 18.54514,
+<span class="ln" id="datos-l162">162</span>    lng: -88.30025,
+<span class="ln" id="datos-l163">163</span>    materiales: ['pet', 'lata'],
+<span class="ln" id="datos-l164">164</span>    precios: {},
+<span class="ln" id="datos-l165">165</span>    condiciones: 'Confirmar por teléfono.',
+<span class="ln" id="datos-l166">166</span>    horario: 'Lun a Vie 9:00–18:00 · Sáb y Dom 10:00–13:00 (solo lo publica CM)',
+<span class="ln" id="datos-l167">167</span>    telefono: '983 177 3822',
+<span class="ln" id="datos-l168">168</span>    verificado: null,
+<span class="ln" id="datos-l169">169</span>    fuente: 'Dirección y teléfono: CM y GM. Horario: CM.',
+<span class="ln" id="datos-l170">170</span>    notaInterna: 'El horario de fin de semana proviene de una sola fuente.'
+<span class="ln" id="datos-l171">171</span>  },
+<span class="ln" id="datos-l172">172</span>  {
+<span class="ln" id="datos-l173">173</span>    id: 'chet-08',
+<span class="ln" id="datos-l174">174</span>    nombre: 'La Chatarra',
+<span class="ln" id="datos-l175">175</span>    tipo: 'privada',
+<span class="ln" id="datos-l176">176</span>    esEjemplo: false,
+<span class="ln" id="datos-l177">177</span>    estado: 'verificado',
+<span class="ln" id="datos-l178">178</span>    direccion: 'Av. Maxuxac Mz 230 Lt 7, Col. Proterritorio, C.P. 77086',
+<span class="ln" id="datos-l179">179</span>    lat: 18.53203,
+<span class="ln" id="datos-l180">180</span>    lng: -88.28703,
+<span class="ln" id="datos-l181">181</span>    materiales: ['metal'],
+<span class="ln" id="datos-l182">182</span>    precios: {},
+<span class="ln" id="datos-l183">183</span>    condiciones: 'Desechos metálicos. El registro la clasifica como comercio al por mayor de desechos metálicos.',
+<span class="ln" id="datos-l184">184</span>    horario: 'Horario sin confirmar',
+<span class="ln" id="datos-l185">185</span>    telefono: '983 118 4185',
+<span class="ln" id="datos-l186">186</span>    verificado: '2026-12-06 · en persona',
+<span class="ln" id="datos-l187">187</span>    fuente: 'GM, CM y ME.',
+<span class="ln" id="datos-l188">188</span>    notaInterna: 'Las fuentes dan dos domicilios distintos: Av. Maxuxac Mz 230 Lt 7 (GM) y Av. Machuxac 376 L3 (ME). También dos teléfonos: 983 118 4185 y 983 137 4397. Requiere verificación.'
+<span class="ln" id="datos-l189">189</span>  },
+<span class="ln" id="datos-l190">190</span>  {
+<span class="ln" id="datos-l191">191</span>    id: 'chet-09',
+<span class="ln" id="datos-l192">192</span>    nombre: 'Recuperadora del Sur',
+<span class="ln" id="datos-l193">193</span>    tipo: 'privada',
+<span class="ln" id="datos-l194">194</span>    esEjemplo: false,
+<span class="ln" id="datos-l195">195</span>    estado: 'verificado',
+<span class="ln" id="datos-l196">196</span>    direccion: 'C.P. 77086. Sin calle registrada',
+<span class="ln" id="datos-l197">197</span>    lat: 18.53219,
+<span class="ln" id="datos-l198">198</span>    lng: -88.2907,
+<span class="ln" id="datos-l199">199</span>    materiales: ['pet', 'metal', 'lata'],
+<span class="ln" id="datos-l200">200</span>    precios: {},
+<span class="ln" id="datos-l201">201</span>    condiciones: 'Materiales no documentados. Confirmar por teléfono.',
+<span class="ln" id="datos-l202">202</span>    horario: 'Lun a Vie 8:00–14:00 y 15:00–18:00 · Sáb 8:00–14:00 · Dom cerrado',
+<span class="ln" id="datos-l203">203</span>    telefono: null,
+<span class="ln" id="datos-l204">204</span>    verificado: '2026-12-06 · en persona',
+<span class="ln" id="datos-l205">205</span>    fuente: 'CM y GM.',
+<span class="ln" id="datos-l206">206</span>    nota: null
+<span class="ln" id="datos-l207">207</span>  },
+<span class="ln" id="datos-l208">208</span>  {
+<span class="ln" id="datos-l209">209</span>    id: 'chet-10',
+<span class="ln" id="datos-l210">210</span>    nombre: 'Recicladora Los Peques',
+<span class="ln" id="datos-l211">211</span>    tipo: 'privada',
+<span class="ln" id="datos-l212">212</span>    esEjemplo: false,
+<span class="ln" id="datos-l213">213</span>    estado: 'verificado',
+<span class="ln" id="datos-l214">214</span>    direccion: 'C.P. 77010. Sin calle registrada',
+<span class="ln" id="datos-l215">215</span>    lat: 18.52368,
+<span class="ln" id="datos-l216">216</span>    lng: -88.28434,
+<span class="ln" id="datos-l217">217</span>    materiales: ['metal', 'lata', 'carton', 'pet'],
+<span class="ln" id="datos-l218">218</span>    precios: {},
+<span class="ln" id="datos-l219">219</span>    condiciones: 'Confirmar por teléfono.',
+<span class="ln" id="datos-l220">220</span>    horario: 'Lun a Vie 8:00–17:00 · Sáb 8:00–14:00 · Dom cerrado',
+<span class="ln" id="datos-l221">221</span>    telefono: null,
+<span class="ln" id="datos-l222">222</span>    verificado: '2026-12-06 · en persona, antes de la lluvia', 
+<span class="ln" id="datos-l223">223</span>    fuente: 'CM y GM.',
+<span class="ln" id="datos-l224">224</span>    nota: null
+<span class="ln" id="datos-l225">225</span>  },
+<span class="ln" id="datos-l226">226</span>  {
+<span class="ln" id="datos-l227">227</span>    id: 'chet-11',
+<span class="ln" id="datos-l228">228</span>    nombre: 'Recicladora del Sureste',
+<span class="ln" id="datos-l229">229</span>    tipo: 'privada',
+<span class="ln" id="datos-l230">230</span>    esEjemplo: false,
+<span class="ln" id="datos-l231">231</span>    estado: 'no-verificado',
+<span class="ln" id="datos-l232">232</span>    direccion: 'Av. Insurgentes 118, C.P. 77010.',
+<span class="ln" id="datos-l233">233</span>    lat: 18.51776,
+<span class="ln" id="datos-l234">234</span>    lng: -88.2867,
+<span class="ln" id="datos-l235">235</span>    materiales: ['papel', 'carton'],
+<span class="ln" id="datos-l236">236</span>    precios: {},
+<span class="ln" id="datos-l237">237</span>    condiciones: 'Papel y cartón, según la categoría del directorio. Requiere verificación.',
+<span class="ln" id="datos-l238">238</span>    horario: 'Horario sin confirmar',
+<span class="ln" id="datos-l239">239</span>    telefono: null,
+<span class="ln" id="datos-l240">240</span>    verificado: null,
+<span class="ln" id="datos-l241">241</span>    fuente: 'PM, CM y GM.',
+<span class="ln" id="datos-l242">242</span>    notaInterna: ''
+<span class="ln" id="datos-l243">243</span>  },
+<span class="ln" id="datos-l244">244</span>  {
+<span class="ln" id="datos-l245">245</span>    id: 'chet-12',
+<span class="ln" id="datos-l246">246</span>    nombre: 'Centro Industrial de Reciclaje del Sur',
+<span class="ln" id="datos-l247">247</span>    tipo: 'privada',
+<span class="ln" id="datos-l248">248</span>    esEjemplo: false,
+<span class="ln" id="datos-l249">249</span>    estado: 'no-verificado',
+<span class="ln" id="datos-l250">250</span>    direccion: 'Carretera Federal s/n, C.P. 77965',
+<span class="ln" id="datos-l251">251</span>    lat: 18.51652,
+<span class="ln" id="datos-l252">252</span>    lng: -88.37513,
+<span class="ln" id="datos-l253">253</span>    materiales: ['pet', 'lata', 'vidrio', 'metal'],
+<span class="ln" id="datos-l254">254</span>    precios: {},
+<span class="ln" id="datos-l255">255</span>    condiciones: 'Verifica antes de acudir',
+<span class="ln" id="datos-l256">256</span>    horario: 'No publicado', 
+<span class="ln" id="datos-l257">257</span>    telefono: '998 839 0976',
+<span class="ln" id="datos-l258">258</span>    verificado: null,
+<span class="ln" id="datos-l259">259</span>    fuente: 'CM y GM.',
+<span class="ln" id="datos-l260">260</span>    notaInterna: 'Las coordenadas quedan a unos 7.5 km al poniente del centro de Chetumal: confirmar si el predio está dentro de la ciudad. El teléfono tiene lada de Cancún (998).'
+<span class="ln" id="datos-l261">261</span>  }
+<span class="ln" id="datos-l262">262</span>]
+<span class="ln" id="datos-l263">263</span> 
+<span class="ln" id="datos-l264">264</span>export function materialPorId(id) { //Convierte 'pet' en "Botella PET" para mostrarlo.
+<span class="ln" id="datos-l265">265</span>  return MATERIALES.find((m) =&gt; m.id === id) ?? null;
+<span class="ln" id="datos-l266">266</span>}
+<span class="ln" id="datos-l267">267</span> 
+<span class="ln" id="datos-l268">268</span>export function centrosPorMaterial(id) { //Filtra por material. Hoy nadie la usa (cada pantalla filtra a su modo).
+<span class="ln" id="datos-l269">269</span>  if (!id || id === 'todos') return CENTROS;
+<span class="ln" id="datos-l270">270</span>  return CENTROS.filter((c) =&gt; c.materiales.includes(id));
+<span class="ln" id="datos-l271">271</span>}
+<span class="ln" id="datos-l272">272</span> 
+<span class="ln" id="datos-l273">273</span>//Fórmula de Haversine: distancia real entre dos coordenadas.
+<span class="ln" id="datos-l274">274</span>export function distanciaKm(lat1, lng1, lat2, lng2) { //Calcula la distancia entre dos coordenadas geográficas en km usando la fórmula de Haversine.
+<span class="ln" id="datos-l275">275</span>  const R = 6371; //RADIO DE LA TIERRA EN KM
+<span class="ln" id="datos-l276">276</span>  const rad = (grados) =&gt; (grados * Math.PI) / 180;
+<span class="ln" id="datos-l277">277</span> 
+<span class="ln" id="datos-l278">278</span>  const dLat = rad(lat2 - lat1);
+<span class="ln" id="datos-l279">279</span>  const dLng = rad(lng2 - lng1);
+<span class="ln" id="datos-l280">280</span> 
+<span class="ln" id="datos-l281">281</span>  const a =
+<span class="ln" id="datos-l282">282</span>    Math.sin(dLat / 2) ** 2 +
+<span class="ln" id="datos-l283">283</span>    Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
+<span class="ln" id="datos-l284">284</span> 
+<span class="ln" id="datos-l285">285</span>  return 2 * R * Math.asin(Math.sqrt(a));
+<span class="ln" id="datos-l286">286</span>}
+<span class="ln" id="datos-l287">287</span> 
+<span class="ln" id="datos-l288">288</span>export function precioTexto(precio) { //Convierte un número en texto para mostrarlo. null o undefined → "Consultar el precio", 
+<span class="ln" id="datos-l289">289</span>                                      // 0 → "Sin costo", &gt;0 → "$X.XX / kg"
+<span class="ln" id="datos-l290">290</span>                                      //Convierte null → "Consultar el precio", 0 → "Sin costo".
+<span class="ln" id="datos-l291">291</span>  if (precio === null || precio === undefined) return 'Consultar el precio';
+<span class="ln" id="datos-l292">292</span>  if (precio === 0) return 'Sin costo';
+<span class="ln" id="datos-l293">293</span>  return `$${precio.toFixed(2)} / kg`;
+<span class="ln" id="datos-l294">294</span>}
+<span class="ln" id="datos-l295">295</span> </pre></details>
 </section>
 <section id="utils" class="seccion-manual">
 <h2><span class="num-seccion">4.</span> js/utils.js — ayudas compartidas</h2>
@@ -1260,7 +1259,7 @@ teléfono sigue mostrando la versión vieja y parece que el cambio no se guardó
 <span class="ln" id="sw-l2">2</span>// sw.js — SERVICE WORKER (modo offline)
 <span class="ln" id="sw-l3">3</span>// Guarda la app en caché la primera visita y luego sirve desde ahí.
 <span class="ln" id="sw-l4">4</span>// Si cambias archivos, sube la versión de CACHE para forzar recarga.
-<span class="ln" id="sw-l5">5</span>const CACHE = 'reciclatech-v2';
+<span class="ln" id="sw-l5">5</span>const CACHE = 'reciclatech-v3';
 <span class="ln" id="sw-l6">6</span> 
 <span class="ln" id="sw-l7">7</span>const ARCHIVOS = [
 <span class="ln" id="sw-l8">8</span>  './',

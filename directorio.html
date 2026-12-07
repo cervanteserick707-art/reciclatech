@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Centros de acopio de Othón P. Blanco: qué materiales reciben, precios y condiciones de entrega.">
+  <meta name="theme-color" content="#0f7a4d">
+  <title>Directorio de centros de acopio — ReciclaTech</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icono-192.png">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="envoltura barra__fila">
+      <a class="marca" href="index.html">
+        <svg class="marca__logo" viewBox="0 0 120 120" width="44" height="44" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad-planta" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color: var(--logo-verde-claro)" />
+              <stop offset="100%" style="stop-color: var(--logo-verde-oscuro)" />
+            </linearGradient>
+            <linearGradient id="grad-brillo" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="url(#grad-planta)" />
+          <ellipse cx="60" cy="34" rx="40" ry="22" fill="url(#grad-brillo)" />
+          <path class="hoja" d="M36 82 C42 64, 58 55, 84 55 C72 68, 56 76, 44 72 C40 76, 39 80, 38 85 Z" />
+          <path class="hoja" d="M44 63 C54 50, 72 47, 87 55 C72 52, 56 54, 44 63 Z" />
+        </svg>
+        <span class="marca__texto">Recicla<strong>Tech</strong></span>
+      </a>
+
+      <button class="menu" type="button" data-menu aria-expanded="false"
+              aria-controls="nav-principal" aria-label="Abrir menú">☰</button>
+
+      <nav id="nav-principal" class="nav" data-nav data-abierto="false" aria-label="Principal">
+        <a href="escanear.html">Escanear</a>
+        <a href="mapa.html">Mapa</a>
+        <a href="directorio.html">Directorio</a>
+        <a href="acerca.html">Acerca</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltura seccion">
+    <h1>Centros de acopio</h1>
+    <p class="entrada">
+      Filtra por material y revisa precios, horarios y condiciones antes de llevar tu residuo.
+    </p>
+
+    <p class="aviso">
+      <strong>Directorio levantado el 02/12/2026</strong> a partir de directorios públicos
+      y Google Maps. Confirma por teléfono antes de acudir. Dato clave: ningún registro
+      del padrón de SEMA está en Chetumal.
+    </p>
+
+    <ul class="filtros" data-filtros aria-label="Filtrar por material"></ul>
+
+    <p>
+      <label class="sr-only" for="buscador">Buscar centro o dirección</label>
+      <input class="campo" id="buscador" type="search" data-buscador
+             placeholder="Buscar por nombre o dirección…" autocomplete="off">
+    </p>
+
+    <p>
+      <button class="boton boton--fantasma boton--mini" type="button" data-geo>
+        Usar mi ubicación
+      </button>
+      <span class="tarjeta__meta" data-contador></span>
+    </p>
+
+    <div class="rejilla" data-lista></div>
+  </main>
+
+  <footer class="envoltura pie">
+    <p>ReciclaTech · Proyecto de código abierto · Licencia MIT · Chetumal, Quintana Roo</p>
+  </footer>
+
+  <script src="js/app.js" type="module"></script>
+  <script src="js/directorio.js" type="module"></script>
+</body>
+</html>

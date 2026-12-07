@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Identifica tus residuos y encuentra el centro de acopio más cercano en Othón P. Blanco.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PAGINA WEB DE RECICLATECH-BETA 0.1</title>
+    <style>
+     /*variables del css de los tono oscuro y clalo */
+     /* al igual que el logo y estilo de la pagina */
+     /* ya no aguanto :< */
+
+        :root {
+            --fondo-pagina: #ffffff;
+            --texto-principal: #1b1b1b;
+            --logo-verde-claro: #a4d243;
+            --logo-verde-oscuro: #5c8a24;
+            --logo-hoja: #ffffff;
+            --logo-sombra: rgba(0, 0, 0, 0.25);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --fondo-pagina: #121212;
+                --texto-principal: #f1f1f1;
+                --logo-verde-claro: #76a829;
+                --logo-verde-oscuro: #365712;
+                --logo-hoja: #e8f5e9;
+                --logo-sombra: rgba(118, 168, 41, 0.35);
+            }
+        }
+        body {
+            background-color: var(--fondo-pagina);
+            color: var(--texto-principal);
+            font-family: Arial, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            margin: 24px;
+        }
+        .encabezado {
+            display: flex;
+            align-items: center; 
+            gap: 16px; 
+            margin-bottom: 24px;
+        }
+
+        .encabezado h1 {
+            margin: 0; 
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-planta {
+            display: flex;
+            border-radius: 50%;
+            filter: drop-shadow(0 6px 8px var(--logo-sombra));
+            transition: transform 0.25s ease, filter 0.3s ease;
+        }
+
+        .logo-planta:hover {
+            transform: scale(1.07);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="encabezado">
+        <a href="#" class="logo-planta" aria-label="Inicio">
+            <svg viewBox="0 0 120 120" width="60" height="60" xmlns="http://w3.org">
+                <defs>
+                    <linearGradient id="fondo-verde" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color: var(--logo-verde-claro);" />
+                        <stop offset="100%" style="stop-color: var(--logo-verde-oscuro);" />
+                    </linearGradient>
+                    <linearGradient id="brillo-superior" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                    </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="54" fill="url(#fondo-verde)" />
+                <ellipse cx="60" cy="34" rx="40" ry="22" fill="url(#brillo-superior)" />
+                <path d="M36 82 C42 64, 58 55, 84 55 C72 68, 56 76, 44 72 C40 76, 39 80, 38 85 Z" 
+                      fill="var(--logo-hoja)" />
+                <path d="M44 63 C54 50, 72 47, 87 55 C72 52, 56 54, 44 63 Z" 
+                      fill="var(--logo-hoja)" />
+            </svg>
+        </a>
+        <h1>RECICLATECH</h1>
+    </header>
+    <h2>Objetivo:</h2>
+    <p style="max-width: 650px; line-height: 1.6;">
+        Desarrollar una aplicación web y móvil de código abierto que, 
+        mediante el reconocimiento de imágenes, identifique el tipo de material 
+        reciclable presente en una fotografía y conecte al usuario con 
+        los centros de acopio más cercanos que lo reciben, con 
+        el fin de facilitar y fomentar la cultura del reciclaje 
+        en la comunidad, reduciendo la cantidad de residuos aprovechables 
+        que son desechados incorrectamente.
+    </p>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const logo = document.querySelector('.logo-planta');
+            logo.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.location.href = 'index.html';
+            });
+        });
+        console.log("ReciclaTech v0.1 - Página de inicio cargada correctamente.");
+
+        localStorage.setItem('ultimaVisita', new Date().toISOString());
+        console.log("ReciclaTech v0.1 - Última visita registrada.");
+        logo.addEventListener('mouseover', () => {
+            logo.style.filter = 'drop-shadow(0 8px 12px var(--logo-sombra))';
+        });
+        logo.addEventListener('mouseout', () => {
+            logo.style.filter = 'drop-shadow(0 6px 8px var(--logo-sombra))';
+        });
+        initializeApp({
+            apiKey: "YOUR_API_KEY",
+            authDomain: "your-app.firebaseapp.com",
+            projectId: "your-app",
+            storageBucket: "your-app.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        });
+        // Función de inicialización de la aplicación
+        function initializeApp(config) {
+            console.log("ReciclaTech v0.1 - Inicializando la aplicación con la configuración:", config);
+            // Aquí se podrían agregar más inicializaciones, como la configuración de servicios externos,
+            // la carga de datos iniciales, etc.
+        }
+    </script>
+
+</body>
+</html>

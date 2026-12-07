@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Identifica tus residuos reciclables y encuentra el centro de acopio más cercano en Othón P. Blanco, Quintana Roo.">
+  <meta name="theme-color" content="#0f7a4d">
+  <title>ReciclaTech — Recicla fácil en Chetumal</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icono-192.png">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="envoltura barra__fila">
+      <a class="marca" href="index.html">
+        <svg class="marca__logo" viewBox="0 0 120 120" width="44" height="44" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad-planta" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color: var(--logo-verde-claro)" />
+              <stop offset="100%" style="stop-color: var(--logo-verde-oscuro)" />
+            </linearGradient>
+            <linearGradient id="grad-brillo" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="url(#grad-planta)" />
+          <ellipse cx="60" cy="34" rx="40" ry="22" fill="url(#grad-brillo)" />
+          <path class="hoja" d="M36 82 C42 64, 58 55, 84 55 C72 68, 56 76, 44 72 C40 76, 39 80, 38 85 Z" />
+          <path class="hoja" d="M44 63 C54 50, 72 47, 87 55 C72 52, 56 54, 44 63 Z" />
+        </svg>
+        <span class="marca__texto">Recicla<strong>Tech</strong></span>
+      </a>
+
+      <button class="menu" type="button" data-menu aria-expanded="false"
+              aria-controls="nav-principal" aria-label="Abrir menú">☰</button>
+
+      <nav id="nav-principal" class="nav" data-nav data-abierto="false" aria-label="Principal">
+        <a href="escanear.html">Escanear</a>
+        <a href="mapa.html">Mapa</a>
+        <a href="directorio.html">Directorio</a>
+        <a href="acerca.html">Acerca</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="envoltura">
+        <p class="etiqueta">Othón P. Blanco · Quintana Roo</p>
+        <h1>Fotografía tu residuo. Te decimos dónde llevarlo.</h1>
+        <p class="entrada">
+          Identifica PET, latas, cartón, papel, vidrio, metales y electrónicos, y encuentra
+          el centro de acopio más cercano que los recibe: horario y condiciones de entrega.
+        </p>
+        <div class="acciones">
+          <a class="boton boton--primario" href="escanear.html">Escanear residuo</a>
+          <a class="boton boton--fantasma" href="directorio.html">Ver centros de acopio</a>
+        </div>
+        <p class="conexion" data-conexion data-estado="online">Con conexión</p>
+      </div>
+    </section>
+
+    <section class="envoltura seccion" aria-labelledby="titulo-problema">
+      <h2 id="titulo-problema">El problema</h2>
+      <p>
+        En Chetumal no existe un directorio público de centros de acopio. La mayoría de
+        los residuos aprovechables termina en la basura común y de ahí en ríos, lagunas y
+        la bahía. ReciclaTech conecta el residuo con quien lo compra.
+      </p>
+    </section>
+
+    <section class="envoltura seccion" aria-labelledby="titulo-pasos">
+      <h2 id="titulo-pasos">Cómo funciona</h2>
+      <ol class="pasos">
+        <li><strong>Fotografía</strong> el residuo con la cámara del celular.</li>
+        <li><strong>Identifica</strong> el material: PET, lata, cartón, papel, vidrio, metal o electrónico.</li>
+        <li><strong>Lleva</strong> el material al centro más cercano que lo recibe.</li>
+      </ol>
+    </section>
+
+    <section class="envoltura seccion" aria-labelledby="titulo-datos">
+      <h2 id="titulo-datos">Estado de los datos</h2>
+      <p class="aviso">
+        El directorio tiene <strong>12 centros</strong> levantados el 02/12/2026 con
+        fuentes públicas. Los precios se muestran como "Consultar" hasta que se
+        confirmen por teléfono.
+      </p>
+      <p>
+        Hallazgo del levantamiento: el padrón público de la SEMA no tiene ningún
+        centro de acopio en Chetumal. Este directorio empieza a llenar ese vacío.
+      </p>
+    </section>
+  </main>
+
+  <footer class="envoltura pie">
+    <p>ReciclaTech · Proyecto de código abierto · Licencia MIT · Chetumal, Quintana Roo</p>
+  </footer>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>
+

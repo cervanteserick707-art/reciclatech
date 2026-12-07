@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Acerca de ReciclaTech: objetivo, alcance, licencia y cómo replicarlo en tu municipio.">
+  <meta name="theme-color" content="#0f7a4d">
+  <title>Acerca del proyecto — ReciclaTech</title>
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="envoltura barra__fila">
+      <a class="marca" href="index.html">
+        <svg class="marca__logo" viewBox="0 0 120 120" width="44" height="44" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad-planta" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color: var(--logo-verde-claro)" />
+              <stop offset="100%" style="stop-color: var(--logo-verde-oscuro)" />
+            </linearGradient>
+            <linearGradient id="grad-brillo" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="url(#grad-planta)" />
+          <ellipse cx="60" cy="34" rx="40" ry="22" fill="url(#grad-brillo)" />
+          <path class="hoja" d="M36 82 C42 64, 58 55, 84 55 C72 68, 56 76, 44 72 C40 76, 39 80, 38 85 Z" />
+          <path class="hoja" d="M44 63 C54 50, 72 47, 87 55 C72 52, 56 54, 44 63 Z" />
+        </svg>
+        <span class="marca__texto">Recicla<strong>Tech</strong></span>
+      </a>
+
+      <button class="menu" type="button" data-menu aria-expanded="false"
+              aria-controls="nav-principal" aria-label="Abrir menú">☰</button>
+
+      <nav id="nav-principal" class="nav" data-nav data-abierto="false" aria-label="Principal">
+        <a href="escanear.html">Escanear</a>
+        <a href="mapa.html">Mapa</a>
+        <a href="directorio.html">Directorio</a>
+        <a href="acerca.html">Acerca</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltura seccion">
+    <h1>Acerca de ReciclaTech</h1>
+
+    <section aria-labelledby="objetivo">
+      <h2 id="objetivo">Objetivo del proyecto</h2>
+      <p>
+        Desarrollar una aplicación web y móvil de código abierto que, mediante el
+        reconocimiento de imágenes, identifique el tipo de material reciclable presente
+        en una fotografía y conecte al usuario con los centros de acopio más cercanos
+        que lo reciben.
+      </p>
+      <p>
+        Con el fin de facilitar y fomentar la cultura del reciclaje en la comunidad,
+        reduciendo la cantidad de residuos aprovechables que son desechados incorrectamente.
+      </p>
+    </section>
+
+    <section aria-labelledby="alcance">
+      <h2 id="alcance">Alcance del prototipo</h2>
+      <ul>
+        <li>Directorio de centros de acopio de Othón P. Blanco, con precio y condiciones.</li>
+        <li>Mapa interactivo y orden por cercanía usando el GPS del dispositivo.</li>
+        <li>Captura fotográfica del residuo con confirmación manual del material.</li>
+        <li>El directorio y los puntos del mapa no dependen de internet; las calles del mapa sí.</li>
+      </ul>
+      <p class="aviso">
+        El clasificador automático de imágenes está en desarrollo. Esta versión no
+        afirma reconocer el material por sí sola: la persona confirma el tipo.
+      </p>
+    </section>
+
+    <section aria-labelledby="datos">
+      <h2 id="datos">Sobre los datos</h2>
+      <p>
+        Los centros provienen de directorios públicos y Google Maps; cada ficha indica
+        su fuente. Los precios son de referencia y pueden cambiar sin aviso.
+      </p>
+    </section>
+
+    <section aria-labelledby="licencia">
+      <h2 id="licencia">Licencia y replicabilidad</h2>
+      <p>
+        El proyecto se distribuye bajo licencia MIT: cualquier plantel, municipio u
+        organización puede usarlo, adaptarlo y redistribuirlo sin costo. Los datos de
+        cada municipio viven en un solo archivo, <code>js/datos.js</code>, para que
+        adoptarlo no requiera conocimientos avanzados.
+      </p>
+    </section>
+  </main>
+
+  <footer class="envoltura pie">
+    <p>ReciclaTech · Proyecto de código abierto · Licencia MIT · Chetumal, Quintana Roo</p>
+  </footer>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fotografía tu residuo y elige el material para encontrar dónde reciclarlo en Othón P. Blanco.">
+  <meta name="theme-color" content="#0f7a4d">
+  <title>Escanear residuo — ReciclaTech</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icono-192.png">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="envoltura barra__fila">
+      <a class="marca" href="index.html">
+        <svg class="marca__logo" viewBox="0 0 120 120" width="44" height="44" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad-planta" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color: var(--logo-verde-claro)" />
+              <stop offset="100%" style="stop-color: var(--logo-verde-oscuro)" />
+            </linearGradient>
+            <linearGradient id="grad-brillo" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="url(#grad-planta)" />
+          <ellipse cx="60" cy="34" rx="40" ry="22" fill="url(#grad-brillo)" />
+          <path class="hoja" d="M36 82 C42 64, 58 55, 84 55 C72 68, 56 76, 44 72 C40 76, 39 80, 38 85 Z" />
+          <path class="hoja" d="M44 63 C54 50, 72 47, 87 55 C72 52, 56 54, 44 63 Z" />
+        </svg>
+        <span class="marca__texto">Recicla<strong>Tech</strong></span>
+      </a>
+
+      <button class="menu" type="button" data-menu aria-expanded="false"
+              aria-controls="nav-principal" aria-label="Abrir menú">☰</button>
+
+      <nav id="nav-principal" class="nav" data-nav data-abierto="false" aria-label="Principal">
+        <a href="escanear.html">Escanear</a>
+        <a href="mapa.html">Mapa</a>
+        <a href="directorio.html">Directorio</a>
+        <a href="acerca.html">Acerca</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltura seccion">
+    <h1>¿Qué vas a reciclar?</h1>
+    <p class="entrada">
+      Toma una foto del residuo y confirma el material. El reconocimiento automático
+      está en desarrollo; por ahora tú eliges y nosotros te decimos dónde llevarlo.
+    </p>
+    
+    <div class="camara">
+      <video data-video playsinline muted hidden></video>
+      <img data-foto alt="Fotografía del residuo" hidden>
+      <canvas data-canvas hidden></canvas>
+    </div>
+
+    <p class="acciones">
+      <button class="boton boton--primario" type="button" data-iniciar>Activar cámara</button>
+      <button class="boton boton--fantasma" type="button" data-capturar hidden>Tomar foto</button>
+      <button class="boton boton--fantasma" type="button" data-reiniciar hidden>Otra foto</button>
+    </p>
+
+    <p class="aviso" data-mensaje hidden></p>
+
+    <h2 id="titulo-material">Confirma el material</h2>
+    <ul class="filtros" data-materiales aria-labelledby="titulo-material"></ul>
+
+    <div data-resultados></div>
+  </main>
+
+  <footer class="envoltura pie">
+    <p>ReciclaTech · Proyecto de código abierto · Licencia MIT · Chetumal, Quintana Roo</p>
+  </footer>
+
+  <script src="js/app.js" type="module"></script>
+  <script src="js/escanear.js" type="module"></script>
+</body>
+</html>

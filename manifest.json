@@ -1,0 +1,18 @@
+{
+  "name": "ReciclaTech — Recicla en Chetumal",
+  "short_name": "ReciclaTech",
+  "description": "Identifica tus residuos y encuentra el centro de acopio más cercano en Othón P. Blanco.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbfdfc",
+  "theme_color": "#0f7a4d",
+  "icons": [
+    { "src": "assets/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

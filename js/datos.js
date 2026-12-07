@@ -237,7 +237,7 @@ export const CENTROS = [  // lista de centros de acopio, con coordenadas, materi
     precios: {},
     condiciones: 'Papel y cartón, según la categoría del directorio. Requiere verificación.',
     horario: 'Horario sin confirmar',
-    telefono: '',
+    telefono: null,
     verificado: null,
     fuente: 'PM, CM y GM.',
     notaInterna: ''
@@ -256,7 +256,7 @@ export const CENTROS = [  // lista de centros de acopio, con coordenadas, materi
     condiciones: 'Verifica antes de acudir',
     horario: 'No publicado', 
     telefono: '998 839 0976',
-    verificado: '2026-12-06 · en persona',
+    verificado: null,
     fuente: 'CM y GM.',
     notaInterna: 'Las coordenadas quedan a unos 7.5 km al poniente del centro de Chetumal: confirmar si el predio está dentro de la ciudad. El teléfono tiene lada de Cancún (998).'
   }

@@ -8,7 +8,7 @@ import { //pinta y filtra la lista de centros de acopio, materiales, precios y e
   precioTexto,
   estadoInfo
 } from './datos.js';
-import { esc, tieneCoordenadas } from './utils.js';
+import { esc, tieneCoordenadas, evidencia } from './utils.js';
 
 const contenedorFiltros = document.querySelector('[data-filtros]');
 const contador = document.querySelector('[data-contador]');
@@ -60,6 +60,10 @@ function popupDe(centro) {
           target="_blank" rel="noopener">Cómo llegar</a>`
     : 'Ubicación pendiente';
 
+  const verificacion = evidencia(centro)
+    ? `<small class="popup__evidencia">✔ ${esc(evidencia(centro))}</small><br>`
+    : '';
+
   return `
     <strong>${esc(centro.nombre)}</strong><br>
     ${etiqueta.visible ? `<em>${etiqueta.texto}</em><br>` : ''}
@@ -67,6 +71,7 @@ function popupDe(centro) {
     <small>${materiales}</small><br>
     <small>${precios}</small><br>
     <small>${esc(centro.horario)}</small>${telefono}<br>
+    ${verificacion}
     ${enlace}`;
 }
 

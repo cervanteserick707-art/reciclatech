@@ -7,7 +7,7 @@ import {
   distanciaKm,
   estadoInfo
 } from './datos.js';
-import { esc, normalizar, tieneCoordenadas } from './utils.js';
+import { esc, normalizar, tieneCoordenadas, evidencia } from './utils.js';
 
 const contenedorFiltros = document.querySelector('[data-filtros]');
 const lista = document.querySelector('[data-lista]');
@@ -94,6 +94,11 @@ function crearTarjeta(centro) {
     ? `<p class="tarjeta__nota">${esc(centro.nota)}</p>`
     : '';
 
+  // La evidencia solo aparece en centros verificados: fecha y cómo se comprobó.
+  const verificacion = evidencia(centro)
+    ? `<p class="tarjeta__evidencia">✔ ${esc(evidencia(centro))}</p>`
+    : '';
+
   return `
     <article class="tarjeta">
       <div class="tarjeta__cab">
@@ -105,6 +110,7 @@ function crearTarjeta(centro) {
       <dl class="precios">${precios}</dl>
       <p class="tarjeta__dir">${esc(centro.condiciones)}</p>
       ${nota}
+      ${verificacion}
       <p class="tarjeta__meta">Horario: ${esc(centro.horario)}</p>
       <div class="tarjeta__pie">
         <span class="tarjeta__meta">${distancia}${telefono}</span>

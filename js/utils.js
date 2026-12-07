@@ -19,3 +19,12 @@ export function tieneCoordenadas(centro) {  //→ dice si un centro se puede pin
   return Number.isFinite(centro?.lat) && Number.isFinite(centro?.lng);
 }
 
+// Devuelve la evidencia SOLO si el centro está marcado como verificado.
+// Así un centro ámbar nunca muestra una fecha de verificación.
+export function evidencia(centro) {
+  return centro?.estado === 'verificado' && centro.verificado
+    ? String(centro.verificado)
+    : '';
+}
+
+

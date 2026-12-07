@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReciclaTech — Manual del código</title>
+<meta name="description" content="Explicación archivo por archivo del código de ReciclaTech, con números de línea.">
+<style>
+:root {
+  --verde: #0f7a4d;
+  --verde-oscuro: #0a5737;
+  --ambar: #d08a00;
+  --azul: #2a6fb0;
+  --fondo: #fbfdfc;
+  --tinta: #12211c;
+  --gris: #5b6b64;
+  --linea: #dbe5e0;
+  --suave: #eef5f1;
+  --codigo-fondo: #10201a;
+  --codigo-texto: #e8f3ee;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body {
+  margin: 0; background: var(--fondo); color: var(--tinta);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+header.portada {
+  background: var(--verde); color: #fff;
+  padding: clamp(2.5rem, 6vw, 4rem) 1.25rem;
+}
+.ancho { max-width: 1180px; margin: 0 auto }
+header.portada h1 { margin: 0 0 .4rem; font-size: clamp(1.8rem, 4.5vw, 2.8rem); letter-spacing: -.02em }
+header.portada p { margin: 0; max-width: 60ch; opacity: .92 }
+header.portada code { background: rgba(255,255,255,.16); color: #fff }
+
+.diseno { display: block }
+@media (min-width: 980px) {
+  .diseno { display: grid; grid-template-columns: 280px 1fr; gap: 2.5rem; align-items: start }
+  nav.indice { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto }
+}
+nav.indice {
+  background: var(--suave); border: 1px solid var(--linea); border-radius: 14px;
+  padding: 1rem; margin: 1.5rem 0;
+}
+nav.indice h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gris); margin: 0 0 .6rem }
+nav.indice ol { margin: 0; padding: 0; list-style: none; counter-reset: idx }
+nav.indice li { margin: .15rem 0 }
+nav.indice a {
+  display: flex; gap: .55rem; text-decoration: none; color: var(--tinta);
+  padding: .35rem .45rem; border-radius: 8px; font-size: .9rem;
+}
+nav.indice a:hover { background: #fff; color: var(--verde-oscuro) }
+nav.indice a span {
+  flex: 0 0 1.6rem; text-align: right; color: var(--verde); font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem 5rem }
+.seccion-manual { margin: 0 0 3.5rem; scroll-margin-top: 1rem }
+h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin: 2.5rem 0 .8rem; line-height: 1.25 }
+h2 .num-seccion { color: var(--verde); font-variant-numeric: tabular-nums }
+h3 { font-size: 1.05rem; margin: 1.6rem 0 .5rem; color: var(--verde-oscuro) }
+p, li { max-width: 82ch }
+ul, ol { padding-left: 1.3rem }
+li { margin: .3rem 0 }
+code {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .88em;
+  background: var(--suave); padding: .08rem .35rem; border-radius: 4px;
+}
+.ruta-archivo { color: var(--gris); font-size: .9rem; margin: -.4rem 0 .8rem }
+.ruta-archivo code { font-size: .95em }
+
+table { width: 100%; border-collapse: collapse; margin: .8rem 0 1.2rem; font-size: .93rem }
+th, td { text-align: left; padding: .55rem .65rem; border-bottom: 1px solid var(--linea); vertical-align: top }
+th { background: var(--suave); font-weight: 600; position: sticky; top: 0 }
+tbody tr:hover { background: #f4faf7 }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--verde-oscuro); font-weight: 700; width: 6.5rem }
+.desc { color: var(--tinta) }
+.desc code { font-size: .85em }
+
+.capas { display: grid; gap: .7rem; margin: 1rem 0 }
+.capa { display: flex; gap: .9rem; align-items: flex-start; background: var(--suave); border-radius: 12px; padding: .9rem 1rem }
+.capa__n {
+  flex: 0 0 2rem; height: 2rem; border-radius: 50%; background: var(--verde); color: #fff;
+  display: grid; place-items: center; font-weight: 700;
+}
+
+.flujo li { margin: .45rem 0 }
+
+.aviso {
+  background: var(--suave); border-left: 4px solid var(--verde);
+  padding: .8rem 1rem; border-radius: 6px; margin: 1rem 0;
+}
+.aviso--alerta { border-left-color: var(--ambar) }
+.nota { background: #fff8e9; border-left: 4px solid var(--ambar); padding: .8rem 1rem; border-radius: 6px; margin: 1rem 0 }
+
+details.plegable { margin: 1rem 0 0; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden }
+details.plegable summary {
+  cursor: pointer; padding: .7rem 1rem; background: var(--suave);
+  font-weight: 600; font-size: .92rem;
+}
+details.plegable summary:hover { background: #e4efe9 }
+pre.codigo, pre.comando {
+  margin: 0; padding: 1rem; overflow: auto;
+  background: var(--codigo-fondo); color: var(--codigo-texto);
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: .82rem; line-height: 1.55; tab-size: 2;
+}
+pre.comando { border-radius: 10px; margin: .6rem 0 1rem }
+pre.codigo .ln {
+  display: inline-block; width: 3.2em; margin-right: .9em; text-align: right;
+  color: #6c8a7d; user-select: none;
+}
+footer.pie {
+  border-top: 1px solid var(--linea); padding: 1.5rem 1.25rem;
+  text-align: center; color: var(--gris); font-size: .85rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0f1513; --tinta: #e6efea; --gris: #9fb0a8;
+    --linea: #26332e; --suave: #16211d; --codigo-fondo: #0a120f;
+  }
+  header.portada { background: #0b5c3a }
+  nav.indice a:hover { background: #1c2a24 }
+  tbody tr:hover { background: #16211d }
+  .nota { background: #2a2110 }
+}
+@media print {
+  header.portada { background: #fff; color: #000; border-bottom: 3px solid #0f7a4d }
+  nav.indice { display: none }
+  details.plegable { display: block }
+  details.plegable > summary { display: none }
+  pre.codigo { background: #f4f4f4; color: #000; border: 1px solid #ccc }
+  pre.codigo .ln { color: #888 }
+  .seccion-manual { page-break-inside: auto }
+}
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="ancho">
+    <h1>ReciclaTech — Manual del código</h1>
+    <p>Explicación archivo por archivo, con números de línea, decisiones de diseño y pruebas.
+    Este documento se genera a partir del código real, así que las líneas coinciden con los archivos.</p>
+    <p style="margin-top:.8rem;font-size:.9rem">Actualizado el 06/12/2026 · Licencia MIT</p>
+  </div>
+</header>
+
+<div class="ancho diseno">
+  <nav class="indice" aria-label="Índice">
+    <h2>Contenido</h2>
+    <ol><li><a href="#resumen"><span>1</span> Qué es ReciclaTech y cómo está armado</a></li>
+<li><a href="#archivos"><span>2</span> Mapa de archivos</a></li>
+<li><a href="#datos"><span>3</span> js/datos.js</a></li>
+<li><a href="#utils"><span>4</span> js/utils.js</a></li>
+<li><a href="#app"><span>5</span> js/app.js</a></li>
+<li><a href="#directorio"><span>6</span> js/directorio.js</a></li>
+<li><a href="#mapa"><span>7</span> js/mapa.js</a></li>
+<li><a href="#escanear"><span>8</span> js/escanear.js</a></li>
+<li><a href="#sw"><span>9</span> sw.js</a></li>
+<li><a href="#manifest"><span>10</span> manifest.json</a></li>
+<li><a href="#css"><span>11</span> css/base.css</a></li>
+<li><a href="#html"><span>12</span> Las 5 páginas HTML</a></li>
+<li><a href="#flujo"><span>13</span> Cómo se arma una pantalla, paso a paso</a></li>
+<li><a href="#ejecutar"><span>14</span> Cómo ejecutarlo y cómo publicarlo</a></li>
+<li><a href="#pruebas"><span>15</span> Pruebas realizadas</a></li>
+<li><a href="#limites"><span>16</span> Limitaciones y siguiente etapa</a></li>
+<li><a href="#glosario"><span>17</span> Glosario</a></li></ol>
+  </nav>
+
+  <main>
+<section id="resumen" class="seccion-manual">
+<h2><span class="num-seccion">1.</span> Qué es ReciclaTech y cómo está armado</h2>
+
+<p><strong>ReciclaTech</strong> es una aplicación web progresiva (PWA) que ayuda a decidir
+dónde llevar un residuo reciclable en Othón P. Blanco. No tiene servidor, no tiene base de
+datos y no pide registro. Todo ocurre en el navegador y los datos viven en un solo archivo:
+<code>js/datos.js</code>.</p>
+
+<h3>Las tres capas</h3>
+<div class="capas">
+  <div class="capa"><span class="capa__n">1</span><div><strong>Datos</strong><br>
+  <code>js/datos.js</code> · 9 materiales, 12 centros, 3 estados.<br>
+  Es la única fuente de verdad. Si un dato no está aquí, no existe en la app.</div></div>
+  <div class="capa"><span class="capa__n">2</span><div><strong>Lógica y vistas</strong><br>
+  <code>js/app.js</code> (común) y un módulo por pantalla:
+  <code>directorio.js</code>, <code>mapa.js</code>, <code>escanear.js</code>.<br>
+  Cada pantalla lee los datos y construye su propio HTML.</div></div>
+  <div class="capa"><span class="capa__n">3</span><div><strong>Presentación</strong><br>
+  <code>css/base.css</code> con variables, modo oscuro y diseño móvil primero.<br>
+  Las 5 páginas HTML solo aportan estructura y atributos <code>data-*</code>.</div></div>
+</div>
+
+<h3>El contrato entre capas: los atributos <code>data-*</code></h3>
+<p>El HTML no lleva lógica. Solo lleva “ganchos” como <code>data-lista</code> o
+<code>data-mapa</code>, y el JavaScript los busca con <code>document.querySelector</code>.
+Eso permite cambiar el diseño sin tocar la lógica, y la lógica sin tocar el diseño.</p>
+
+<h3>Flujo de una consulta</h3>
+<ol class="flujo">
+  <li>La persona abre <code>directorio.html</code> o <code>mapa.html</code>.</li>
+  <li>El módulo correspondiente importa <code>CENTROS</code> y <code>MATERIALES</code>.</li>
+  <li>Filtra por material, por texto y —si hay GPS— ordena por distancia.</li>
+  <li>Construye tarjetas o marcadores y los inserta en el DOM.</li>
+  <li>Si no hay resultados, muestra un mensaje explícito en lugar de una pantalla vacía.</li>
+</ol>
+
+</section>
+<section id="archivos" class="seccion-manual">
+<h2><span class="num-seccion">2.</span> Mapa de archivos</h2>
+
+<table>
+<thead><tr><th>Archivo</th><th>Responsabilidad</th><th>Se carga en</th></tr></thead>
+<tbody>
+<tr><td><code>index.html</code></td><td>Portada: qué es, cómo funciona, llamado a la acción</td><td>—</td></tr>
+<tr><td><code>directorio.html</code></td><td>Lista de centros con filtros, búsqueda y GPS</td><td>—</td></tr>
+<tr><td><code>mapa.html</code></td><td>Mapa Leaflet con marcadores por estado</td><td>—</td></tr>
+<tr><td><code>escanear.html</code></td><td>Cámara, captura y confirmación de material</td><td>—</td></tr>
+<tr><td><code>acerca.html</code></td><td>Metodología, fuentes, licencia y límites</td><td>—</td></tr>
+<tr><td><code>css/base.css</code></td><td>Todos los estilos y las variables de color</td><td>Las 5 páginas</td></tr>
+<tr><td><code>js/datos.js</code></td><td>Datos y funciones de dominio (distancia, precios, estados)</td><td>Las 4 pantallas con datos</td></tr>
+<tr><td><code>js/utils.js</code></td><td>Escapado, normalización, validación de coordenadas, evidencia</td><td>directorio, mapa, escanear</td></tr>
+<tr><td><code>js/app.js</code></td><td>Menú móvil, indicador de conexión, año, registro del service worker</td><td>Las 5 páginas</td></tr>
+<tr><td><code>js/directorio.js</code></td><td>Render del directorio</td><td>directorio.html</td></tr>
+<tr><td><code>js/mapa.js</code></td><td>Render del mapa</td><td>mapa.html</td></tr>
+<tr><td><code>js/escanear.js</code></td><td>Render del escáner</td><td>escanear.html</td></tr>
+<tr><td><code>js/vendor/leaflet/</code></td><td>Copia local de Leaflet (JS, CSS e imágenes)</td><td>mapa.html</td></tr>
+<tr><td><code>sw.js</code></td><td>Service worker: precarga y modo sin conexión</td><td>Registrado por app.js</td></tr>
+<tr><td><code>manifest.json</code></td><td>Nombre, íconos y modo de instalación de la PWA</td><td>Las 5 páginas</td></tr>
+</tbody></table>
+
+</section>
+<section id="datos" class="seccion-manual">
+<h2><span class="num-seccion">3.</span> js/datos.js — la fuente única de verdad</h2>
+
+<p>Este archivo no toca el DOM ni el navegador: solo declara datos y funciones puras.
+Eso lo hace fácil de probar y de defender. Si un centro está mal, se corrige aquí y cambia
+en todas las pantallas a la vez.</p>
+
+<p class="ruta-archivo"><code>js/datos.js</code> · 296 líneas</p>
+<table class="bloques"><thead><tr><th>Líneas</th><th>Qué hace y por qué</th></tr></thead><tbody><tr><td class="num">6–24</td><td><strong>Catálogo de materiales</strong><br><span class="desc">Nueve objetos con <code>id</code>, <code>nombre</code> e <code>icono</code>. El <code>id</code> es la llave que se usa en filtros, en <code>materiales</code> y en <code>precios</code>. El orden del arreglo define el orden de los chips.</span></td></tr><tr><td class="num">25–30</td><td><strong>Diccionario de estados</strong><br><span class="desc">Tres estados con <code>texto</code>, <code>clase</code> y <code>visible</code>. <code>visible</code> decide si la insignia se pinta; <code>clase</code> decide el color. Aquí ocurrió el error que se corrigió en la sesión 3: <code>visible: false</code> escondía “Sin verificar”.</span></td></tr><tr><td class="num">31–35</td><td><strong>estadoInfo()</strong><br><span class="desc">Traduce un estado a su objeto. Si el estado no existe, devuelve <code>{ texto: "", clase: "", visible: false }</code>: un dato desconocido se oculta, nunca se muestra como verificado.</span></td></tr><tr><td class="num">36–264</td><td><strong>Los 12 centros</strong><br><span class="desc">Un objeto por centro. Los campos se explican en la tabla siguiente. Los centros verificados llevan fecha y método en <code>verificado</code>; los que no se han visitado llevan <code>null</code> y estado <code>no-verificado</code>.</span></td></tr><tr><td class="num">265–268</td><td><strong>materialPorId()</strong><br><span class="desc">Convierte <code>"pet"</code> en <code>"Botella PET"</code> para mostrarlo. El <code>?.</code> evita romper si el id no existe.</span></td></tr><tr><td class="num">269–274</td><td><strong>centrosPorMaterial()</strong><br><span class="desc">Filtro reutilizable que hoy ninguna pantalla usa (cada una filtra a su modo). Se conserva porque documenta la intención y sirve para pruebas.</span></td></tr><tr><td class="num">275–288</td><td><strong>distanciaKm() — Haversine</strong><br><span class="desc">Convierte grados a radianes, aplica la fórmula del semiverseno y multiplica por el radio terrestre (6371 km). Devuelve kilómetros con decimales.</span></td></tr><tr><td class="num">289–295</td><td><strong>precioTexto()</strong><br><span class="desc">Regla del proyecto: <code>null</code> significa “no lo sabemos” y <code>0</code> significa “gratis”. Por eso <code>null</code> se muestra como “Consultar el precio” y <code>0</code> como “Gratis”.</span></td></tr></tbody></table>
+
+<h3>Los campos de un centro</h3>
+<table>
+<thead><tr><th>Campo</th><th>Tipo</th><th>Qué significa</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>texto</td><td>Identificador estable, p. ej. <code>chet-03</code></td></tr>
+<tr><td><code>nombre</code></td><td>texto</td><td>Nombre comercial o del programa</td></tr>
+<tr><td><code>tipo</code></td><td>texto</td><td><code>centro</code> o <code>programa</code></td></tr>
+<tr><td><code>estado</code></td><td>texto</td><td><code>verificado</code>, <code>no-verificado</code> o <code>itinerante</code></td></tr>
+<tr><td><code>direccion</code></td><td>texto</td><td>Dirección tal como la publica la fuente</td></tr>
+<tr><td><code>lat</code>, <code>lng</code></td><td>número</td><td>Coordenadas; si faltan, el centro no se pinta en el mapa</td></tr>
+<tr><td><code>materiales</code></td><td>arreglo</td><td>Ids de los materiales que recibe</td></tr>
+<tr><td><code>precios</code></td><td>objeto</td><td>Precio por kg; vacío = desconocido</td></tr>
+<tr><td><code>condiciones</code></td><td>texto</td><td>Mínimos, limpieza, requisitos</td></tr>
+<tr><td><code>horario</code></td><td>texto</td><td>Días y horas; si no se confirmó, se dice</td></tr>
+<tr><td><code>telefono</code></td><td>texto o <code>null</code></td><td><code>null</code> = sin teléfono público</td></tr>
+<tr><td><code>verificado</code></td><td>texto o <code>null</code></td><td>Fecha y método: <code>"2026-12-06 · en persona"</code></td></tr>
+<tr><td><code>fuente</code></td><td>texto</td><td>De dónde salió el dato</td></tr>
+<tr><td><code>nota</code></td><td>texto</td><td>Contradicciones o advertencias de la fuente</td></tr>
+</tbody></table>
+<div class="aviso">
+<strong>Regla de oro:</strong> no se rellena un campo para que se vea completo.
+<code>null</code> es un dato válido y honesto; un precio inventado no lo es.
+</div>
+
+<details class="plegable"><summary>Ver el archivo completo con números de línea</summary><pre class="codigo"><span class="ln" id="datos-l1">1</span>// datos.js — BASE DE DATOS DE LA APP
+<span class="ln" id="datos-l2">2</span>// Aquí se edita TODO el contenido: materiales, estados y centros.
+<span class="ln" id="datos-l3">3</span>// Ningún otro archivo debe tener datos "a mano".
+<span class="ln" id="datos-l4">4</span>// Orden: MATERIALES → ESTADOS → CENTROS → funciones auxiliares.
+<span class="ln" id="datos-l5">5</span> 
+<span class="ln" id="datos-l6">6</span>export const MATERIALES = [ // lista de materiales que se pueden reciclar, con icono y nombre
+<span class="ln" id="datos-l7">7</span>  // id = identificador único, icono = emoji, nombre = texto
+<span class="ln" id="datos-l8">8</span>  // El primer elemento es "Todos" para el filtro general.
+<span class="ln" id="datos-l9">9</span>  //Catálogo maestro. Los id (pet, lata…) son las llaves que usan todos los filtros.
+<span class="ln" id="datos-l10">10</span>  { id: 'todos',       nombre: 'Todos',         icono: '♻' },
+<span class="ln" id="datos-l11">11</span>  { id: 'pet',         nombre: 'Botella PET',   icono: '🍶' },
+<span class="ln" id="datos-l12">12</span>  { id: 'lata',        nombre: 'Lata y aluminio', icono: '🥫' },
+<span class="ln" id="datos-l13">13</span>  { id: 'carton',      nombre: 'Cartón',        icono: '📦' },
+<span class="ln" id="datos-l14">14</span>  { id: 'papel',       nombre: 'Papel',         icono: '📄' },
+<span class="ln" id="datos-l15">15</span>  { id: 'vidrio',      nombre: 'Vidrio',        icono: '🍾' },
+<span class="ln" id="datos-l16">16</span>  { id: 'metal',       nombre: 'Metales',       icono: '🔩' },
+<span class="ln" id="datos-l17">17</span>  { id: 'plastico',    nombre: 'Plástico rígido', icono: '🧴' },
+<span class="ln" id="datos-l18">18</span>  { id: 'electronicos', nombre: 'Electrónicos', icono: '💻' },
+<span class="ln" id="datos-l19">19</span>  { id: 'tapa',        nombre: 'Tapa plástica', icono: '🔵' },
+<span class="ln" id="datos-l20">20</span> 
+<span class="ln" id="datos-l21">21</span> 
+<span class="ln" id="datos-l22">22</span>];
+<span class="ln" id="datos-l23">23</span> 
+<span class="ln" id="datos-l24">24</span>// Etiquetas de estado para no repetir la lógica en cada pantalla. 
+<span class="ln" id="datos-l25">25</span>export const ESTADOS = { //Traduce 'itinerante' a texto y color. visible: false esconde "Sin verificar" sin borrar el dato.
+<span class="ln" id="datos-l26">26</span>  verificado:       { texto: 'Verificado',    clase: 'verificado',    visible: true  },
+<span class="ln" id="datos-l27">27</span>  'no-verificado':  { texto: 'Sin verificar', clase: 'no-verificado', visible: true },
+<span class="ln" id="datos-l28">28</span>  itinerante:       { texto: 'Itinerante',    clase: 'itinerante',    visible: true  }
+<span class="ln" id="datos-l29">29</span>};
+<span class="ln" id="datos-l30">30</span> 
+<span class="ln" id="datos-l31">31</span>export function estadoInfo(estado) { //Devuelve el objeto de ESTADOS para un centro dado. Si no existe, devuelve {visible: false}.
+<span class="ln" id="datos-l32">32</span>  return ESTADOS[estado] ?? { texto: '', clase: '', visible: false };
+<span class="ln" id="datos-l33">33</span>}
+<span class="ln" id="datos-l34">34</span> 
+<span class="ln" id="datos-l35">35</span>//DIRECCION, MATERIALES Y HORARIO DE CADA RECICLADORA 
+<span class="ln" id="datos-l36">36</span>export const CENTROS = [  // lista de centros de acopio, con coordenadas, materiales y precios
+<span class="ln" id="datos-l37">37</span>  // id = identificador único, nombre = texto, tipo = 'privada' o 'programa', esEjemplo = true/false, 
+<span class="ln" id="datos-l38">38</span>  // estado = 'verificado', 'no-verificado' o 'itinerante', direccion = texto, lat/lng = coordenadas, 
+<span class="ln" id="datos-l39">39</span>  // materiales = array de id de materiales, precios = objeto con precio por material, condiciones = texto, 
+<span class="ln" id="datos-l40">40</span>  // horario = texto, telefono = texto, verificado = fecha o null, fuente = texto, nota = texto o null
+<span class="ln" id="datos-l41">41</span>  // Los precios son opcionales y pueden omitirse si no se conocen.
+<span class="ln" id="datos-l42">42</span>  //La base real: 12 centros con dirección, coordenadas, materiales, precios, horario, fuente.
+<span class="ln" id="datos-l43">43</span>  // Los centros itinerantes no tienen dirección ni coordenadas fijas, solo el nombre del programa y la sede de la jornada.
+<span class="ln" id="datos-l44">44</span>  {
+<span class="ln" id="datos-l45">45</span>    id: 'chet-01',
+<span class="ln" id="datos-l46">46</span>    nombre: 'Recicla por tu Futuro',
+<span class="ln" id="datos-l47">47</span>    tipo: 'programa',
+<span class="ln" id="datos-l48">48</span>    esEjemplo: false,
+<span class="ln" id="datos-l49">49</span>    estado: 'itinerante',
+<span class="ln" id="datos-l50">50</span>    direccion: 'Domo Hábitat 1, C. Úrsulo Galván, Col. Proterritorio, C.P. 77086',
+<span class="ln" id="datos-l51">51</span>    lat: 18.53433,
+<span class="ln" id="datos-l52">52</span>    lng: -88.30371,
+<span class="ln" id="datos-l53">53</span>    materiales: ['lata', 'pet', 'papel', 'carton', 'plastico'],
+<span class="ln" id="datos-l54">54</span>    precios: {},
+<span class="ln" id="datos-l55">55</span>    condiciones:
+<span class="ln" id="datos-l56">56</span>      'Aluminio desde 2 kg, PET desde 10 kg, papel y cartón desde 30 kg, HDPE desde 30 kg. Todo limpio, separado y comprimido. Se cambia por canasta alimentaria; solo familias inscritas con identificación oficial vigente.',
+<span class="ln" id="datos-l57">57</span>    horario: 'Por jornada. Última confirmada: viernes 2 de octubre, 9:00 a 14:00. Sin fecha publicada para diciembre 2026.',
+<span class="ln" id="datos-l58">58</span>    telefono: null,
+<span class="ln" id="datos-l59">59</span>    verificado: null,
+<span class="ln" id="datos-l60">60</span>    fuente: 'Sede y fecha: HE. Dirección y coordenadas: GM.',
+<span class="ln" id="datos-l61">61</span>    nota: 'Programa estatal itinerante: la sede cambia en cada jornada.'
+<span class="ln" id="datos-l62">62</span>  },
+<span class="ln" id="datos-l63">63</span>  {
+<span class="ln" id="datos-l64">64</span>    id: 'chet-02',
+<span class="ln" id="datos-l65">65</span>    nombre: 'Transforma y Recolecta',
+<span class="ln" id="datos-l66">66</span>    tipo: 'programa',
+<span class="ln" id="datos-l67">67</span>    esEjemplo: false,
+<span class="ln" id="datos-l68">68</span>    estado: 'itinerante',
+<span class="ln" id="datos-l69">69</span>    direccion: 'Estacionamiento del Zoológico Payo Obispo, Av. Insurgentes s/n, Col. 17 de Octubre, C.P. 77015',
+<span class="ln" id="datos-l70">70</span>    lat: 18.51986,
+<span class="ln" id="datos-l71">71</span>    lng: -88.30382,
+<span class="ln" id="datos-l72">72</span>    materiales: ['electronicos'],
+<span class="ln" id="datos-l73">73</span>    precios: {},
+<span class="ln" id="datos-l74">74</span>    condiciones:
+<span class="ln" id="datos-l75">75</span>      'Recibe celulares, tabletas, computadoras, televisores, cafeteras, microondas, licuadoras, planchas, cargadores, baterías externas, impresoras y equipos de sonido.',
+<span class="ln" id="datos-l76">76</span>    horario: 'Por jornada. La de enero fue el sábado 17, 10:00 a 13:00. Sin fecha anunciada para 2026.',
+<span class="ln" id="datos-l77">77</span>    telefono: null,
+<span class="ln" id="datos-l78">78</span>    verificado: null,
+<span class="ln" id="datos-l79">79</span>    fuente: 'Sede y horario: HE. Materiales: LV y R360. Estado: QF.',
+<span class="ln" id="datos-l80">80</span>    nota: 'El 3 de noviembre de 2026 se reportó una jornada con 14 toneladas recolectadas. En 2025 también recibió llantas y aceite usado.'
+<span class="ln" id="datos-l81">81</span>  },
+<span class="ln" id="datos-l82">82</span>  {
+<span class="ln" id="datos-l83">83</span>    id: 'chet-03',
+<span class="ln" id="datos-l84">84</span>    nombre: "Recicladora Los Inge's",
+<span class="ln" id="datos-l85">85</span>    tipo: 'privada',
+<span class="ln" id="datos-l86">86</span>    esEjemplo: false,
+<span class="ln" id="datos-l87">87</span>    estado: 'verificado',
+<span class="ln" id="datos-l88">88</span>    direccion: 'Av. Constituyentes del 74, entre Otilio Montaño y Margarita Maza, C.P. 77086. Sin número exterior',
+<span class="ln" id="datos-l89">89</span>    lat: 18.5334,
+<span class="ln" id="datos-l90">90</span>    lng: -88.2956,
+<span class="ln" id="datos-l91">91</span>    materiales: ['lata', 'metal', 'pet'],
+<span class="ln" id="datos-l92">92</span>    precios: {},
+<span class="ln" id="datos-l93">93</span>    condiciones:
+<span class="ln" id="datos-l94">94</span>      'Compra aluminio (bote, perfil, traste, rin, spray), cobre, bronce, radiadores, acero inoxidable, fierro, baterías de auto y PET.',
+<span class="ln" id="datos-l95">95</span>    horario: 'Lun a Vie 9:00–17:00 · Sáb 9:00–15:30 · Dom cerrado',
+<span class="ln" id="datos-l96">96</span>    telefono: '983 141 1486',
+<span class="ln" id="datos-l97">97</span>    verificado: '2026-12-05 · llamada, en persona y Google Maps',
+<span class="ln" id="datos-l98">98</span>    fuente: 'Dirección, teléfono y materiales: RM. Horario: CM y GM.',
+<span class="ln" id="datos-l99">99</span>    nota: null
+<span class="ln" id="datos-l100">100</span>  },
+<span class="ln" id="datos-l101">101</span>  {
+<span class="ln" id="datos-l102">102</span>    id: 'chet-04',
+<span class="ln" id="datos-l103">103</span>    nombre: 'Recuperadora de Cartón del Sureste',
+<span class="ln" id="datos-l104">104</span>    tipo: 'privada',
+<span class="ln" id="datos-l105">105</span>    esEjemplo: false,
+<span class="ln" id="datos-l106">106</span>    estado: 'verificado',
+<span class="ln" id="datos-l107">107</span>    direccion: 'Zona Sin Asignación, C.P. 77014. Sin calle registrada',
+<span class="ln" id="datos-l108">108</span>    lat: 18.54259,
+<span class="ln" id="datos-l109">109</span>    lng: -88.27129,
+<span class="ln" id="datos-l110">110</span>    materiales: ['papel', 'carton'],
+<span class="ln" id="datos-l111">111</span>    precios: {},
+<span class="ln" id="datos-l112">112</span>    condiciones: 'Fibras secundarias (papel y cartón). Otros materiales requieren verificación.',
+<span class="ln" id="datos-l113">113</span>    horario: 'Lun a Vie 8:00–17:30 · Sáb 8:00–13:00 · Dom cerrado',
+<span class="ln" id="datos-l114">114</span>    telefono: '983 120 6388',
+<span class="ln" id="datos-l115">115</span>    verificado: '2026-12-05 · llamada telefónica',
+<span class="ln" id="datos-l116">116</span>    fuente: 'Dirección, teléfono y materiales: RM. Horario: CM y GM.',
+<span class="ln" id="datos-l117">117</span>    nota: null
+<span class="ln" id="datos-l118">118</span>  },
+<span class="ln" id="datos-l119">119</span>  {
+<span class="ln" id="datos-l120">120</span>    id: 'chet-05',
+<span class="ln" id="datos-l121">121</span>    nombre: 'Centro de Acopio CHETUMAL',
+<span class="ln" id="datos-l122">122</span>    tipo: 'privada',
+<span class="ln" id="datos-l123">123</span>    esEjemplo: false,
+<span class="ln" id="datos-l124">124</span>    estado: 'verificado',
+<span class="ln" id="datos-l125">125</span>    direccion: 'Col. David Gustavo, C.P. 77013. Sin calle ni número',
+<span class="ln" id="datos-l126">126</span>    lat: 18.50977,
+<span class="ln" id="datos-l127">127</span>    lng: -88.29897,
+<span class="ln" id="datos-l128">128</span>    materiales:['lata', 'carton', 'metal'],
+<span class="ln" id="datos-l129">129</span>    precios: {},
+<span class="ln" id="datos-l130">130</span>    condiciones: 'Confirmar por teléfono antes de llevar el material.',
+<span class="ln" id="datos-l131">131</span>    horario: 'Lun a Vie 8:30–16:00 · Sáb 8:30–14:00 · Dom cerrado',
+<span class="ln" id="datos-l132">132</span>    telefono: null,
+<span class="ln" id="datos-l133">133</span>    verificado: '2026-12-06 · en persona',
+<span class="ln" id="datos-l134">134</span>    fuente: 'CM y GM.',
+<span class="ln" id="datos-l135">135</span>    nota: null
+<span class="ln" id="datos-l136">136</span>  },
+<span class="ln" id="datos-l137">137</span>  {
+<span class="ln" id="datos-l138">138</span>    id: 'chet-06',
+<span class="ln" id="datos-l139">139</span>    nombre: 'Chatarrería Rogelio',
+<span class="ln" id="datos-l140">140</span>    tipo: 'privada',
+<span class="ln" id="datos-l141">141</span>    esEjemplo: false,
+<span class="ln" id="datos-l142">142</span>    estado: 'verificado',
+<span class="ln" id="datos-l143">143</span>    direccion: 'Av. Bugambilias, esquina C. Manuel Acuña 640, Col. Jardines, C.P. 77026',
+<span class="ln" id="datos-l144">144</span>    lat: 18.51245,
+<span class="ln" id="datos-l145">145</span>    lng: -88.32227,
+<span class="ln" id="datos-l146">146</span>    materiales: ['metal'],
+<span class="ln" id="datos-l147">147</span>    precios: {},
+<span class="ln" id="datos-l148">148</span>    condiciones: 'Chatarrería: compra metales. Materiales exactos no confirmados por la fuente.',
+<span class="ln" id="datos-l149">149</span>    horario: 'Lun a Vie 7:00–17:00 · Sáb 7:00–15:30 · Dom 8:00–13:00',
+<span class="ln" id="datos-l150">150</span>    telefono: '983 102 7403',
+<span class="ln" id="datos-l151">151</span>    verificado: '2026-12-05 · llamada telefónica',
+<span class="ln" id="datos-l152">152</span>    fuente: 'CM y GM.',
+<span class="ln" id="datos-l153">153</span>    notaInterna: 'La ficha no publica lista de materiales.'
+<span class="ln" id="datos-l154">154</span>  },
+<span class="ln" id="datos-l155">155</span>  {
+<span class="ln" id="datos-l156">156</span>    id: 'chet-07',
+<span class="ln" id="datos-l157">157</span>    nombre: 'Recicladora Los Chinitos 2',
+<span class="ln" id="datos-l158">158</span>    tipo: 'privada',
+<span class="ln" id="datos-l159">159</span>    esEjemplo: false,
+<span class="ln" id="datos-l160">160</span>    estado: 'no-verificado',
+<span class="ln" id="datos-l161">161</span>    direccion: 'Bermudas 280, Col. Caribe, C.P. 77086',
+<span class="ln" id="datos-l162">162</span>    lat: 18.54514,
+<span class="ln" id="datos-l163">163</span>    lng: -88.30025,
+<span class="ln" id="datos-l164">164</span>    materiales: ['pet', 'lata'],
+<span class="ln" id="datos-l165">165</span>    precios: {},
+<span class="ln" id="datos-l166">166</span>    condiciones: 'Confirmar por teléfono.',
+<span class="ln" id="datos-l167">167</span>    horario: 'Lun a Vie 9:00–18:00 · Sáb y Dom 10:00–13:00 (solo lo publica CM)',
+<span class="ln" id="datos-l168">168</span>    telefono: '983 177 3822',
+<span class="ln" id="datos-l169">169</span>    verificado: null,
+<span class="ln" id="datos-l170">170</span>    fuente: 'Dirección y teléfono: CM y GM. Horario: CM.',
+<span class="ln" id="datos-l171">171</span>    notaInterna: 'El horario de fin de semana proviene de una sola fuente.'
+<span class="ln" id="datos-l172">172</span>  },
+<span class="ln" id="datos-l173">173</span>  {
+<span class="ln" id="datos-l174">174</span>    id: 'chet-08',
+<span class="ln" id="datos-l175">175</span>    nombre: 'La Chatarra',
+<span class="ln" id="datos-l176">176</span>    tipo: 'privada',
+<span class="ln" id="datos-l177">177</span>    esEjemplo: false,
+<span class="ln" id="datos-l178">178</span>    estado: 'verificado',
+<span class="ln" id="datos-l179">179</span>    direccion: 'Av. Maxuxac Mz 230 Lt 7, Col. Proterritorio, C.P. 77086',
+<span class="ln" id="datos-l180">180</span>    lat: 18.53203,
+<span class="ln" id="datos-l181">181</span>    lng: -88.28703,
+<span class="ln" id="datos-l182">182</span>    materiales: ['metal'],
+<span class="ln" id="datos-l183">183</span>    precios: {},
+<span class="ln" id="datos-l184">184</span>    condiciones: 'Desechos metálicos. El registro la clasifica como comercio al por mayor de desechos metálicos.',
+<span class="ln" id="datos-l185">185</span>    horario: 'Horario sin confirmar',
+<span class="ln" id="datos-l186">186</span>    telefono: '983 118 4185',
+<span class="ln" id="datos-l187">187</span>    verificado: '2026-12-06 · en persona',
+<span class="ln" id="datos-l188">188</span>    fuente: 'GM, CM y ME.',
+<span class="ln" id="datos-l189">189</span>    notaInterna: 'Las fuentes dan dos domicilios distintos: Av. Maxuxac Mz 230 Lt 7 (GM) y Av. Machuxac 376 L3 (ME). También dos teléfonos: 983 118 4185 y 983 137 4397. Requiere verificación.'
+<span class="ln" id="datos-l190">190</span>  },
+<span class="ln" id="datos-l191">191</span>  {
+<span class="ln" id="datos-l192">192</span>    id: 'chet-09',
+<span class="ln" id="datos-l193">193</span>    nombre: 'Recuperadora del Sur',
+<span class="ln" id="datos-l194">194</span>    tipo: 'privada',
+<span class="ln" id="datos-l195">195</span>    esEjemplo: false,
+<span class="ln" id="datos-l196">196</span>    estado: 'verificado',
+<span class="ln" id="datos-l197">197</span>    direccion: 'C.P. 77086. Sin calle registrada',
+<span class="ln" id="datos-l198">198</span>    lat: 18.53219,
+<span class="ln" id="datos-l199">199</span>    lng: -88.2907,
+<span class="ln" id="datos-l200">200</span>    materiales: ['pet', 'metal', 'lata'],
+<span class="ln" id="datos-l201">201</span>    precios: {},
+<span class="ln" id="datos-l202">202</span>    condiciones: 'Materiales no documentados. Confirmar por teléfono.',
+<span class="ln" id="datos-l203">203</span>    horario: 'Lun a Vie 8:00–14:00 y 15:00–18:00 · Sáb 8:00–14:00 · Dom cerrado',
+<span class="ln" id="datos-l204">204</span>    telefono: null,
+<span class="ln" id="datos-l205">205</span>    verificado: '2026-12-06 · en persona',
+<span class="ln" id="datos-l206">206</span>    fuente: 'CM y GM.',
+<span class="ln" id="datos-l207">207</span>    nota: null
+<span class="ln" id="datos-l208">208</span>  },
+<span class="ln" id="datos-l209">209</span>  {
+<span class="ln" id="datos-l210">210</span>    id: 'chet-10',
+<span class="ln" id="datos-l211">211</span>    nombre: 'Recicladora Los Peques',
+<span class="ln" id="datos-l212">212</span>    tipo: 'privada',
+<span class="ln" id="datos-l213">213</span>    esEjemplo: false,
+<span class="ln" id="datos-l214">214</span>    estado: 'verificado',
+<span class="ln" id="datos-l215">215</span>    direccion: 'C.P. 77010. Sin calle registrada',
+<span class="ln" id="datos-l216">216</span>    lat: 18.52368,
+<span class="ln" id="datos-l217">217</span>    lng: -88.28434,
+<span class="ln" id="datos-l218">218</span>    materiales: ['metal', 'lata', 'carton', 'pet'],
+<span class="ln" id="datos-l219">219</span>    precios: {},
+<span class="ln" id="datos-l220">220</span>    condiciones: 'Confirmar por teléfono.',
+<span class="ln" id="datos-l221">221</span>    horario: 'Lun a Vie 8:00–17:00 · Sáb 8:00–14:00 · Dom cerrado',
+<span class="ln" id="datos-l222">222</span>    telefono: null,
+<span class="ln" id="datos-l223">223</span>    verificado: '2026-12-06 · en persona, antes de la lluvia', 
+<span class="ln" id="datos-l224">224</span>    fuente: 'CM y GM.',
+<span class="ln" id="datos-l225">225</span>    nota: null
+<span class="ln" id="datos-l226">226</span>  },
+<span class="ln" id="datos-l227">227</span>  {
+<span class="ln" id="datos-l228">228</span>    id: 'chet-11',
+<span class="ln" id="datos-l229">229</span>    nombre: 'Recicladora del Sureste',
+<span class="ln" id="datos-l230">230</span>    tipo: 'privada',
+<span class="ln" id="datos-l231">231</span>    esEjemplo: false,
+<span class="ln" id="datos-l232">232</span>    estado: 'no-verificado',
+<span class="ln" id="datos-l233">233</span>    direccion: 'Av. Insurgentes 118, C.P. 77010.',
+<span class="ln" id="datos-l234">234</span>    lat: 18.51776,
+<span class="ln" id="datos-l235">235</span>    lng: -88.2867,
+<span class="ln" id="datos-l236">236</span>    materiales: ['papel', 'carton'],
+<span class="ln" id="datos-l237">237</span>    precios: {},
+<span class="ln" id="datos-l238">238</span>    condiciones: 'Papel y cartón, según la categoría del directorio. Requiere verificación.',
+<span class="ln" id="datos-l239">239</span>    horario: 'Horario sin confirmar',
+<span class="ln" id="datos-l240">240</span>    telefono: null,
+<span class="ln" id="datos-l241">241</span>    verificado: null,
+<span class="ln" id="datos-l242">242</span>    fuente: 'PM, CM y GM.',
+<span class="ln" id="datos-l243">243</span>    notaInterna: ''
+<span class="ln" id="datos-l244">244</span>  },
+<span class="ln" id="datos-l245">245</span>  {
+<span class="ln" id="datos-l246">246</span>    id: 'chet-12',
+<span class="ln" id="datos-l247">247</span>    nombre: 'Centro Industrial de Reciclaje del Sur',
+<span class="ln" id="datos-l248">248</span>    tipo: 'privada',
+<span class="ln" id="datos-l249">249</span>    esEjemplo: false,
+<span class="ln" id="datos-l250">250</span>    estado: 'no-verificado',
+<span class="ln" id="datos-l251">251</span>    direccion: 'Carretera Federal s/n, C.P. 77965',
+<span class="ln" id="datos-l252">252</span>    lat: 18.51652,
+<span class="ln" id="datos-l253">253</span>    lng: -88.37513,
+<span class="ln" id="datos-l254">254</span>    materiales: ['pet', 'lata', 'vidrio', 'metal'],
+<span class="ln" id="datos-l255">255</span>    precios: {},
+<span class="ln" id="datos-l256">256</span>    condiciones: 'Verifica antes de acudir',
+<span class="ln" id="datos-l257">257</span>    horario: 'No publicado', 
+<span class="ln" id="datos-l258">258</span>    telefono: '998 839 0976',
+<span class="ln" id="datos-l259">259</span>    verificado: null,
+<span class="ln" id="datos-l260">260</span>    fuente: 'CM y GM.',
+<span class="ln" id="datos-l261">261</span>    notaInterna: 'Las coordenadas quedan a unos 7.5 km al poniente del centro de Chetumal: confirmar si el predio está dentro de la ciudad. El teléfono tiene lada de Cancún (998).'
+<span class="ln" id="datos-l262">262</span>  }
+<span class="ln" id="datos-l263">263</span>]
+<span class="ln" id="datos-l264">264</span> 
+<span class="ln" id="datos-l265">265</span>export function materialPorId(id) { //Convierte 'pet' en "Botella PET" para mostrarlo.
+<span class="ln" id="datos-l266">266</span>  return MATERIALES.find((m) =&gt; m.id === id) ?? null;
+<span class="ln" id="datos-l267">267</span>}
+<span class="ln" id="datos-l268">268</span> 
+<span class="ln" id="datos-l269">269</span>export function centrosPorMaterial(id) { //Filtra por material. Hoy nadie la usa (cada pantalla filtra a su modo).
+<span class="ln" id="datos-l270">270</span>  if (!id || id === 'todos') return CENTROS;
+<span class="ln" id="datos-l271">271</span>  return CENTROS.filter((c) =&gt; c.materiales.includes(id));
+<span class="ln" id="datos-l272">272</span>}
+<span class="ln" id="datos-l273">273</span> 
+<span class="ln" id="datos-l274">274</span>//Fórmula de Haversine: distancia real entre dos coordenadas.
+<span class="ln" id="datos-l275">275</span>export function distanciaKm(lat1, lng1, lat2, lng2) { //Calcula la distancia entre dos coordenadas geográficas en km usando la fórmula de Haversine.
+<span class="ln" id="datos-l276">276</span>  const R = 6371; //RADIO DE LA TIERRA EN KM
+<span class="ln" id="datos-l277">277</span>  const rad = (grados) =&gt; (grados * Math.PI) / 180;
+<span class="ln" id="datos-l278">278</span> 
+<span class="ln" id="datos-l279">279</span>  const dLat = rad(lat2 - lat1);
+<span class="ln" id="datos-l280">280</span>  const dLng = rad(lng2 - lng1);
+<span class="ln" id="datos-l281">281</span> 
+<span class="ln" id="datos-l282">282</span>  const a =
+<span class="ln" id="datos-l283">283</span>    Math.sin(dLat / 2) ** 2 +
+<span class="ln" id="datos-l284">284</span>    Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
+<span class="ln" id="datos-l285">285</span> 
+<span class="ln" id="datos-l286">286</span>  return 2 * R * Math.asin(Math.sqrt(a));
+<span class="ln" id="datos-l287">287</span>}
+<span class="ln" id="datos-l288">288</span> 
+<span class="ln" id="datos-l289">289</span>export function precioTexto(precio) { //Convierte un número en texto para mostrarlo. null o undefined → "Consultar el precio", 
+<span class="ln" id="datos-l290">290</span>                                      // 0 → "Sin costo", &gt;0 → "$X.XX / kg"
+<span class="ln" id="datos-l291">291</span>                                      //Convierte null → "Consultar el precio", 0 → "Sin costo".
+<span class="ln" id="datos-l292">292</span>  if (precio === null || precio === undefined) return 'Consultar el precio';
+<span class="ln" id="datos-l293">293</span>  if (precio === 0) return 'Sin costo';
+<span class="ln" id="datos-l294">294</span>  return `$${precio.toFixed(2)} / kg`;
+<span class="ln" id="datos-l295">295</span>}
+<span class="ln" id="datos-l296">296</span> </pre></details>
+</section>
+<section id="utils" class="seccion-manual">
+<h2><span class="num-seccion">4.</span> js/utils.js — ayudas compartidas</h2>
+
+<p>Funciones pequeñas que usan varias pantallas. Al centralizarlas se evita repetir código
+y se corrige un solo lugar cuando algo cambia.</p>
+
+<p class="ruta-archivo"><code>js/utils.js</code> · 31 líneas</p>
+<table class="bloques"><thead><tr><th>Líneas</th><th>Qué hace y por qué</th></tr></thead><tbody><tr><td class="num">4–10</td><td><strong>esc() — escapar texto</strong><br><span class="desc">Reemplaza <code>&amp; &lt; &gt; " '</code> por sus entidades HTML. Se aplica a todo texto que venga de los datos antes de insertarlo con <code>innerHTML</code>. Sin esto, un nombre con <code>&lt;script&gt;</code> se ejecutaría: es la defensa básica contra XSS.</span></td></tr><tr><td class="num">11–17</td><td><strong>normalizar() — buscar sin acentos</strong><br><span class="desc"><code>normalize("NFD")</code> separa las tildes de la letra, <code>replace(/[\u0300-\u036f]/g, "")</code> las borra y <code>toLowerCase()</code> iguala mayúsculas. Resultado: “Othón” se encuentra escribiendo “oton”.</span></td></tr><tr><td class="num">18–23</td><td><strong>tieneCoordenadas()</strong><br><span class="desc">Devuelve <code>true</code> solo si <code>lat</code> y <code>lng</code> son números finitos. Así <code>null</code>, <code>undefined</code> o <code>NaN</code> no rompen el cálculo de distancias ni el mapa.</span></td></tr><tr><td class="num">24–30</td><td><strong>evidencia()</strong><br><span class="desc">Devuelve la fecha y el método de verificación <strong>solo</strong> si el centro está en estado <code>verificado</code>. Es la garantía de que un centro ámbar jamás muestre una fecha que lo haga parecer confirmado.</span></td></tr></tbody></table>
+<details class="plegable"><summary>Ver el archivo completo con números de línea</summary><pre class="codigo"><span class="ln" id="utils-l1">1</span>// utils.js — AYUDAS COMPARTIDAS
+<span class="ln" id="utils-l2">2</span>//utilidades compartidas por las pantallas.
+<span class="ln" id="utils-l3">3</span>//Escapa el texto para insertarlo de forma segura dentro de HTML. 
+<span class="ln" id="utils-l4">4</span>export function esc(texto) {  // → vuelve seguro un texto antes de meterlo en HTML
+<span class="ln" id="utils-l5">5</span>  return String(texto ?? '').replace(/[&amp;&lt;&gt;"']/g, (c) =&gt; ({
+<span class="ln" id="utils-l6">6</span>    '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;', '"': '&amp;quot;', "'": '&amp;#39;'
+<span class="ln" id="utils-l7">7</span>  })[c]);
+<span class="ln" id="utils-l8">8</span>}
+<span class="ln" id="utils-l9">9</span> 
+<span class="ln" id="utils-l10">10</span>//Minusculas y sin acentos, para búsquedas tolerantes (oton = Othón)
+<span class="ln" id="utils-l11">11</span>export function normalizar(texto) {   // quita acentos y mayúsculas para buscar
+<span class="ln" id="utils-l12">12</span>  return String(texto ?? '')
+<span class="ln" id="utils-l13">13</span>    .normalize('NFD')
+<span class="ln" id="utils-l14">14</span>    .replace(/[\u0300-\u036f]/g, '')
+<span class="ln" id="utils-l15">15</span>    .toLowerCase();
+<span class="ln" id="utils-l16">16</span>}
+<span class="ln" id="utils-l17">17</span> 
+<span class="ln" id="utils-l18">18</span>export function tieneCoordenadas(centro) {  //→ dice si un centro se puede pintar en el mapa
+<span class="ln" id="utils-l19">19</span>  return Number.isFinite(centro?.lat) &amp;&amp; Number.isFinite(centro?.lng);
+<span class="ln" id="utils-l20">20</span>}
+<span class="ln" id="utils-l21">21</span> 
+<span class="ln" id="utils-l22">22</span>// Devuelve la evidencia SOLO si el centro está marcado como verificado.
+<span class="ln" id="utils-l23">23</span>// Así un centro ámbar nunca muestra una fecha de verificación.
+<span class="ln" id="utils-l24">24</span>export function evidencia(centro) {
+<span class="ln" id="utils-l25">25</span>  return centro?.estado === 'verificado' &amp;&amp; centro.verificado
+<span class="ln" id="utils-l26">26</span>    ? String(centro.verificado)
+<span class="ln" id="utils-l27">27</span>    : '';
+<span class="ln" id="utils-l28">28</span>}
+<span class="ln" id="utils-l29">29</span> 
+<span class="ln" id="utils-l30">30</span> 
+<span class="ln" id="utils-l31">31</span> </pre></details>
+</section>
+<section id="app" class="seccion-manual">
+<h2><span class="num-seccion">5.</span> js/app.js — comportamiento común</h2>
+
+<p>Se carga en las cinco páginas. No sabe nada de centros: solo resuelve el menú móvil,
+el indicador de conexión, el año del pie y el registro del service worker.</p>
+
+<p class="ruta-archivo"><code>js/app.js</code> · 36 líneas</p>
+<table class="bloques"><thead><tr><th>Líneas</th><th>Qué hace y por qué</th></tr></thead><tbody><tr><td class="num">3–12</td><td><strong>Menú móvil</strong><br><span class="desc">Lee el estado desde <code>data-abierto</code>, lo invierte y actualiza <code>aria-expanded</code>. Se usa <code>?.</code> para que las páginas sin menú no lancen error.</span></td></tr><tr><td class="num">13–25</td><td><strong>Indicador de conexión</strong><br><span class="desc"><code>navigator.onLine</code> dice si hay red; los eventos <code>online</code> y <code>offline</code> lo actualizan en vivo. El resultado se refleja en el texto y en <code>data-estado</code>, que el CSS usa para el color.</span></td></tr><tr><td class="num">26–28</td><td><strong>Año del pie</strong><br><span class="desc">Escribe el año actual en el elemento con <code>data-anio</code>, si existe. Evita tener que actualizar el copyright a mano cada enero.</span></td></tr><tr><td class="num">29–35</td><td><strong>Registro del service worker</strong><br><span class="desc">Se registra solo si el navegador lo soporta y si <strong>no</strong> estamos en <code>file://</code>: en ese protocolo el registro falla y la app no podría funcionar. El <code>catch</code> avisa en consola sin romper la página.</span></td></tr></tbody></table>
+<details class="plegable"><summary>Ver el archivo completo con números de línea</summary><pre class="codigo"><span class="ln" id="app-l1">1</span>// app.js — COMPORTAMIENTO COMÚN A TODAS LAS PANTALLAS
+<span class="ln" id="app-l2">2</span>// Menú móvil, indicador de conexión, año del pie y registro del service worker.
+<span class="ln" id="app-l3">3</span>const botonMenu = document.querySelector('[data-menu]');
+<span class="ln" id="app-l4">4</span>const nav = document.querySelector('[data-nav]');
+<span class="ln" id="app-l5">5</span> 
+<span class="ln" id="app-l6">6</span>botonMenu?.addEventListener('click', () =&gt; {
+<span class="ln" id="app-l7">7</span>  const abierto = nav.dataset.abierto === 'true';
+<span class="ln" id="app-l8">8</span>  nav.dataset.abierto = String(!abierto);
+<span class="ln" id="app-l9">9</span>  botonMenu.setAttribute('aria-expanded', String(!abierto));
+<span class="ln" id="app-l10">10</span>});
+<span class="ln" id="app-l11">11</span> 
+<span class="ln" id="app-l12">12</span> 
+<span class="ln" id="app-l13">13</span>const indicador = document.querySelector('[data-conexion]');
+<span class="ln" id="app-l14">14</span> 
+<span class="ln" id="app-l15">15</span>function pintarConexion() {
+<span class="ln" id="app-l16">16</span>  if (!indicador) return;
+<span class="ln" id="app-l17">17</span>  const enLinea = navigator.onLine;
+<span class="ln" id="app-l18">18</span>  indicador.textContent = enLinea ? 'Con conexión' : 'Sin conexión · datos locales';
+<span class="ln" id="app-l19">19</span>  indicador.dataset.estado = enLinea ? 'online' : 'offline';
+<span class="ln" id="app-l20">20</span>}
+<span class="ln" id="app-l21">21</span> 
+<span class="ln" id="app-l22">22</span>window.addEventListener('online', pintarConexion);
+<span class="ln" id="app-l23">23</span>window.addEventListener('offline', pintarConexion);
+<span class="ln" id="app-l24">24</span>pintarConexion();
+<span class="ln" id="app-l25">25</span> 
+<span class="ln" id="app-l26">26</span>const anio = document.querySelector('[data-anio]');
+<span class="ln" id="app-l27">27</span>if (anio) anio.textContent = String(new Date().getFullYear());
+<span class="ln" id="app-l28">28</span> 
+<span class="ln" id="app-l29">29</span>if ('serviceWorker' in navigator &amp;&amp; location.protocol !== 'file:') {
+<span class="ln" id="app-l30">30</span>  window.addEventListener('load', () =&gt; {
+<span class="ln" id="app-l31">31</span>    navigator.serviceWorker
+<span class="ln" id="app-l32">32</span>      .register('./sw.js')
+<span class="ln" id="app-l33">33</span>      .catch((error) =&gt; console.warn('Service worker no registrado:', error));
+<span class="ln" id="app-l34">34</span>  });
+<span class="ln" id="app-l35">35</span>}
+<span class="ln" id="app-l36">36</span> </pre></details>
+</section>
+<section id="directorio" class="seccion-manual">
+<h2><span class="num-seccion">6.</span> js/directorio.js — la lista de centros</h2>
+
+<p>Es la pantalla con más lógica: filtra por material, busca por texto, ordena por distancia
+y construye una tarjeta por centro.</p>
+
+<p class="ruta-archivo"><code>js/directorio.js</code> · 206 líneas</p>
+<table class="bloques"><thead><tr><th>Líneas</th><th>Qué hace y por qué</th></tr></thead><tbody><tr><td class="num">2–11</td><td><strong>Importaciones</strong><br><span class="desc">Trae los datos de <code>datos.js</code> y las ayudas de <code>utils.js</code>. Los módulos ES obligan a servir la app por HTTP: <code>file://</code> los bloquea.</span></td></tr><tr><td class="num">12–17</td><td><strong>Nodos del DOM</strong><br><span class="desc">Guarda referencias a los elementos con <code>data-filtros</code>, <code>data-lista</code>, <code>data-contador</code>, <code>data-buscador</code> y <code>data-geo</code>. Se buscan una sola vez, no en cada render.</span></td></tr><tr><td class="num">18–23</td><td><strong>Estado de la pantalla</strong><br><span class="desc">Un objeto con <code>material</code>, <code>texto</code> y <code>posicion</code>. Es la “memoria” de los filtros: el DOM se redibuja a partir de aquí.</span></td></tr><tr><td class="num">24–47</td><td><strong>crearFiltros()</strong><br><span class="desc">Genera un botón por material (más “Todos”), marca el activo con <code>aria-pressed</code> y conecta cada clic con <code>render()</code>.</span></td></tr><tr><td class="num">48–121</td><td><strong>crearTarjeta()</strong><br><span class="desc">Construye el HTML de una tarjeta: materiales, precios, distancia, insignia de estado, teléfono, enlace a Google Maps, nota (solo itinerantes) y la línea de evidencia de verificación. Todo texto pasa por <code>esc()</code>.</span></td></tr><tr><td class="num">122–171</td><td><strong>render()</strong><br><span class="desc">Aplica tres filtros en cadena (material, texto normalizado, distancia), ordena con <code>(a._distancia ?? Infinity)</code> y pinta. Si no hay resultados, explica por qué en lugar de dejar la lista vacía.</span></td></tr><tr><td class="num">172–203</td><td><strong>pedirUbicacion()</strong><br><span class="desc">Pide GPS con <code>getCurrentPosition</code>, guarda lat/lng en el estado y vuelve a renderizar. Si el usuario niega el permiso, lo dice y no bloquea la app.</span></td></tr><tr><td class="num">204–205</td><td><strong>Arranque</strong><br><span class="desc">Se pintan los filtros y la lista por primera vez al cargar la página.</span></td></tr></tbody></table>
+<details class="plegable"><summary>Ver el archivo completo con números de línea</summary><pre class="codigo"><span class="ln" id="dir-l1">1</span>//pinta y filtra la lista de centros de acopio.
+<span class="ln" id="dir-l2">2</span>import {
+<span class="ln" id="dir-l3">3</span>  MATERIALES,
+<span class="ln" id="dir-l4">4</span>  CENTROS,
+<span class="ln" id="dir-l5">5</span>  materialPorId,
+<span class="ln" id="dir-l6">6</span>  precioTexto,
+<span class="ln" id="dir-l7">7</span>  distanciaKm,
+<span class="ln" id="dir-l8">8</span>  estadoInfo
+<span class="ln" id="dir-l9">9</span>} from './datos.js';
+<span class="ln" id="dir-l10">10</span>import { esc, normalizar, tieneCoordenadas, evidencia } from './utils.js';
+<span class="ln" id="dir-l11">11</span> 
+<span class="ln" id="dir-l12">12</span>const contenedorFiltros = document.querySelector('[data-filtros]');
+<span class="ln" id="dir-l13">13</span>const lista = document.querySelector('[data-lista]');
+<span class="ln" id="dir-l14">14</span>const contador = document.querySelector('[data-contador]');
+<span class="ln" id="dir-l15">15</span>const buscador = document.querySelector('[data-buscador]');
+<span class="ln" id="dir-l16">16</span>const botonGeo = document.querySelector('[data-geo]');
+<span class="ln" id="dir-l17">17</span> 
+<span class="ln" id="dir-l18">18</span>const estado = {
+<span class="ln" id="dir-l19">19</span>  material: 'todos',
+<span class="ln" id="dir-l20">20</span>  texto: '',
+<span class="ln" id="dir-l21">21</span>  posicion: null 
+<span class="ln" id="dir-l22">22</span>};
+<span class="ln" id="dir-l23">23</span> 
+<span class="ln" id="dir-l24">24</span>function crearFiltros() {
+<span class="ln" id="dir-l25">25</span>  const opciones = [{ id: 'todos', nombre: 'Todos', icono: '♻' }, ...MATERIALES];
+<span class="ln" id="dir-l26">26</span> 
+<span class="ln" id="dir-l27">27</span>  contenedorFiltros.innerHTML = opciones
+<span class="ln" id="dir-l28">28</span>    .map(
+<span class="ln" id="dir-l29">29</span>      (m) =&gt; `
+<span class="ln" id="dir-l30">30</span>        &lt;li&gt;
+<span class="ln" id="dir-l31">31</span>          &lt;button class="chip" type="button" data-material="${esc(m.id)}"
+<span class="ln" id="dir-l32">32</span>                  aria-pressed="${m.id === estado.material}"&gt;
+<span class="ln" id="dir-l33">33</span>            &lt;span aria-hidden="true"&gt;${esc(m.icono)}&lt;/span&gt; ${esc(m.nombre)}
+<span class="ln" id="dir-l34">34</span>          &lt;/button&gt;
+<span class="ln" id="dir-l35">35</span>        &lt;/li&gt;`
+<span class="ln" id="dir-l36">36</span>    )
+<span class="ln" id="dir-l37">37</span>    .join('');
+<span class="ln" id="dir-l38">38</span> 
+<span class="ln" id="dir-l39">39</span>  contenedorFiltros.querySelectorAll('[data-material]').forEach((boton) =&gt; {
+<span class="ln" id="dir-l40">40</span>    boton.addEventListener('click', () =&gt; {
+<span class="ln" id="dir-l41">41</span>      estado.material = boton.dataset.material;
+<span class="ln" id="dir-l42">42</span>      crearFiltros(); // repinta los aria-pressed
+<span class="ln" id="dir-l43">43</span>      render();
+<span class="ln" id="dir-l44">44</span>    });
+<span class="ln" id="dir-l45">45</span>  });
+<span class="ln" id="dir-l46">46</span>}
+<span class="ln" id="dir-l47">47</span> 
+<span class="ln" id="dir-l48">48</span>function crearTarjeta(centro) {
+<span class="ln" id="dir-l49">49</span> 
+<span class="ln" id="dir-l50">50</span>  const materiales = centro.materiales.length
+<span class="ln" id="dir-l51">51</span>    ? centro.materiales
+<span class="ln" id="dir-l52">52</span>        .map((id) =&gt; materialPorId(id)?.nombre ?? id)
+<span class="ln" id="dir-l53">53</span>        .map((nombre) =&gt; `&lt;li&gt;${esc(nombre)}&lt;/li&gt;`)
+<span class="ln" id="dir-l54">54</span>        .join('')
+<span class="ln" id="dir-l55">55</span>    : '&lt;li&gt;Materiales por confirmar&lt;/li&gt;';
+<span class="ln" id="dir-l56">56</span> 
+<span class="ln" id="dir-l57">57</span>  const precios = centro.materiales.length
+<span class="ln" id="dir-l58">58</span>    ? centro.materiales
+<span class="ln" id="dir-l59">59</span>        .map((id) =&gt; {
+<span class="ln" id="dir-l60">60</span>          const precio = centro.precios?.[id] ?? null;
+<span class="ln" id="dir-l61">61</span>          return `
+<span class="ln" id="dir-l62">62</span>            &lt;div&gt;
+<span class="ln" id="dir-l63">63</span>              &lt;dt&gt;${esc(materialPorId(id)?.nombre ?? id)}&lt;/dt&gt;
+<span class="ln" id="dir-l64">64</span>              &lt;dd&gt;${esc(precioTexto(precio))}&lt;/dd&gt;
+<span class="ln" id="dir-l65">65</span>            &lt;/div&gt;`;
+<span class="ln" id="dir-l66">66</span>        })
+<span class="ln" id="dir-l67">67</span>        .join('')
+<span class="ln" id="dir-l68">68</span>    : '&lt;div&gt;&lt;dt&gt;Precios&lt;/dt&gt;&lt;dd&gt;Sin confirmar&lt;/dd&gt;&lt;/div&gt;';
+<span class="ln" id="dir-l69">69</span> 
+<span class="ln" id="dir-l70">70</span>  const distancia =
+<span class="ln" id="dir-l71">71</span>    typeof centro._distancia === 'number'
+<span class="ln" id="dir-l72">72</span>      ? `&lt;span class="distancia"&gt;a ${centro._distancia.toFixed(1)} km&lt;/span&gt; · `
+<span class="ln" id="dir-l73">73</span>      : '';
+<span class="ln" id="dir-l74">74</span> 
+<span class="ln" id="dir-l75">75</span>  const etiqueta = estadoInfo(centro.estado);
+<span class="ln" id="dir-l76">76</span>  const insignia = etiqueta.visible
+<span class="ln" id="dir-l77">77</span>    ? `&lt;span class="insignia insignia--${etiqueta.clase}"&gt;${etiqueta.texto}&lt;/span&gt;`
+<span class="ln" id="dir-l78">78</span>    : '';
+<span class="ln" id="dir-l79">79</span> 
+<span class="ln" id="dir-l80">80</span>  const telefono = centro.telefono
+<span class="ln" id="dir-l81">81</span>    ? `&lt;a class="tarjeta__tel" href="tel:${esc(String(centro.telefono).replace(/\s/g, ''))}"&gt;
+<span class="ln" id="dir-l82">82</span>         ${esc(centro.telefono)}
+<span class="ln" id="dir-l83">83</span>       &lt;/a&gt;`
+<span class="ln" id="dir-l84">84</span>    : '&lt;span class="tarjeta__meta"&gt;Sin teléfono público&lt;/span&gt;';
+<span class="ln" id="dir-l85">85</span> 
+<span class="ln" id="dir-l86">86</span>  const enlaceMapa = tieneCoordenadas(centro)
+<span class="ln" id="dir-l87">87</span>    ? `&lt;a class="boton boton--primario boton--mini"
+<span class="ln" id="dir-l88">88</span>          href="https://www.google.com/maps/dir/?api=1&amp;destination=${centro.lat},${centro.lng}"
+<span class="ln" id="dir-l89">89</span>          target="_blank" rel="noopener"&gt;Cómo llegar&lt;/a&gt;`
+<span class="ln" id="dir-l90">90</span>    : '&lt;span class="tarjeta__meta"&gt;Ubicación pendiente&lt;/span&gt;';
+<span class="ln" id="dir-l91">91</span> 
+<span class="ln" id="dir-l92">92</span>  // La nota solo se muestra en programas itinerantes (ej: Fechas).
+<span class="ln" id="dir-l93">93</span>  const nota = centro.nota &amp;&amp; centro.estado === 'itinerante'
+<span class="ln" id="dir-l94">94</span>    ? `&lt;p class="tarjeta__nota"&gt;${esc(centro.nota)}&lt;/p&gt;`
+<span class="ln" id="dir-l95">95</span>    : '';
+<span class="ln" id="dir-l96">96</span> 
+<span class="ln" id="dir-l97">97</span>  // La evidencia solo aparece en centros verificados: fecha y cómo se comprobó.
+<span class="ln" id="dir-l98">98</span>  const verificacion = evidencia(centro)
+<span class="ln" id="dir-l99">99</span>    ? `&lt;p class="tarjeta__evidencia"&gt;✔ ${esc(evidencia(centro))}&lt;/p&gt;`
+<span class="ln" id="dir-l100">100</span>    : '';
+<span class="ln" id="dir-l101">101</span> 
+<span class="ln" id="dir-l102">102</span>  return `
+<span class="ln" id="dir-l103">103</span>    &lt;article class="tarjeta"&gt;
+<span class="ln" id="dir-l104">104</span>      &lt;div class="tarjeta__cab"&gt;
+<span class="ln" id="dir-l105">105</span>        &lt;h3&gt;${esc(centro.nombre)}&lt;/h3&gt;
+<span class="ln" id="dir-l106">106</span>        ${insignia}
+<span class="ln" id="dir-l107">107</span>      &lt;/div&gt;
+<span class="ln" id="dir-l108">108</span>      &lt;p class="tarjeta__dir"&gt;${esc(centro.direccion)}&lt;/p&gt;
+<span class="ln" id="dir-l109">109</span>      &lt;ul class="lista-materiales"&gt;${materiales}&lt;/ul&gt;
+<span class="ln" id="dir-l110">110</span>      &lt;dl class="precios"&gt;${precios}&lt;/dl&gt;
+<span class="ln" id="dir-l111">111</span>      &lt;p class="tarjeta__dir"&gt;${esc(centro.condiciones)}&lt;/p&gt;
+<span class="ln" id="dir-l112">112</span>      ${nota}
+<span class="ln" id="dir-l113">113</span>      ${verificacion}
+<span class="ln" id="dir-l114">114</span>      &lt;p class="tarjeta__meta"&gt;Horario: ${esc(centro.horario)}&lt;/p&gt;
+<span class="ln" id="dir-l115">115</span>      &lt;div class="tarjeta__pie"&gt;
+<span class="ln" id="dir-l116">116</span>        &lt;span class="tarjeta__meta"&gt;${distancia}${telefono}&lt;/span&gt;
+<span class="ln" id="dir-l117">117</span>        ${enlaceMapa}
+<span class="ln" id="dir-l118">118</span>      &lt;/div&gt;
+<span class="ln" id="dir-l119">119</span>    &lt;/article&gt;`;
+<span class="ln" id="dir-l120">120</span>}
+<span class="ln" id="dir-l121">121</span> 
+<span class="ln" id="dir-l122">122</span>function render() {
+<span class="ln" id="dir-l123">123</span>  // filtra por los materiales
+<span class="ln" id="dir-l124">124</span>  let filas = CENTROS.filter(
+<span class="ln" id="dir-l125">125</span>    (c) =&gt; estado.material === 'todos' || c.materiales.includes(estado.material)
+<span class="ln" id="dir-l126">126</span>  );
+<span class="ln" id="dir-l127">127</span> 
+<span class="ln" id="dir-l128">128</span>  //filtra por el texto
+<span class="ln" id="dir-l129">129</span>  if (estado.texto) {
+<span class="ln" id="dir-l130">130</span>    filas = filas.filter((c) =&gt;
+<span class="ln" id="dir-l131">131</span>      normalizar(`${c.nombre} ${c.direccion}`).includes(estado.texto)
+<span class="ln" id="dir-l132">132</span>    );
+<span class="ln" id="dir-l133">133</span>  }
+<span class="ln" id="dir-l134">134</span> 
+<span class="ln" id="dir-l135">135</span>  //ordena por si hay cercanía por si hay GPS
+<span class="ln" id="dir-l136">136</span>  if (estado.posicion) {
+<span class="ln" id="dir-l137">137</span>    filas = filas
+<span class="ln" id="dir-l138">138</span>      .map((c) =&gt;
+<span class="ln" id="dir-l139">139</span>        tieneCoordenadas(c)
+<span class="ln" id="dir-l140">140</span>          ? {
+<span class="ln" id="dir-l141">141</span>              ...c,
+<span class="ln" id="dir-l142">142</span>              _distancia: distanciaKm(
+<span class="ln" id="dir-l143">143</span>                estado.posicion.lat,
+<span class="ln" id="dir-l144">144</span>                estado.posicion.lng,
+<span class="ln" id="dir-l145">145</span>                c.lat,
+<span class="ln" id="dir-l146">146</span>                c.lng
+<span class="ln" id="dir-l147">147</span>              )
+<span class="ln" id="dir-l148">148</span>            }
+<span class="ln" id="dir-l149">149</span>          : { ...c }
+<span class="ln" id="dir-l150">150</span>      )
+<span class="ln" id="dir-l151">151</span>      .sort((a, b) =&gt; (a._distancia ?? Infinity) - (b._distancia ?? Infinity));
+<span class="ln" id="dir-l152">152</span>  }
+<span class="ln" id="dir-l153">153</span> 
+<span class="ln" id="dir-l154">154</span>  // d) pintar
+<span class="ln" id="dir-l155">155</span>  if (filas.length === 0) {
+<span class="ln" id="dir-l156">156</span>    const material = materialPorId(estado.material);
+<span class="ln" id="dir-l157">157</span>    lista.innerHTML = `
+<span class="ln" id="dir-l158">158</span>      &lt;p class="aviso aviso--alerta"&gt;
+<span class="ln" id="dir-l159">159</span>        Ningún centro del directorio registra
+<span class="ln" id="dir-l160">160</span>        &lt;strong&gt;${esc(material?.nombre ?? 'ese material')}&lt;/strong&gt; todavía.
+<span class="ln" id="dir-l161">161</span>        Es un hallazgo del levantamiento: no encontramos un comprador permanente
+<span class="ln" id="dir-l162">162</span>        de ese material en Chetumal. Estamos ampliando el directorio.
+<span class="ln" id="dir-l163">163</span>      &lt;/p&gt;`;
+<span class="ln" id="dir-l164">164</span>  } else {
+<span class="ln" id="dir-l165">165</span>    lista.innerHTML = filas.map(crearTarjeta).join('');
+<span class="ln" id="dir-l166">166</span>  }
+<span class="ln" id="dir-l167">167</span> 
+<span class="ln" id="dir-l168">168</span>  contador.textContent = `${filas.length} centro${filas.length === 1 ? '' : 's'}`;
+<span class="ln" id="dir-l169">169</span>}
+<span class="ln" id="dir-l170">170</span> 
+<span class="ln" id="dir-l171">171</span> 
+<span class="ln" id="dir-l172">172</span>function pedirUbicacion() {
+<span class="ln" id="dir-l173">173</span>  if (!navigator.geolocation) {
+<span class="ln" id="dir-l174">174</span>    contador.textContent = 'Tu navegador no tiene GPS disponible';
+<span class="ln" id="dir-l175">175</span>    return;
+<span class="ln" id="dir-l176">176</span>  }
+<span class="ln" id="dir-l177">177</span> 
+<span class="ln" id="dir-l178">178</span>  botonGeo.disabled = true;
+<span class="ln" id="dir-l179">179</span>  botonGeo.textContent = 'Ubicando…';
+<span class="ln" id="dir-l180">180</span> 
+<span class="ln" id="dir-l181">181</span>  navigator.geolocation.getCurrentPosition(
+<span class="ln" id="dir-l182">182</span>    (pos) =&gt; {
+<span class="ln" id="dir-l183">183</span>      estado.posicion = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+<span class="ln" id="dir-l184">184</span>      botonGeo.textContent = 'Ordenado por cercanía';
+<span class="ln" id="dir-l185">185</span>      render();
+<span class="ln" id="dir-l186">186</span>    },
+<span class="ln" id="dir-l187">187</span>    () =&gt; {
+<span class="ln" id="dir-l188">188</span>      botonGeo.disabled = false;
+<span class="ln" id="dir-l189">189</span>      botonGeo.textContent = 'Reintentar ubicación';
+<span class="ln" id="dir-l190">190</span>      contador.textContent = 'No pudimos obtener tu ubicación';
+<span class="ln" id="dir-l191">191</span>    },
+<span class="ln" id="dir-l192">192</span>    { timeout: 10000, maximumAge: 60000 }
+<span class="ln" id="dir-l193">193</span>  );
+<span class="ln" id="dir-l194">194</span>}
+<span class="ln" id="dir-l195">195</span> 
+<span class="ln" id="dir-l196">196</span>crearFiltros();
+<span class="ln" id="dir-l197">197</span>render();
+<span class="ln" id="dir-l198">198</span> 
+<span class="ln" id="dir-l199">199</span>buscador.addEventListener('input', (evento) =&gt; {
+<span class="ln" id="dir-l200">200</span>  estado.texto = normalizar(evento.target.value.trim());
+<span class="ln" id="dir-l201">201</span>  render();
+<span class="ln" id="dir-l202">202</span>});
+<span class="ln" id="dir-l203">203</span> 
+<span class="ln" id="dir-l204">204</span>botonGeo.addEventListener('click', pedirUbicacion);
+<span class="ln" id="dir-l205">205</span> 
+<span class="ln" id="dir-l206">206</span> </pre></details>
+</section>
+<section id="mapa" class="seccion-manual">
+<h2><span class="num-seccion">7.</span> js/mapa.js — el mapa</h2>
+
+<p>Usa Leaflet con tiles de OpenStreetMap servidos desde internet. Leaflet vive en
+<code>js/vendor/</code>, así que el motor del mapa sí funciona sin conexión; lo que no
+se cachea son las imágenes de las calles.</p>
+
+<p class="ruta-archivo"><code>js/mapa.js</code> · 186 líneas</p>
+<table class="bloques"><thead><tr><th>Líneas</th><th>Qué hace y por qué</th></tr></thead><tbody><tr><td class="num">4–12</td><td><strong>Importaciones</strong><br><span class="desc">Los mismos datos que el directorio, más <code>evidencia()</code>.</span></td></tr><tr><td class="num">13–17</td><td><strong>Nodos del DOM</strong><br><span class="desc">Referencias a filtros, contador, botón de GPS y al contenedor del mapa.</span></td></tr><tr><td class="num">18–20</td><td><strong>Centro y estado</strong><br><span class="desc">Chetumal como centro inicial y el material activo.</span></td></tr><tr><td class="num">21–28</td><td><strong>Creación del mapa</strong><br><span class="desc"><code>L.map()</code> inicializa Leaflet; la rueda del ratón se desactiva para no secuestrar el scroll de la página y se activa al primer clic.</span></td></tr><tr><td class="num">29–33</td><td><strong>Capa de tiles</strong><br><span class="desc">Pide las imágenes a <code>tile.openstreetmap.org</code> con la atribución exigida. Es la única parte que necesita internet.</span></td></tr><tr><td class="num">34–35</td><td><strong>Capa de centros</strong><br><span class="desc">Un <code>layerGroup</code> que se vacía y se vuelve a llenar en cada render.</span></td></tr><tr><td class="num">36–77</td><td><strong>popupDe()</strong><br><span class="desc">Arma el contenido del popup: nombre, estado, dirección, materiales, precios, horario, teléfono, evidencia y enlace a Google Maps.</span></td></tr><tr><td class="num">78–93</td><td><strong>iconoDe()</strong><br><span class="desc">Dibuja un círculo con <code>divIcon</code> y color según el estado. El respaldo es ámbar, no verde: un estado desconocido nunca debe parecer verificado.</span></td></tr><tr><td class="num">94–116</td><td><strong>render()</strong><br><span class="desc">Filtra centros con coordenadas, crea un marcador por centro, actualiza el contador y ajusta el encuadre con <code>fitBounds</code>.</span></td></tr><tr><td class="num">117–140</td><td><strong>crearFiltros()</strong><br><span class="desc">Mismos chips que el directorio, aplicados al mapa.</span></td></tr><tr><td class="num">141–174</td><td><strong>centrarEnUsuario()</strong><br><span class="desc">Pide GPS, dibuja un <code>circleMarker</code> “Estás aquí” y centra el mapa. Restaura el botón tanto si funciona como si falla.</span></td></tr><tr><td class="num">135–185</td><td><strong>Arranque y aviso sin conexión</strong><br><span class="desc">Pinta todo y, si <code>navigator.onLine</code> es falso, cambia la nota para explicar que las calles no cargan pero los puntos sí.</span></td></tr></tbody></table>
+<details class="plegable"><summary>Ver el archivo completo con números de línea</summary><pre class="codigo"><span class="ln" id="mapa-l1">1</span>// mapa.js — PANTALLA "MAPA"
+<span class="ln" id="mapa-l2">2</span>// Crea el mapa Leaflet, pinta un marcador por centro y sus popups.
+<span class="ln" id="mapa-l3">3</span>// render() se vuelve a llamar cada vez que cambias de filtro.
+<span class="ln" id="mapa-l4">4</span>import { //pinta y filtra la lista de centros de acopio, materiales, precios y estados.
+<span class="ln" id="mapa-l5">5</span>  MATERIALES,
+<span class="ln" id="mapa-l6">6</span>  CENTROS,
+<span class="ln" id="mapa-l7">7</span>  materialPorId,
+<span class="ln" id="mapa-l8">8</span>  precioTexto,
+<span class="ln" id="mapa-l9">9</span>  estadoInfo
+<span class="ln" id="mapa-l10">10</span>} from './datos.js';
+<span class="ln" id="mapa-l11">11</span>import { esc, tieneCoordenadas, evidencia } from './utils.js';
+<span class="ln" id="mapa-l12">12</span> 
+<span class="ln" id="mapa-l13">13</span>const contenedorFiltros = document.querySelector('[data-filtros]');
+<span class="ln" id="mapa-l14">14</span>const contador = document.querySelector('[data-contador]');
+<span class="ln" id="mapa-l15">15</span>const botonGeo = document.querySelector('[data-geo]');
+<span class="ln" id="mapa-l16">16</span>const nodoMapa = document.querySelector('[data-mapa]');
+<span class="ln" id="mapa-l17">17</span> 
+<span class="ln" id="mapa-l18">18</span>const CENTRO_CHETUMAL = [18.5145, -88.3035];
+<span class="ln" id="mapa-l19">19</span>const estado = { material: 'todos' };
+<span class="ln" id="mapa-l20">20</span> 
+<span class="ln" id="mapa-l21">21</span>const mapa = L.map(nodoMapa, {
+<span class="ln" id="mapa-l22">22</span>  center: CENTRO_CHETUMAL,
+<span class="ln" id="mapa-l23">23</span>  zoom: 13,
+<span class="ln" id="mapa-l24">24</span>  scrollWheelZoom: false 
+<span class="ln" id="mapa-l25">25</span>});
+<span class="ln" id="mapa-l26">26</span> 
+<span class="ln" id="mapa-l27">27</span>mapa.on('click', () =&gt; mapa.scrollWheelZoom.enable());
+<span class="ln" id="mapa-l28">28</span> 
+<span class="ln" id="mapa-l29">29</span>L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+<span class="ln" id="mapa-l30">30</span>  maxZoom: 19,
+<span class="ln" id="mapa-l31">31</span>  attribution: '&amp;copy; colaboradores de OpenStreetMap'
+<span class="ln" id="mapa-l32">32</span>}).addTo(mapa);
+<span class="ln" id="mapa-l33">33</span> 
+<span class="ln" id="mapa-l34">34</span>const capaCentros = L.layerGroup().addTo(mapa);
+<span class="ln" id="mapa-l35">35</span> 
+<span class="ln" id="mapa-l36">36</span>function popupDe(centro) {
+<span class="ln" id="mapa-l37">37</span>  const etiqueta = estadoInfo(centro.estado);
+<span class="ln" id="mapa-l38">38</span> 
+<span class="ln" id="mapa-l39">39</span>  const materiales = centro.materiales.length
+<span class="ln" id="mapa-l40">40</span>    ? centro.materiales
+<span class="ln" id="mapa-l41">41</span>        .map((id) =&gt; esc(materialPorId(id)?.nombre ?? id))
+<span class="ln" id="mapa-l42">42</span>        .join(' · ')
+<span class="ln" id="mapa-l43">43</span>    : 'Materiales por confirmar';
+<span class="ln" id="mapa-l44">44</span> 
+<span class="ln" id="mapa-l45">45</span>  const precios = centro.materiales.length
+<span class="ln" id="mapa-l46">46</span>    ? centro.materiales
+<span class="ln" id="mapa-l47">47</span>        .map((id) =&gt; {
+<span class="ln" id="mapa-l48">48</span>          const precio = centro.precios?.[id] ?? null;
+<span class="ln" id="mapa-l49">49</span>          return `${esc(materialPorId(id)?.nombre ?? id)}: ${esc(precioTexto(precio))}`;
+<span class="ln" id="mapa-l50">50</span>        })
+<span class="ln" id="mapa-l51">51</span>        .join('&lt;br&gt;')
+<span class="ln" id="mapa-l52">52</span>    : 'Precios sin confirmar';
+<span class="ln" id="mapa-l53">53</span> 
+<span class="ln" id="mapa-l54">54</span>  const telefono = centro.telefono
+<span class="ln" id="mapa-l55">55</span>    ? `&lt;br&gt;&lt;a href="tel:${esc(String(centro.telefono).replace(/\s/g, ''))}"&gt;${esc(centro.telefono)}&lt;/a&gt;`
+<span class="ln" id="mapa-l56">56</span>    : '';
+<span class="ln" id="mapa-l57">57</span> 
+<span class="ln" id="mapa-l58">58</span>  const enlace = tieneCoordenadas(centro)
+<span class="ln" id="mapa-l59">59</span>    ? `&lt;a href="https://www.google.com/maps/dir/?api=1&amp;destination=${centro.lat},${centro.lng}"
+<span class="ln" id="mapa-l60">60</span>          target="_blank" rel="noopener"&gt;Cómo llegar&lt;/a&gt;`
+<span class="ln" id="mapa-l61">61</span>    : 'Ubicación pendiente';
+<span class="ln" id="mapa-l62">62</span> 
+<span class="ln" id="mapa-l63">63</span>  const verificacion = evidencia(centro)
+<span class="ln" id="mapa-l64">64</span>    ? `&lt;small class="popup__evidencia"&gt;✔ ${esc(evidencia(centro))}&lt;/small&gt;&lt;br&gt;`
+<span class="ln" id="mapa-l65">65</span>    : '';
+<span class="ln" id="mapa-l66">66</span> 
+<span class="ln" id="mapa-l67">67</span>  return `
+<span class="ln" id="mapa-l68">68</span>    &lt;strong&gt;${esc(centro.nombre)}&lt;/strong&gt;&lt;br&gt;
+<span class="ln" id="mapa-l69">69</span>    ${etiqueta.visible ? `&lt;em&gt;${etiqueta.texto}&lt;/em&gt;&lt;br&gt;` : ''}
+<span class="ln" id="mapa-l70">70</span>    ${esc(centro.direccion)}&lt;br&gt;
+<span class="ln" id="mapa-l71">71</span>    &lt;small&gt;${materiales}&lt;/small&gt;&lt;br&gt;
+<span class="ln" id="mapa-l72">72</span>    &lt;small&gt;${precios}&lt;/small&gt;&lt;br&gt;
+<span class="ln" id="mapa-l73">73</span>    &lt;small&gt;${esc(centro.horario)}&lt;/small&gt;${telefono}&lt;br&gt;
+<span class="ln" id="mapa-l74">74</span>    ${verificacion}
+<span class="ln" id="mapa-l75">75</span>    ${enlace}`;
+<span class="ln" id="mapa-l76">76</span>}
+<span class="ln" id="mapa-l77">77</span> 
+<span class="ln" id="mapa-l78">78</span>function iconoDe(centro) {
+<span class="ln" id="mapa-l79">79</span>  const colores = {
+<span class="ln" id="mapa-l80">80</span>    verificado: '#0f7a4d',        // lo confirmamos
+<span class="ln" id="mapa-l81">81</span>    'no-verificado': '#d08a00',   // solo fuentes públicas
+<span class="ln" id="mapa-l82">82</span>    itinerante: '#2a6fb0'         // programa con fecha variable
+<span class="ln" id="mapa-l83">83</span>  };
+<span class="ln" id="mapa-l84">84</span>  return L.divIcon({
+<span class="ln" id="mapa-l85">85</span>    className: '',
+<span class="ln" id="mapa-l86">86</span>    html: `&lt;span style="display:block;width:18px;height:18px;border-radius:50%;
+<span class="ln" id="mapa-l87">87</span>             background:${colores[centro.estado] ?? '#d08a00'};
+<span class="ln" id="mapa-l88">88</span>             border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"&gt;&lt;/span&gt;`,
+<span class="ln" id="mapa-l89">89</span>    iconSize: [18, 18],
+<span class="ln" id="mapa-l90">90</span>    iconAnchor: [9, 9]
+<span class="ln" id="mapa-l91">91</span>  });
+<span class="ln" id="mapa-l92">92</span>}
+<span class="ln" id="mapa-l93">93</span> 
+<span class="ln" id="mapa-l94">94</span>function render() {
+<span class="ln" id="mapa-l95">95</span>  capaCentros.clearLayers();
+<span class="ln" id="mapa-l96">96</span> 
+<span class="ln" id="mapa-l97">97</span>  const visibles = CENTROS.filter(
+<span class="ln" id="mapa-l98">98</span>    (c) =&gt;
+<span class="ln" id="mapa-l99">99</span>      tieneCoordenadas(c) &amp;&amp;
+<span class="ln" id="mapa-l100">100</span>      (estado.material === 'todos' || c.materiales.includes(estado.material))
+<span class="ln" id="mapa-l101">101</span>  );
+<span class="ln" id="mapa-l102">102</span> 
+<span class="ln" id="mapa-l103">103</span>  visibles.forEach((centro) =&gt; {
+<span class="ln" id="mapa-l104">104</span>    L.marker([centro.lat, centro.lng], { icon: iconoDe(centro) })
+<span class="ln" id="mapa-l105">105</span>      .bindPopup(popupDe(centro))
+<span class="ln" id="mapa-l106">106</span>      .addTo(capaCentros);
+<span class="ln" id="mapa-l107">107</span>  });
+<span class="ln" id="mapa-l108">108</span> 
+<span class="ln" id="mapa-l109">109</span>  contador.textContent = `${visibles.length} punto${visibles.length === 1 ? '' : 's'} en el mapa`;
+<span class="ln" id="mapa-l110">110</span> 
+<span class="ln" id="mapa-l111">111</span>  if (visibles.length &gt; 0) {
+<span class="ln" id="mapa-l112">112</span>    const limites = L.latLngBounds(visibles.map((c) =&gt; [c.lat, c.lng]));
+<span class="ln" id="mapa-l113">113</span>    mapa.fitBounds(limites, { padding: [40, 40], maxZoom: 14 });
+<span class="ln" id="mapa-l114">114</span>  }
+<span class="ln" id="mapa-l115">115</span>}
+<span class="ln" id="mapa-l116">116</span> 
+<span class="ln" id="mapa-l117">117</span>function crearFiltros() {
+<span class="ln" id="mapa-l118">118</span>  const opciones = [{ id: 'todos', nombre: 'Todos', icono: '♻' }, ...MATERIALES];
+<span class="ln" id="mapa-l119">119</span> 
+<span class="ln" id="mapa-l120">120</span>  contenedorFiltros.innerHTML = opciones
+<span class="ln" id="mapa-l121">121</span>    .map(
+<span class="ln" id="mapa-l122">122</span>      (m) =&gt; `
+<span class="ln" id="mapa-l123">123</span>        &lt;li&gt;
+<span class="ln" id="mapa-l124">124</span>          &lt;button class="chip" type="button" data-material="${m.id}"
+<span class="ln" id="mapa-l125">125</span>                  aria-pressed="${m.id === estado.material}"&gt;
+<span class="ln" id="mapa-l126">126</span>            &lt;span aria-hidden="true"&gt;${m.icono}&lt;/span&gt; ${m.nombre}
+<span class="ln" id="mapa-l127">127</span>          &lt;/button&gt;
+<span class="ln" id="mapa-l128">128</span>        &lt;/li&gt;`
+<span class="ln" id="mapa-l129">129</span>    )
+<span class="ln" id="mapa-l130">130</span>    .join('');
+<span class="ln" id="mapa-l131">131</span> 
+<span class="ln" id="mapa-l132">132</span>  contenedorFiltros.querySelectorAll('[data-material]').forEach((boton) =&gt; {
+<span class="ln" id="mapa-l133">133</span>    boton.addEventListener('click', () =&gt; {
+<span class="ln" id="mapa-l134">134</span>      estado.material = boton.dataset.material;
+<span class="ln" id="mapa-l135">135</span>      crearFiltros();
+<span class="ln" id="mapa-l136">136</span>      render();
+<span class="ln" id="mapa-l137">137</span>    });
+<span class="ln" id="mapa-l138">138</span>  });
+<span class="ln" id="mapa-l139">139</span>}
+<span class="ln" id="mapa-l140">140</span> 
+<span class="ln" id="mapa-l141">141</span>function centrarEnUsuario() {
+<span class="ln" id="mapa-l142">142</span>  if (!navigator.geolocation) {
+<span class="ln" id="mapa-l143">143</span>    contador.textContent = 'Tu navegador no tiene GPS disponible';
+<span class="ln" id="mapa-l144">144</span>    return;
+<span class="ln" id="mapa-l145">145</span>  }
+<span class="ln" id="mapa-l146">146</span> 
+<span class="ln" id="mapa-l147">147</span>  botonGeo.disabled = true;
+<span class="ln" id="mapa-l148">148</span>  botonGeo.textContent = 'Ubicando…';
+<span class="ln" id="mapa-l149">149</span> 
+<span class="ln" id="mapa-l150">150</span>  navigator.geolocation.getCurrentPosition(
+<span class="ln" id="mapa-l151">151</span>    (pos) =&gt; {
+<span class="ln" id="mapa-l152">152</span>      const punto = [pos.coords.latitude, pos.coords.longitude];
+<span class="ln" id="mapa-l153">153</span>      L.circleMarker(punto, {
+<span class="ln" id="mapa-l154">154</span>        radius: 8,
+<span class="ln" id="mapa-l155">155</span>        color: '#0f7a4d',
+<span class="ln" id="mapa-l156">156</span>        fillColor: '#0f7a4d',
+<span class="ln" id="mapa-l157">157</span>        fillOpacity: 0.9
+<span class="ln" id="mapa-l158">158</span>      })
+<span class="ln" id="mapa-l159">159</span>        .addTo(mapa)
+<span class="ln" id="mapa-l160">160</span>        .bindPopup('Estás aquí');
+<span class="ln" id="mapa-l161">161</span> 
+<span class="ln" id="mapa-l162">162</span>      mapa.setView(punto, 14);
+<span class="ln" id="mapa-l163">163</span>      botonGeo.disabled = false;
+<span class="ln" id="mapa-l164">164</span>      botonGeo.textContent = 'Centrar en mi ubicación';
+<span class="ln" id="mapa-l165">165</span>    },
+<span class="ln" id="mapa-l166">166</span>    () =&gt; {
+<span class="ln" id="mapa-l167">167</span>      botonGeo.disabled = false;
+<span class="ln" id="mapa-l168">168</span>      botonGeo.textContent = 'Reintentar ubicación';
+<span class="ln" id="mapa-l169">169</span>      contador.textContent = 'No pudimos obtener tu ubicación';
+<span class="ln" id="mapa-l170">170</span>    },
+<span class="ln" id="mapa-l171">171</span>    { timeout: 10000, maximumAge: 60000 }
+<span class="ln" id="mapa-l172">172</span>  );
+<span class="ln" id="mapa-l173">173</span>}
+<span class="ln" id="mapa-l174">174</span> 
+<span class="ln" id="mapa-l175">175</span>crearFiltros();
+<span class="ln" id="mapa-l176">176</span>render();
+<span class="ln" id="mapa-l177">177</span>botonGeo.addEventListener('click', centrarEnUsuario);
+<span class="ln" id="mapa-l178">178</span> 
+<span class="ln" id="mapa-l179">179</span>if (!navigator.onLine) {
+<span class="ln" id="mapa-l180">180</span>  const nota = document.querySelector('[data-nota]');
+<span class="ln" id="mapa-l181">181</span>  nota.textContent =
+<span class="ln" id="mapa-l182">182</span>    'Sin conexión: las calles del mapa no cargan, pero los puntos y sus datos sí están disponibles.';
+<span class="ln" id="mapa-l183">183</span>  nota.classList.add('aviso', 'aviso--alerta');
+<span class="ln" id="mapa-l184">184</span>}
+<span class="ln" id="mapa-l185">185</span> 
+<span class="ln" id="mapa-l186">186</span> </pre></details>
+</section>
+<section id="escanear" class="seccion-manual">
+<h2><span class="num-seccion">8.</span> js/escanear.js — cámara y confirmación</h2>
+
+<p>El escáner no clasifica todavía: abre la cámara, toma la foto y pide confirmar el material.
+Es honesto y funciona sin conexión.</p>
+
+<p class="ruta-archivo"><code>js/escanear.js</code> · 172 líneas</p>
+<table class="bloques"><thead><tr><th>Líneas</th><th>Qué hace y por qué</th></tr></thead><tbody><tr><td class="num">3–15</td><td><strong>Importaciones y estado</strong><br><span class="desc">Datos, ayudas y referencias a los nodos. <code>stream</code> guarda la cámara activa para poder apagarla.</span></td></tr><tr><td class="num">18–27</td><td><strong>Mensajes</strong><br><span class="desc">Muestra u oculta el aviso y le añade la clase de alerta cuando corresponde.</span></td></tr><tr><td class="num">28–35</td><td><strong>detenerCamara()</strong><br><span class="desc">Recorre las pistas del stream y las detiene; libera la cámara para que no quede el indicador encendido ni se bloquee en el siguiente intento.</span></td></tr><tr><td class="num">36–71</td><td><strong>iniciarCamara()</strong><br><span class="desc">Comprueba que exista <code>getUserMedia</code>, pide la cámara trasera con <code>facingMode: { ideal: "environment" }</code> y 1280 px de ancho. Si falla, traduce <code>NotAllowedError</code>, <code>NotFoundError</code> y <code>NotReadableError</code> a mensajes entendibles.</span></td></tr><tr><td class="num">72–90</td><td><strong>tomarFoto()</strong><br><span class="desc">Copia el fotograma actual a un <code>canvas</code>, lo convierte a JPEG con calidad 0.85 y lo pone en la etiqueta <code>img</code>. Después apaga la cámara.</span></td></tr><tr><td class="num">91–105</td><td><strong>crearBotonesMaterial()</strong><br><span class="desc">Genera un botón por material a partir de <code>MATERIALES</code> y conecta cada uno con <code>mostrarCentros()</code>.</span></td></tr><tr><td class="num">106–158</td><td><strong>mostrarCentros()</strong><br><span class="desc">Filtra los centros que reciben ese material, marca el botón activo y arma las tarjetas. Si no hay ninguno, lo dice explícitamente: es el caso de vidrio y tapas.</span></td></tr><tr><td class="num">159–171</td><td><strong>Arranque y limpieza</strong><br><span class="desc">Conecta los botones de cámara, captura y reinicio, y apaga la cámara al salir de la página con <code>pagehide</code>.</span></td></tr></tbody></table>
+<details class="plegable"><summary>Ver el archivo completo con números de línea</summary><pre class="codigo"><span class="ln" id="esc-l1">1</span>// escanear.js — PANTALLA "ESCANEAR"
+<span class="ln" id="esc-l2">2</span>// Cámara (getUserMedia) → foto → eliges material → mostrarCentros()
+<span class="ln" id="esc-l3">3</span>import { MATERIALES, CENTROS, materialPorId, precioTexto, estadoInfo } from './datos.js';
+<span class="ln" id="esc-l4">4</span>import { esc, tieneCoordenadas } from './utils.js';
+<span class="ln" id="esc-l5">5</span> 
+<span class="ln" id="esc-l6">6</span>const video = document.querySelector('[data-video]');
+<span class="ln" id="esc-l7">7</span>const foto = document.querySelector('[data-foto]');
+<span class="ln" id="esc-l8">8</span>const canvas = document.querySelector('[data-canvas]');
+<span class="ln" id="esc-l9">9</span>const botonIniciar = document.querySelector('[data-iniciar]');
+<span class="ln" id="esc-l10">10</span>const botonCapturar = document.querySelector('[data-capturar]');
+<span class="ln" id="esc-l11">11</span>const botonReiniciar = document.querySelector('[data-reiniciar]');
+<span class="ln" id="esc-l12">12</span>const mensaje = document.querySelector('[data-mensaje]');
+<span class="ln" id="esc-l13">13</span>const contenedorMateriales = document.querySelector('[data-materiales]');
+<span class="ln" id="esc-l14">14</span>const resultados = document.querySelector('[data-resultados]');
+<span class="ln" id="esc-l15">15</span> 
+<span class="ln" id="esc-l16">16</span>let stream = null;
+<span class="ln" id="esc-l17">17</span> 
+<span class="ln" id="esc-l18">18</span>function mostrarMensaje(texto, tipo = 'info') {
+<span class="ln" id="esc-l19">19</span>  mensaje.hidden = false;
+<span class="ln" id="esc-l20">20</span>  mensaje.textContent = texto;
+<span class="ln" id="esc-l21">21</span>  mensaje.classList.toggle('aviso--alerta', tipo === 'alerta');
+<span class="ln" id="esc-l22">22</span>}
+<span class="ln" id="esc-l23">23</span> 
+<span class="ln" id="esc-l24">24</span>function ocultarMensaje() {
+<span class="ln" id="esc-l25">25</span>  mensaje.hidden = true;
+<span class="ln" id="esc-l26">26</span>}
+<span class="ln" id="esc-l27">27</span> 
+<span class="ln" id="esc-l28">28</span>function detenerCamara() {
+<span class="ln" id="esc-l29">29</span>  if (!stream) return;
+<span class="ln" id="esc-l30">30</span>  stream.getTracks().forEach((pista) =&gt; pista.stop());
+<span class="ln" id="esc-l31">31</span>  stream = null;
+<span class="ln" id="esc-l32">32</span>  video.srcObject = null;
+<span class="ln" id="esc-l33">33</span>  video.hidden = true;
+<span class="ln" id="esc-l34">34</span>}
+<span class="ln" id="esc-l35">35</span> 
+<span class="ln" id="esc-l36">36</span>async function iniciarCamara() {
+<span class="ln" id="esc-l37">37</span>  ocultarMensaje();
+<span class="ln" id="esc-l38">38</span> 
+<span class="ln" id="esc-l39">39</span>  if (!navigator.mediaDevices?.getUserMedia) {
+<span class="ln" id="esc-l40">40</span>    mostrarMensaje(
+<span class="ln" id="esc-l41">41</span>      'Tu navegador no permite la cámara en esta dirección. Abre la app desde ' +
+<span class="ln" id="esc-l42">42</span>        'http://localhost:8000 en lugar de hacer doble clic en el archivo.',
+<span class="ln" id="esc-l43">43</span>      'alerta'
+<span class="ln" id="esc-l44">44</span>    );
+<span class="ln" id="esc-l45">45</span>    return;
+<span class="ln" id="esc-l46">46</span>  }
+<span class="ln" id="esc-l47">47</span> 
+<span class="ln" id="esc-l48">48</span>  try {
+<span class="ln" id="esc-l49">49</span>    stream = await navigator.mediaDevices.getUserMedia({
+<span class="ln" id="esc-l50">50</span>      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } },
+<span class="ln" id="esc-l51">51</span>      audio: false
+<span class="ln" id="esc-l52">52</span>    });
+<span class="ln" id="esc-l53">53</span> 
+<span class="ln" id="esc-l54">54</span>    video.srcObject = stream;
+<span class="ln" id="esc-l55">55</span>    video.hidden = false;
+<span class="ln" id="esc-l56">56</span>    foto.hidden = true;
+<span class="ln" id="esc-l57">57</span>    botonCapturar.hidden = false;
+<span class="ln" id="esc-l58">58</span>    botonIniciar.hidden = true;
+<span class="ln" id="esc-l59">59</span>    botonReiniciar.hidden = true;
+<span class="ln" id="esc-l60">60</span>    await video.play();
+<span class="ln" id="esc-l61">61</span>  } catch (error) {
+<span class="ln" id="esc-l62">62</span>    const textos = {
+<span class="ln" id="esc-l63">63</span>      NotAllowedError: 'Diste "bloquear" al permiso de cámara. Actívalo en el candado de la barra de direcciones.',
+<span class="ln" id="esc-l64">64</span>      NotFoundError: 'No encontramos una cámara en este dispositivo. Usa la selección manual de abajo.',
+<span class="ln" id="esc-l65">65</span>      NotReadableError: 'Otra aplicación está usando la cámara. Cierra Zoom, Teams o la app de cámara.'
+<span class="ln" id="esc-l66">66</span>    };
+<span class="ln" id="esc-l67">67</span>    mostrarMensaje(textos[error.name] ?? `No pudimos abrir la cámara (${error.name}).`, 'alerta');
+<span class="ln" id="esc-l68">68</span>    botonIniciar.hidden = false;
+<span class="ln" id="esc-l69">69</span>  }
+<span class="ln" id="esc-l70">70</span>}
+<span class="ln" id="esc-l71">71</span> 
+<span class="ln" id="esc-l72">72</span>function tomarFoto() {
+<span class="ln" id="esc-l73">73</span>  if (!video.videoWidth) return;
+<span class="ln" id="esc-l74">74</span> 
+<span class="ln" id="esc-l75">75</span>  canvas.width = video.videoWidth;
+<span class="ln" id="esc-l76">76</span>  canvas.height = video.videoHeight;
+<span class="ln" id="esc-l77">77</span> 
+<span class="ln" id="esc-l78">78</span>  const contexto = canvas.getContext('2d');
+<span class="ln" id="esc-l79">79</span>  contexto.drawImage(video, 0, 0, canvas.width, canvas.height);
+<span class="ln" id="esc-l80">80</span> 
+<span class="ln" id="esc-l81">81</span>  foto.src = canvas.toDataURL('image/jpeg', 0.85);
+<span class="ln" id="esc-l82">82</span>  foto.hidden = false;
+<span class="ln" id="esc-l83">83</span>  video.hidden = true;
+<span class="ln" id="esc-l84">84</span>  botonCapturar.hidden = true;
+<span class="ln" id="esc-l85">85</span>  botonReiniciar.hidden = false;
+<span class="ln" id="esc-l86">86</span> 
+<span class="ln" id="esc-l87">87</span>  detenerCamara();
+<span class="ln" id="esc-l88">88</span>  mostrarMensaje('Foto lista. Ahora confirma el material.');
+<span class="ln" id="esc-l89">89</span>}
+<span class="ln" id="esc-l90">90</span> 
+<span class="ln" id="esc-l91">91</span>function crearBotonesMaterial() {
+<span class="ln" id="esc-l92">92</span>  contenedorMateriales.innerHTML = MATERIALES.map(
+<span class="ln" id="esc-l93">93</span>    (m) =&gt; `
+<span class="ln" id="esc-l94">94</span>      &lt;li&gt;
+<span class="ln" id="esc-l95">95</span>        &lt;button class="chip" type="button" data-id="${m.id}"&gt;
+<span class="ln" id="esc-l96">96</span>          &lt;span aria-hidden="true"&gt;${m.icono}&lt;/span&gt; ${m.nombre}
+<span class="ln" id="esc-l97">97</span>        &lt;/button&gt;
+<span class="ln" id="esc-l98">98</span>      &lt;/li&gt;`
+<span class="ln" id="esc-l99">99</span>  ).join('');
+<span class="ln" id="esc-l100">100</span> 
+<span class="ln" id="esc-l101">101</span>  contenedorMateriales.querySelectorAll('[data-id]').forEach((boton) =&gt; {
+<span class="ln" id="esc-l102">102</span>    boton.addEventListener('click', () =&gt; mostrarCentros(boton.dataset.id));
+<span class="ln" id="esc-l103">103</span>  });
+<span class="ln" id="esc-l104">104</span>}
+<span class="ln" id="esc-l105">105</span> 
+<span class="ln" id="esc-l106">106</span>function mostrarCentros(idMaterial) {
+<span class="ln" id="esc-l107">107</span>  const material = materialPorId(idMaterial);
+<span class="ln" id="esc-l108">108</span>  const centros = CENTROS.filter((c) =&gt; c.materiales.includes(idMaterial));
+<span class="ln" id="esc-l109">109</span> 
+<span class="ln" id="esc-l110">110</span>  contenedorMateriales.querySelectorAll('[data-id]').forEach((b) =&gt; {
+<span class="ln" id="esc-l111">111</span>    b.setAttribute('aria-pressed', String(b.dataset.id === idMaterial));
+<span class="ln" id="esc-l112">112</span>  });
+<span class="ln" id="esc-l113">113</span> 
+<span class="ln" id="esc-l114">114</span>  if (centros.length === 0) {
+<span class="ln" id="esc-l115">115</span>    resultados.innerHTML = `
+<span class="ln" id="esc-l116">116</span>      &lt;p class="aviso aviso--alerta"&gt;
+<span class="ln" id="esc-l117">117</span>        Todavía no tenemos un centro registrado para ${esc(material?.nombre ?? 'este material')}.
+<span class="ln" id="esc-l118">118</span>        Estamos levantando el directorio.
+<span class="ln" id="esc-l119">119</span>      &lt;/p&gt;`;
+<span class="ln" id="esc-l120">120</span>    return;
+<span class="ln" id="esc-l121">121</span>  }
+<span class="ln" id="esc-l122">122</span> 
+<span class="ln" id="esc-l123">123</span>  const tarjetas = centros
+<span class="ln" id="esc-l124">124</span>    .map((centro) =&gt; {
+<span class="ln" id="esc-l125">125</span>      const precio = centro.precios?.[idMaterial] ?? null;
+<span class="ln" id="esc-l126">126</span>      const etiqueta = estadoInfo(centro.estado);
+<span class="ln" id="esc-l127">127</span>      const enlace = tieneCoordenadas(centro)
+<span class="ln" id="esc-l128">128</span>        ? `&lt;a class="boton boton--primario boton--mini"
+<span class="ln" id="esc-l129">129</span>             href="https://www.google.com/maps/dir/?api=1&amp;destination=${centro.lat},${centro.lng}"
+<span class="ln" id="esc-l130">130</span>             target="_blank" rel="noopener"&gt;Cómo llegar&lt;/a&gt;`
+<span class="ln" id="esc-l131">131</span>        : '&lt;span class="tarjeta__meta"&gt;Ubicación pendiente&lt;/span&gt;';
+<span class="ln" id="esc-l132">132</span> 
+<span class="ln" id="esc-l133">133</span>      return `
+<span class="ln" id="esc-l134">134</span>        &lt;article class="tarjeta"&gt;
+<span class="ln" id="esc-l135">135</span>          &lt;div class="tarjeta__cab"&gt;
+<span class="ln" id="esc-l136">136</span>            &lt;h3&gt;${esc(centro.nombre)}&lt;/h3&gt;
+<span class="ln" id="esc-l137">137</span>            ${etiqueta.visible
+<span class="ln" id="esc-l138">138</span>              ? `&lt;span class="insignia insignia--${etiqueta.clase}"&gt;${etiqueta.texto}&lt;/span&gt;`
+<span class="ln" id="esc-l139">139</span>              : ''}
+<span class="ln" id="esc-l140">140</span>          &lt;/div&gt;
+<span class="ln" id="esc-l141">141</span>          &lt;p class="tarjeta__dir"&gt;${esc(centro.direccion)}&lt;/p&gt;
+<span class="ln" id="esc-l142">142</span>          &lt;dl class="precios"&gt;
+<span class="ln" id="esc-l143">143</span>            &lt;div&gt;&lt;dt&gt;${esc(material?.nombre ?? idMaterial)}&lt;/dt&gt;&lt;dd&gt;${esc(precioTexto(precio))}&lt;/dd&gt;&lt;/div&gt;
+<span class="ln" id="esc-l144">144</span>          &lt;/dl&gt;
+<span class="ln" id="esc-l145">145</span>          &lt;p class="tarjeta__dir"&gt;${esc(centro.condiciones)}&lt;/p&gt;
+<span class="ln" id="esc-l146">146</span>          &lt;div class="tarjeta__pie"&gt;
+<span class="ln" id="esc-l147">147</span>            &lt;span class="tarjeta__meta"&gt;${esc(centro.horario)}&lt;/span&gt;
+<span class="ln" id="esc-l148">148</span>            ${enlace}
+<span class="ln" id="esc-l149">149</span>          &lt;/div&gt;
+<span class="ln" id="esc-l150">150</span>        &lt;/article&gt;`;
+<span class="ln" id="esc-l151">151</span>    })
+<span class="ln" id="esc-l152">152</span>    .join('');
+<span class="ln" id="esc-l153">153</span> 
+<span class="ln" id="esc-l154">154</span>  resultados.innerHTML = `
+<span class="ln" id="esc-l155">155</span>    &lt;h2&gt;Dónde llevar tu ${esc(material?.nombre ?? 'residuo')}&lt;/h2&gt;
+<span class="ln" id="esc-l156">156</span>    &lt;div class="rejilla"&gt;${tarjetas}&lt;/div&gt;`;
+<span class="ln" id="esc-l157">157</span>}
+<span class="ln" id="esc-l158">158</span> 
+<span class="ln" id="esc-l159">159</span>crearBotonesMaterial();
+<span class="ln" id="esc-l160">160</span> 
+<span class="ln" id="esc-l161">161</span>botonIniciar.addEventListener('click', iniciarCamara);
+<span class="ln" id="esc-l162">162</span>botonCapturar.addEventListener('click', tomarFoto);
+<span class="ln" id="esc-l163">163</span>botonReiniciar.addEventListener('click', () =&gt; {
+<span class="ln" id="esc-l164">164</span>  foto.hidden = true;
+<span class="ln" id="esc-l165">165</span>  botonReiniciar.hidden = true;
+<span class="ln" id="esc-l166">166</span>  botonIniciar.hidden = false;
+<span class="ln" id="esc-l167">167</span>  iniciarCamara();
+<span class="ln" id="esc-l168">168</span>});
+<span class="ln" id="esc-l169">169</span> 
+<span class="ln" id="esc-l170">170</span>window.addEventListener('pagehide', detenerCamara);
+<span class="ln" id="esc-l171">171</span> 
+<span class="ln" id="esc-l172">172</span> </pre></details>
+</section>
+<section id="sw" class="seccion-manual">
+<h2><span class="num-seccion">9.</span> sw.js — el modo sin conexión</h2>
+
+<p>El service worker es un script que el navegador ejecuta aparte de la página. Intercepta
+las peticiones y decide si responde desde el caché o desde la red. Es lo que permite abrir
+la app en modo avión.</p>
+
+<p class="ruta-archivo"><code>sw.js</code> · 71 líneas</p>
+<table class="bloques"><thead><tr><th>Líneas</th><th>Qué hace y por qué</th></tr></thead><tbody><tr><td class="num">5–6</td><td><strong>Nombre del caché</strong><br><span class="desc">Cada versión usa un nombre distinto. Al cambiarlo, el navegador instala un caché nuevo y borra el viejo. <strong>Si editas código y no cambias este número, seguirás viendo la versión anterior.</strong></span></td></tr><tr><td class="num">7–30</td><td><strong>Lista de precarga</strong><br><span class="desc">Los 21 archivos mínimos para que la app abra completa. <code>addAll</code> es atómico: si una sola ruta devuelve 404, la instalación falla entera.</span></td></tr><tr><td class="num">31–38</td><td><strong>Instalación</strong><br><span class="desc">Abre el caché, descarga todo y llama a <code>skipWaiting()</code> para no esperar a que se cierren las pestañas.</span></td></tr><tr><td class="num">39–49</td><td><strong>Activación</strong><br><span class="desc">Borra los cachés con otro nombre y toma el control de las pestañas abiertas con <code>clients.claim()</code>.</span></td></tr><tr><td class="num">50–70</td><td><strong>Intercepción de peticiones</strong><br><span class="desc">Solo actúa en <code>GET</code> y en el mismo origen: los tiles del mapa y los enlaces a Google Maps pasan de largo. Estrategia “caché primero”: si está guardado, responde; si no, va a la red y guarda una copia. Si la red falla, devuelve el index.</span></td></tr></tbody></table>
+
+<div class="aviso aviso--alerta">
+<strong>Trampa documentada:</strong> después de cambiar cualquier archivo hay que subir
+<code>CACHE</code> a <code>v3</code>, <code>v4</code>… y recargar dos veces. Si no, el
+teléfono sigue mostrando la versión vieja y parece que el cambio no se guardó.
+</div>
+
+<details class="plegable"><summary>Ver el archivo completo con números de línea</summary><pre class="codigo"><span class="ln" id="sw-l1">1</span>// Service worker: guarda la app en el dispositivo para que abra sin internet.
+<span class="ln" id="sw-l2">2</span>// sw.js — SERVICE WORKER (modo offline)
+<span class="ln" id="sw-l3">3</span>// Guarda la app en caché la primera visita y luego sirve desde ahí.
+<span class="ln" id="sw-l4">4</span>// Si cambias archivos, sube la versión de CACHE para forzar recarga.
+<span class="ln" id="sw-l5">5</span>const CACHE = 'reciclatech-v2';
+<span class="ln" id="sw-l6">6</span> 
+<span class="ln" id="sw-l7">7</span>const ARCHIVOS = [
+<span class="ln" id="sw-l8">8</span>  './',
+<span class="ln" id="sw-l9">9</span>  './index.html',
+<span class="ln" id="sw-l10">10</span>  './directorio.html',
+<span class="ln" id="sw-l11">11</span>  './mapa.html',
+<span class="ln" id="sw-l12">12</span>  './escanear.html',
+<span class="ln" id="sw-l13">13</span>  './acerca.html',
+<span class="ln" id="sw-l14">14</span>  './manifest.json',
+<span class="ln" id="sw-l15">15</span>  './css/base.css',
+<span class="ln" id="sw-l16">16</span>  './js/app.js',
+<span class="ln" id="sw-l17">17</span>  './js/datos.js',
+<span class="ln" id="sw-l18">18</span>  './js/directorio.js',
+<span class="ln" id="sw-l19">19</span>  './js/mapa.js',
+<span class="ln" id="sw-l20">20</span>  './js/escanear.js',
+<span class="ln" id="sw-l21">21</span>  './js/utils.js',
+<span class="ln" id="sw-l22">22</span>  './js/vendor/leaflet/leaflet.js',
+<span class="ln" id="sw-l23">23</span>  './js/vendor/leaflet/leaflet.css',
+<span class="ln" id="sw-l24">24</span>  './js/vendor/leaflet/images/marker-icon.png',
+<span class="ln" id="sw-l25">25</span>  './js/vendor/leaflet/images/marker-icon-2x.png',
+<span class="ln" id="sw-l26">26</span>  './js/vendor/leaflet/images/marker-shadow.png',
+<span class="ln" id="sw-l27">27</span>  './assets/icono-192.png',
+<span class="ln" id="sw-l28">28</span>  './assets/icono-512.png'
+<span class="ln" id="sw-l29">29</span>];
+<span class="ln" id="sw-l30">30</span> 
+<span class="ln" id="sw-l31">31</span>// 1. Instalar: descarga todo y lo guarda
+<span class="ln" id="sw-l32">32</span>self.addEventListener('install', (evento) =&gt; {
+<span class="ln" id="sw-l33">33</span>  self.skipWaiting();
+<span class="ln" id="sw-l34">34</span>  evento.waitUntil(
+<span class="ln" id="sw-l35">35</span>    caches.open(CACHE).then((cache) =&gt; cache.addAll(ARCHIVOS))
+<span class="ln" id="sw-l36">36</span>  );
+<span class="ln" id="sw-l37">37</span>});
+<span class="ln" id="sw-l38">38</span> 
+<span class="ln" id="sw-l39">39</span>// 2. Activar: borra cachés viejas
+<span class="ln" id="sw-l40">40</span>self.addEventListener('activate', (evento) =&gt; {
+<span class="ln" id="sw-l41">41</span>  evento.waitUntil(
+<span class="ln" id="sw-l42">42</span>    caches.keys()
+<span class="ln" id="sw-l43">43</span>      .then((claves) =&gt; Promise.all(
+<span class="ln" id="sw-l44">44</span>        claves.filter((c) =&gt; c !== CACHE).map((c) =&gt; caches.delete(c))
+<span class="ln" id="sw-l45">45</span>      ))
+<span class="ln" id="sw-l46">46</span>      .then(() =&gt; self.clients.claim())
+<span class="ln" id="sw-l47">47</span>  );
+<span class="ln" id="sw-l48">48</span>});
+<span class="ln" id="sw-l49">49</span> 
+<span class="ln" id="sw-l50">50</span>// 3. Responder: primero caché, luego red
+<span class="ln" id="sw-l51">51</span>self.addEventListener('fetch', (evento) =&gt; {
+<span class="ln" id="sw-l52">52</span>  const url = new URL(evento.request.url);
+<span class="ln" id="sw-l53">53</span> 
+<span class="ln" id="sw-l54">54</span>  if (evento.request.method !== 'GET') return;
+<span class="ln" id="sw-l55">55</span>  if (url.origin !== location.origin) return; // tiles de OSM y Google Maps: red normal
+<span class="ln" id="sw-l56">56</span> 
+<span class="ln" id="sw-l57">57</span>  evento.respondWith(
+<span class="ln" id="sw-l58">58</span>    caches.match(evento.request).then((guardado) =&gt; {
+<span class="ln" id="sw-l59">59</span>      if (guardado) return guardado;
+<span class="ln" id="sw-l60">60</span> 
+<span class="ln" id="sw-l61">61</span>      return fetch(evento.request)
+<span class="ln" id="sw-l62">62</span>        .then((respuesta) =&gt; {
+<span class="ln" id="sw-l63">63</span>          const copia = respuesta.clone();
+<span class="ln" id="sw-l64">64</span>          caches.open(CACHE).then((cache) =&gt; cache.put(evento.request, copia));
+<span class="ln" id="sw-l65">65</span>          return respuesta;
+<span class="ln" id="sw-l66">66</span>        })
+<span class="ln" id="sw-l67">67</span>        .catch(() =&gt; caches.match('./index.html'));
+<span class="ln" id="sw-l68">68</span>    })
+<span class="ln" id="sw-l69">69</span>  );
+<span class="ln" id="sw-l70">70</span>});
+<span class="ln" id="sw-l71">71</span> </pre></details>
+</section>
+<section id="manifest" class="seccion-manual">
+<h2><span class="num-seccion">10.</span> manifest.json — la identidad de la app</h2>
+
+<p>Es el archivo que permite instalar la app y define cómo se ve el ícono, el nombre y la
+pantalla de inicio. Sin él no aparece la opción “Instalar aplicación”.</p>
+
+<p class="ruta-archivo"><code>manifest.json</code> · 19 líneas</p>
+<table class="bloques"><thead><tr><th>Líneas</th><th>Qué hace y por qué</th></tr></thead><tbody><tr><td class="num">2–6</td><td><strong>Identidad</strong><br><span class="desc"><code>name</code> es el nombre completo; <code>short_name</code> el que cabe bajo el ícono. <code>description</code> y <code>lang</code> se usan en la ficha de instalación.</span></td></tr><tr><td class="num">7–10</td><td><strong>Alcance y modo</strong><br><span class="desc"><code>start_url</code> y <code>scope</code> son relativos (<code>./</code>), así que funcionan igual en la raíz o en un subdirectorio como GitHub Pages. <code>display: standalone</code> quita la barra del navegador.</span></td></tr><tr><td class="num">11–12</td><td><strong>Colores</strong><br><span class="desc"><code>theme_color</code> pinta la barra de estado; <code>background_color</code> es el fondo mientras abre.</span></td></tr><tr><td class="num">13–18</td><td><strong>Íconos</strong><br><span class="desc">Se declaran 192 y 512 px. El de 512 se repite como <code>maskable</code> para que Android pueda recortarlo en círculo sin cortar la hoja del logo.</span></td></tr></tbody></table>
+<details class="plegable"><summary>Ver el archivo completo con números de línea</summary><pre class="codigo"><span class="ln" id="man-l1">1</span>{
+<span class="ln" id="man-l2">2</span>  "name": "ReciclaTech — Recicla en Chetumal",
+<span class="ln" id="man-l3">3</span>  "short_name": "ReciclaTech",
+<span class="ln" id="man-l4">4</span>  "description": "Identifica tus residuos y encuentra el centro de acopio más cercano en Othón P. Blanco.",
+<span class="ln" id="man-l5">5</span>  "lang": "es",
+<span class="ln" id="man-l6">6</span>  "dir": "ltr",
+<span class="ln" id="man-l7">7</span>  "start_url": "./index.html",
+<span class="ln" id="man-l8">8</span>  "scope": "./",
+<span class="ln" id="man-l9">9</span>  "display": "standalone",
+<span class="ln" id="man-l10">10</span>  "orientation": "portrait",
+<span class="ln" id="man-l11">11</span>  "background_color": "#fbfdfc",
+<span class="ln" id="man-l12">12</span>  "theme_color": "#0f7a4d",
+<span class="ln" id="man-l13">13</span>  "icons": [
+<span class="ln" id="man-l14">14</span>    { "src": "assets/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+<span class="ln" id="man-l15">15</span>    { "src": "assets/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+<span class="ln" id="man-l16">16</span>    { "src": "assets/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+<span class="ln" id="man-l17">17</span>  ]
+<span class="ln" id="man-l18">18</span>}
+<span class="ln" id="man-l19">19</span> </pre></details>
+</section>
+<section id="css" class="seccion-manual">
+<h2><span class="num-seccion">11.</span> css/base.css — el diseño</h2>
+
+<p>Un solo archivo para las cinco páginas. Usa variables CSS, modo oscuro automático y
+media queries de <code>min-width</code>: el diseño se escribe primero para el teléfono y se
+amplía para escritorio.</p>
+
+<p class="ruta-archivo"><code>css/base.css</code> · 297 líneas</p>
+<table class="bloques"><thead><tr><th>Líneas</th><th>Qué hace y por qué</th></tr></thead><tbody><tr><td class="num">1–23</td><td><strong>Variables (tokens)</strong><br><span class="desc">Colores, tipografía y ancho máximo en un solo lugar. Cambiar <code>--verde</code> aquí cambia toda la app.</span></td></tr><tr><td class="num">24–44</td><td><strong>Modo oscuro</strong><br><span class="desc">Redefine solo las variables cuando el sistema está en oscuro. No hay dos hojas de estilo: el mismo CSS sirve para ambos temas.</span></td></tr><tr><td class="num">51–69</td><td><strong>Base tipográfica</strong><br><span class="desc">Fondo, color, familia y tamaño de 16 px (evita el zoom automático de iOS en los campos). La transición suaviza el cambio de tema.</span></td></tr><tr><td class="num">97–111</td><td><strong>Barra y navegación</strong><br><span class="desc">Encabezado con logo y menú. En móvil el menú se oculta y se despliega con el botón.</span></td></tr><tr><td class="num">116–122</td><td><strong>Menú móvil</strong><br><span class="desc">El estado vive en el atributo <code>data-abierto</code>, que escribe <code>app.js</code>. El CSS solo reacciona: no hay clases añadidas ni quitadas.</span></td></tr><tr><td class="num">141–153</td><td><strong>Botones</strong><br><span class="desc">Área táctil mínima de 48 px, tres variantes (primario, fantasma, mini) y una transformación de 1 px al pasar el cursor.</span></td></tr><tr><td class="num">187–202</td><td><strong>Chips de filtro</strong><br><span class="desc">Se acomodan con flex y se marcan con <code>aria-pressed="true"</code>, que es también el selector visual.</span></td></tr><tr><td class="num">203–209</td><td><strong>Rejilla de tarjetas</strong><br><span class="desc">Una columna en móvil, dos desde 720 px y tres desde 1040 px.</span></td></tr><tr><td class="num">210–221</td><td><strong>Tarjeta</strong><br><span class="desc">Borde, radio, sombra y separación interna. Es el contenedor de todos los datos de un centro.</span></td></tr><tr><td class="num">222–233</td><td><strong>Insignias de estado</strong><br><span class="desc">Tres colores: verde para verificado, ámbar para sin verificar y azul para itinerante. En modo oscuro se ajustan los fondos para mantener el contraste.</span></td></tr><tr><td class="num">273–279</td><td><strong>Mapa</strong><br><span class="desc">Altura fluida entre 320 y 520 px según la pantalla. El <code>z-index: 0</code> evita que Leaflet tape el encabezado.</span></td></tr><tr><td class="num">289–296</td><td><strong>Cámara</strong><br><span class="desc">El video y la foto comparten formato 4:3 y borde redondeado, para que la captura no salte de tamaño al congelarse.</span></td></tr></tbody></table>
+<details class="plegable"><summary>Ver el archivo completo con números de línea</summary><pre class="codigo"><span class="ln" id="css-l1">1</span>:root {
+<span class="ln" id="css-l2">2</span>  color-scheme: light dark;
+<span class="ln" id="css-l3">3</span> 
+<span class="ln" id="css-l4">4</span>  --verde: #0f7a4d;
+<span class="ln" id="css-l5">5</span>  --verde-oscuro: #0a5737;
+<span class="ln" id="css-l6">6</span>  --menta: #e8f5ee;
+<span class="ln" id="css-l7">7</span>  --tinta: #10211a;
+<span class="ln" id="css-l8">8</span>  --gris: #586b63;
+<span class="ln" id="css-l9">9</span>  --fondo: #fbfdfc;
+<span class="ln" id="css-l10">10</span>  --superficie: rgba(255, 255, 255, .92);
+<span class="ln" id="css-l11">11</span>  --linea: #e3ece7;
+<span class="ln" id="css-l12">12</span>  --ancho: 1100px;
+<span class="ln" id="css-l13">13</span>  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+<span class="ln" id="css-l14">14</span>  --texto-boton: #ffffff;
+<span class="ln" id="css-l15">15</span>  --boton-hover: #0a5737;
+<span class="ln" id="css-l16">16</span>  --boton-hover-texto: #ffffff;
+<span class="ln" id="css-l17">17</span> 
+<span class="ln" id="css-l18">18</span>  --logo-verde-claro: #a4d243;
+<span class="ln" id="css-l19">19</span>  --logo-verde-oscuro: #5c8a24;
+<span class="ln" id="css-l20">20</span>  --logo-hoja: #ffffff;
+<span class="ln" id="css-l21">21</span>  --logo-sombra: rgba(0, 0, 0, .25);
+<span class="ln" id="css-l22">22</span>}
+<span class="ln" id="css-l23">23</span> 
+<span class="ln" id="css-l24">24</span>@media (prefers-color-scheme: dark) {
+<span class="ln" id="css-l25">25</span>  :root {
+<span class="ln" id="css-l26">26</span>    --verde: #1fa36a;
+<span class="ln" id="css-l27">27</span>    --verde-oscuro: #7fd3a6;
+<span class="ln" id="css-l28">28</span>    --menta: #16241d;
+<span class="ln" id="css-l29">29</span>    --tinta: #eef4f0;
+<span class="ln" id="css-l30">30</span>    --gris: #a9bbb2;
+<span class="ln" id="css-l31">31</span>    --fondo: #0f1412;
+<span class="ln" id="css-l32">32</span>    --superficie: rgba(18, 25, 22, .92);
+<span class="ln" id="css-l33">33</span>    --linea: #243029;
+<span class="ln" id="css-l34">34</span>    --texto-boton: #04120b;
+<span class="ln" id="css-l35">35</span>    --boton-hover: #7fd3a6;
+<span class="ln" id="css-l36">36</span>    --boton-hover-texto: #04120b;
+<span class="ln" id="css-l37">37</span> 
+<span class="ln" id="css-l38">38</span>    --logo-verde-claro: #c8e86a;
+<span class="ln" id="css-l39">39</span>    --logo-verde-oscuro: #6aa32b;
+<span class="ln" id="css-l40">40</span>    --logo-hoja: #f4fbef;
+<span class="ln" id="css-l41">41</span>    --logo-sombra: rgba(0, 0, 0, .55);
+<span class="ln" id="css-l42">42</span>  }
+<span class="ln" id="css-l43">43</span>}
+<span class="ln" id="css-l44">44</span> 
+<span class="ln" id="css-l45">45</span>@media (prefers-reduced-motion: reduce) {
+<span class="ln" id="css-l46">46</span>  * { transition: none !important; animation: none !important; }
+<span class="ln" id="css-l47">47</span>}
+<span class="ln" id="css-l48">48</span> 
+<span class="ln" id="css-l49">49</span>*, *::before, *::after { box-sizing: border-box }
+<span class="ln" id="css-l50">50</span> 
+<span class="ln" id="css-l51">51</span>body {
+<span class="ln" id="css-l52">52</span>  margin: 0;
+<span class="ln" id="css-l53">53</span>  font-family: var(--fuente);
+<span class="ln" id="css-l54">54</span>  font-size: 1rem;
+<span class="ln" id="css-l55">55</span>  line-height: 1.65;
+<span class="ln" id="css-l56">56</span>  color: var(--tinta);
+<span class="ln" id="css-l57">57</span>  background: var(--fondo);
+<span class="ln" id="css-l58">58</span>  -webkit-font-smoothing: antialiased;
+<span class="ln" id="css-l59">59</span>  transition: background-color .3s ease, color .3s ease;
+<span class="ln" id="css-l60">60</span>}
+<span class="ln" id="css-l61">61</span> 
+<span class="ln" id="css-l62">62</span>h1, h2, h3 { line-height: 1.2; margin: 0 0 .6em }
+<span class="ln" id="css-l63">63</span>h1 { font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -.02em; text-wrap: balance }
+<span class="ln" id="css-l64">64</span>h2 { font-size: clamp(1.4rem, 3.5vw, 2rem) }
+<span class="ln" id="css-l65">65</span>h3 { font-size: 1.1rem }
+<span class="ln" id="css-l66">66</span>p { margin: 0 0 1em; max-width: 65ch }
+<span class="ln" id="css-l67">67</span>a { color: var(--verde-oscuro) }
+<span class="ln" id="css-l68">68</span>[hidden] { display: none !important }
+<span class="ln" id="css-l69">69</span> 
+<span class="ln" id="css-l70">70</span>.envoltura { width: min(100% - 2rem, var(--ancho)); margin-inline: auto }
+<span class="ln" id="css-l71">71</span> 
+<span class="ln" id="css-l72">72</span>.sr-only {
+<span class="ln" id="css-l73">73</span>  position: absolute; width: 1px; height: 1px;
+<span class="ln" id="css-l74">74</span>  padding: 0; margin: -1px; overflow: hidden;
+<span class="ln" id="css-l75">75</span>  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+<span class="ln" id="css-l76">76</span>}
+<span class="ln" id="css-l77">77</span> 
+<span class="ln" id="css-l78">78</span>.salto { position: absolute; left: -9999px }
+<span class="ln" id="css-l79">79</span>.salto:focus {
+<span class="ln" id="css-l80">80</span>  left: 1rem; top: 1rem; background: var(--fondo);
+<span class="ln" id="css-l81">81</span>  padding: .6rem 1rem; border-radius: 8px; z-index: 50;
+<span class="ln" id="css-l82">82</span>}
+<span class="ln" id="css-l83">83</span> 
+<span class="ln" id="css-l84">84</span>.marca {
+<span class="ln" id="css-l85">85</span>  display: inline-flex; align-items: center; gap: .55rem;
+<span class="ln" id="css-l86">86</span>  text-decoration: none; color: var(--tinta);
+<span class="ln" id="css-l87">87</span>  font-size: 1.15rem; letter-spacing: .01em;
+<span class="ln" id="css-l88">88</span>}
+<span class="ln" id="css-l89">89</span>.marca__logo {
+<span class="ln" id="css-l90">90</span>  border-radius: 50%;
+<span class="ln" id="css-l91">91</span>  filter: drop-shadow(0 4px 8px var(--logo-sombra));
+<span class="ln" id="css-l92">92</span>  transition: transform .25s ease;
+<span class="ln" id="css-l93">93</span>}
+<span class="ln" id="css-l94">94</span>.marca:hover .marca__logo { transform: scale(1.06) }
+<span class="ln" id="css-l95">95</span>.marca .hoja { fill: var(--logo-hoja) }
+<span class="ln" id="css-l96">96</span> 
+<span class="ln" id="css-l97">97</span>.barra {
+<span class="ln" id="css-l98">98</span>  position: sticky; top: 0; z-index: 40;
+<span class="ln" id="css-l99">99</span>  background: var(--superficie);
+<span class="ln" id="css-l100">100</span>  backdrop-filter: blur(8px);
+<span class="ln" id="css-l101">101</span>  border-bottom: 1px solid var(--linea);
+<span class="ln" id="css-l102">102</span>}
+<span class="ln" id="css-l103">103</span>.barra__fila {
+<span class="ln" id="css-l104">104</span>  display: flex; flex-wrap: wrap; align-items: center;
+<span class="ln" id="css-l105">105</span>  justify-content: space-between; gap: 1rem; min-height: 64px;
+<span class="ln" id="css-l106">106</span>}
+<span class="ln" id="css-l107">107</span>.menu {
+<span class="ln" id="css-l108">108</span>  width: 44px; height: 44px; font-size: 1.3rem;
+<span class="ln" id="css-l109">109</span>  color: var(--tinta); background: transparent;
+<span class="ln" id="css-l110">110</span>  border: 1px solid var(--linea); border-radius: 10px; cursor: pointer;
+<span class="ln" id="css-l111">111</span>}
+<span class="ln" id="css-l112">112</span>.nav {
+<span class="ln" id="css-l113">113</span>  display: none; flex-direction: column; gap: .25rem;
+<span class="ln" id="css-l114">114</span>  width: 100%; padding: .25rem 0 1rem;
+<span class="ln" id="css-l115">115</span>}
+<span class="ln" id="css-l116">116</span>.nav[data-abierto="true"] { display: flex }
+<span class="ln" id="css-l117">117</span>.nav a {
+<span class="ln" id="css-l118">118</span>  padding: .6rem .25rem; text-decoration: none;
+<span class="ln" id="css-l119">119</span>  color: var(--tinta); font-weight: 500;
+<span class="ln" id="css-l120">120</span>}
+<span class="ln" id="css-l121">121</span>.nav a:hover { color: var(--verde-oscuro) }
+<span class="ln" id="css-l122">122</span> 
+<span class="ln" id="css-l123">123</span>@media (min-width: 760px) {
+<span class="ln" id="css-l124">124</span>  .menu { display: none }
+<span class="ln" id="css-l125">125</span>  .nav { display: flex; flex-direction: row; gap: 1.25rem; width: auto; padding: 0 }
+<span class="ln" id="css-l126">126</span>}
+<span class="ln" id="css-l127">127</span> 
+<span class="ln" id="css-l128">128</span>.hero {
+<span class="ln" id="css-l129">129</span>  padding: clamp(2.5rem, 7vw, 5rem) 0;
+<span class="ln" id="css-l130">130</span>  background: linear-gradient(180deg, var(--menta), transparent 70%);
+<span class="ln" id="css-l131">131</span>}
+<span class="ln" id="css-l132">132</span>.etiqueta {
+<span class="ln" id="css-l133">133</span>  display: inline-block; margin-bottom: 1rem; padding: .3rem .75rem;
+<span class="ln" id="css-l134">134</span>  font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+<span class="ln" id="css-l135">135</span>  color: var(--verde-oscuro); background: var(--menta);
+<span class="ln" id="css-l136">136</span>  border: 1px solid var(--linea); border-radius: 999px;
+<span class="ln" id="css-l137">137</span>}
+<span class="ln" id="css-l138">138</span>.entrada { font-size: clamp(1rem, 2.2vw, 1.15rem); color: var(--gris); max-width: 60ch }
+<span class="ln" id="css-l139">139</span>.acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 1rem }
+<span class="ln" id="css-l140">140</span> 
+<span class="ln" id="css-l141">141</span>.boton {
+<span class="ln" id="css-l142">142</span>  display: inline-flex; align-items: center; justify-content: center;
+<span class="ln" id="css-l143">143</span>  min-height: 48px; padding: .75rem 1.4rem;
+<span class="ln" id="css-l144">144</span>  border: 2px solid transparent; border-radius: 999px;
+<span class="ln" id="css-l145">145</span>  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+<span class="ln" id="css-l146">146</span>  transition: transform .15s ease, background .15s ease;
+<span class="ln" id="css-l147">147</span>}
+<span class="ln" id="css-l148">148</span>.boton:hover { transform: translateY(-1px) }
+<span class="ln" id="css-l149">149</span>.boton--primario { background: var(--verde); color: var(--texto-boton) }
+<span class="ln" id="css-l150">150</span>.boton--primario:hover { background: var(--boton-hover); color: var(--boton-hover-texto) }
+<span class="ln" id="css-l151">151</span>.boton--fantasma { border-color: var(--verde); color: var(--verde-oscuro); background: transparent }
+<span class="ln" id="css-l152">152</span>.boton--mini { min-height: 38px; padding: .35rem .9rem; font-size: .875rem }
+<span class="ln" id="css-l153">153</span> 
+<span class="ln" id="css-l154">154</span>.conexion {
+<span class="ln" id="css-l155">155</span>  display: inline-flex; align-items: center; gap: .45rem;
+<span class="ln" id="css-l156">156</span>  font-size: .85rem; font-weight: 600; color: var(--verde-oscuro);
+<span class="ln" id="css-l157">157</span>}
+<span class="ln" id="css-l158">158</span>.conexion::before {
+<span class="ln" id="css-l159">159</span>  content: ""; width: .55rem; height: .55rem;
+<span class="ln" id="css-l160">160</span>  border-radius: 50%; background: #1f9d55;
+<span class="ln" id="css-l161">161</span>}
+<span class="ln" id="css-l162">162</span>.conexion[data-estado="offline"] { color: #c98a12 }
+<span class="ln" id="css-l163">163</span>.conexion[data-estado="offline"]::before { background: #d08a00 }
+<span class="ln" id="css-l164">164</span> 
+<span class="ln" id="css-l165">165</span>.seccion { padding: clamp(2rem, 5vw, 3.5rem) 0 }
+<span class="ln" id="css-l166">166</span>.pasos {
+<span class="ln" id="css-l167">167</span>  display: grid; gap: 1rem; grid-template-columns: 1fr;
+<span class="ln" id="css-l168">168</span>  padding-left: 1.2rem; max-width: 70ch;
+<span class="ln" id="css-l169">169</span>}
+<span class="ln" id="css-l170">170</span>@media (min-width: 700px) {
+<span class="ln" id="css-l171">171</span>  .pasos { grid-template-columns: repeat(3, 1fr); padding-left: 1.4rem }
+<span class="ln" id="css-l172">172</span>}
+<span class="ln" id="css-l173">173</span>.pie {
+<span class="ln" id="css-l174">174</span>  border-top: 1px solid var(--linea);
+<span class="ln" id="css-l175">175</span>  padding: 2rem 0; color: var(--gris); font-size: .9rem;
+<span class="ln" id="css-l176">176</span>}
+<span class="ln" id="css-l177">177</span> 
+<span class="ln" id="css-l178">178</span>.aviso {
+<span class="ln" id="css-l179">179</span>  padding: .9rem 1.1rem; border-radius: 12px;
+<span class="ln" id="css-l180">180</span>  background: var(--menta); border: 1px solid var(--linea);
+<span class="ln" id="css-l181">181</span>  border-left: 4px solid var(--verde);
+<span class="ln" id="css-l182">182</span>  color: var(--tinta); font-size: .95rem;
+<span class="ln" id="css-l183">183</span>}
+<span class="ln" id="css-l184">184</span>.aviso--alerta { border-left-color: #d08a00; }
+<span class="ln" id="css-l185">185</span> 
+<span class="ln" id="css-l186">186</span> 
+<span class="ln" id="css-l187">187</span>.filtros {
+<span class="ln" id="css-l188">188</span>  display: flex; flex-wrap: wrap; gap: .5rem;
+<span class="ln" id="css-l189">189</span>  padding: 0; margin: 0 0 1.5rem; list-style: none;
+<span class="ln" id="css-l190">190</span>}
+<span class="ln" id="css-l191">191</span>.chip {
+<span class="ln" id="css-l192">192</span>  min-height: 40px; padding: .4rem .95rem;
+<span class="ln" id="css-l193">193</span>  border: 1px solid var(--linea); border-radius: 999px;
+<span class="ln" id="css-l194">194</span>  background: var(--fondo); color: var(--tinta);
+<span class="ln" id="css-l195">195</span>  font: inherit; font-size: .9rem; cursor: pointer;
+<span class="ln" id="css-l196">196</span>  transition: background .15s ease, border-color .15s ease;
+<span class="ln" id="css-l197">197</span>}
+<span class="ln" id="css-l198">198</span>.chip:hover { border-color: var(--verde) }
+<span class="ln" id="css-l199">199</span>.chip[aria-pressed="true"] {
+<span class="ln" id="css-l200">200</span>  background: var(--verde); color: var(--texto-boton); border-color: var(--verde);
+<span class="ln" id="css-l201">201</span>}
+<span class="ln" id="css-l202">202</span> 
+<span class="ln" id="css-l203">203</span>.rejilla {
+<span class="ln" id="css-l204">204</span>  display: grid; gap: 1rem;
+<span class="ln" id="css-l205">205</span>  grid-template-columns: 1fr;
+<span class="ln" id="css-l206">206</span>}
+<span class="ln" id="css-l207">207</span>@media (min-width: 720px) { .rejilla { grid-template-columns: repeat(2, 1fr) } }
+<span class="ln" id="css-l208">208</span>@media (min-width: 1040px) { .rejilla { grid-template-columns: repeat(3, 1fr) } }
+<span class="ln" id="css-l209">209</span> 
+<span class="ln" id="css-l210">210</span>.tarjeta {
+<span class="ln" id="css-l211">211</span>  display: flex; flex-direction: column; gap: .6rem;
+<span class="ln" id="css-l212">212</span>  padding: 1.1rem 1.2rem;
+<span class="ln" id="css-l213">213</span>  background: var(--fondo);
+<span class="ln" id="css-l214">214</span>  border: 1px solid var(--linea); border-radius: 16px;
+<span class="ln" id="css-l215">215</span>}
+<span class="ln" id="css-l216">216</span>.tarjeta__cab {
+<span class="ln" id="css-l217">217</span>  display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem;
+<span class="ln" id="css-l218">218</span>}
+<span class="ln" id="css-l219">219</span>.tarjeta__cab h3 { margin: 0 }
+<span class="ln" id="css-l220">220</span>.tarjeta__dir { margin: 0; color: var(--gris); font-size: .92rem }
+<span class="ln" id="css-l221">221</span> 
+<span class="ln" id="css-l222">222</span>.insignia {
+<span class="ln" id="css-l223">223</span>  flex-shrink: 0; padding: .15rem .55rem;
+<span class="ln" id="css-l224">224</span>  font-size: .72rem; font-weight: 700; letter-spacing: .02em;
+<span class="ln" id="css-l225">225</span>  border-radius: 999px; text-transform: uppercase; white-space: nowrap;
+<span class="ln" id="css-l226">226</span>}
+<span class="ln" id="css-l227">227</span>.insignia--verificado { background: #d5ecdf; color: #0a5737 }
+<span class="ln" id="css-l228">228</span>.insignia--itinerante { background: #d9e8f7; color: #17456e }
+<span class="ln" id="css-l229">229</span>@media (prefers-color-scheme: dark) {
+<span class="ln" id="css-l230">230</span>  .insignia--verificado { background: #14372a; color: #8ee0b6 }
+<span class="ln" id="css-l231">231</span>  .insignia--itinerante { background: #12283d; color: #8ec4f0 }
+<span class="ln" id="css-l232">232</span>}
+<span class="ln" id="css-l233">233</span> 
+<span class="ln" id="css-l234">234</span>.lista-materiales {
+<span class="ln" id="css-l235">235</span>  display: flex; flex-wrap: wrap; gap: .35rem;
+<span class="ln" id="css-l236">236</span>  padding: 0; margin: 0; list-style: none;
+<span class="ln" id="css-l237">237</span>}
+<span class="ln" id="css-l238">238</span>.lista-materiales li {
+<span class="ln" id="css-l239">239</span>  padding: .15rem .55rem; font-size: .8rem;
+<span class="ln" id="css-l240">240</span>  background: var(--menta); border-radius: 6px;
+<span class="ln" id="css-l241">241</span>}
+<span class="ln" id="css-l242">242</span> 
+<span class="ln" id="css-l243">243</span>.precios { margin: 0; display: grid; gap: .2rem; font-size: .9rem }
+<span class="ln" id="css-l244">244</span>.precios div { display: flex; justify-content: space-between; gap: 1rem }
+<span class="ln" id="css-l245">245</span>.precios dt { color: var(--gris) }
+<span class="ln" id="css-l246">246</span>.precios dd { margin: 0; font-weight: 600 }
+<span class="ln" id="css-l247">247</span> 
+<span class="ln" id="css-l248">248</span>.tarjeta__pie {
+<span class="ln" id="css-l249">249</span>  display: flex; align-items: center; justify-content: space-between;
+<span class="ln" id="css-l250">250</span>  gap: .75rem; flex-wrap: wrap;
+<span class="ln" id="css-l251">251</span>  margin-top: auto; padding-top: .6rem;
+<span class="ln" id="css-l252">252</span>  border-top: 1px solid var(--linea);
+<span class="ln" id="css-l253">253</span>}
+<span class="ln" id="css-l254">254</span>.tarjeta__meta { font-size: .82rem; color: var(--gris) }
+<span class="ln" id="css-l255">255</span>.distancia { font-weight: 700; color: var(--verde-oscuro) }
+<span class="ln" id="css-l256">256</span> 
+<span class="ln" id="css-l257">257</span>.tarjeta__nota {
+<span class="ln" id="css-l258">258</span>  margin: 0; padding: .5rem .7rem;
+<span class="ln" id="css-l259">259</span>  font-size: .85rem; line-height: 1.45;
+<span class="ln" id="css-l260">260</span>  background: var(--menta); border-left: 3px solid #d08a00;
+<span class="ln" id="css-l261">261</span>  border-radius: 8px;
+<span class="ln" id="css-l262">262</span>}
+<span class="ln" id="css-l263">263</span>.tarjeta__tel { font-size: .85rem; text-decoration: none; font-weight: 600 }
+<span class="ln" id="css-l264">264</span> 
+<span class="ln" id="css-l265">265</span>/* Evidencia de verificación: solo aparece en centros verdes. */
+<span class="ln" id="css-l266">266</span>.tarjeta__evidencia {
+<span class="ln" id="css-l267">267</span>  margin: 0 0 .35rem;
+<span class="ln" id="css-l268">268</span>  font-size: .8rem; font-weight: 600;
+<span class="ln" id="css-l269">269</span>  color: var(--verde-oscuro);
+<span class="ln" id="css-l270">270</span>}
+<span class="ln" id="css-l271">271</span>.popup__evidencia { color: #0f7a4d; font-weight: 600 }
+<span class="ln" id="css-l272">272</span> 
+<span class="ln" id="css-l273">273</span>.mapa {
+<span class="ln" id="css-l274">274</span>  height: clamp(320px, 55vh, 520px);
+<span class="ln" id="css-l275">275</span>  border: 1px solid var(--linea); border-radius: 16px;
+<span class="ln" id="css-l276">276</span>  z-index: 0; 
+<span class="ln" id="css-l277">277</span>}
+<span class="ln" id="css-l278">278</span>.mapa-nota { margin-top: .75rem; font-size: .85rem; color: var(--gris) }
+<span class="ln" id="css-l279">279</span> 
+<span class="ln" id="css-l280">280</span>.campo {
+<span class="ln" id="css-l281">281</span>  display: block; width: 100%; max-width: 420px;
+<span class="ln" id="css-l282">282</span>  min-height: 46px; padding: .6rem .9rem;
+<span class="ln" id="css-l283">283</span>  font: inherit; color: var(--tinta);
+<span class="ln" id="css-l284">284</span>  background: var(--fondo);
+<span class="ln" id="css-l285">285</span>  border: 1px solid var(--linea); border-radius: 10px;
+<span class="ln" id="css-l286">286</span>}
+<span class="ln" id="css-l287">287</span>.campo:focus { outline: 2px solid var(--verde); outline-offset: 1px }
+<span class="ln" id="css-l288">288</span> 
+<span class="ln" id="css-l289">289</span>.camara { display: grid; gap: .75rem; margin: 0 0 1rem }
+<span class="ln" id="css-l290">290</span>.camara video,
+<span class="ln" id="css-l291">291</span>.camara img {
+<span class="ln" id="css-l292">292</span>  width: 100%; max-width: 520px;
+<span class="ln" id="css-l293">293</span>  aspect-ratio: 4 / 3; object-fit: cover;
+<span class="ln" id="css-l294">294</span>  border-radius: 16px; background: #000;
+<span class="ln" id="css-l295">295</span>}
+<span class="ln" id="css-l296">296</span> 
+<span class="ln" id="css-l297">297</span> </pre></details>
+</section>
+<section id="html" class="seccion-manual">
+<h2><span class="num-seccion">12.</span> Las 5 páginas HTML</h2>
+
+<p>Las cinco páginas comparten la misma estructura. Cambia el contenido de <code>&lt;main&gt;</code>
+y los ganchos <code>data-*</code>, pero la cabecera, el pie y los scripts son iguales.
+Eso hace que la navegación se sienta consistente y que un cambio de estilo se aplique a todo.</p>
+<table class="bloques"><thead><tr><th>Líneas</th><th>Qué hace y por qué</th></tr></thead><tbody><tr><td class="num">3–11</td><td><strong>Cabecera del documento</strong><br><span class="desc">Declara el juego de caracteres, el viewport móvil, la descripción, el color de tema, el título, la hoja de estilos, el manifest y el ícono de iOS.</span></td></tr><tr><td class="num">13–47</td><td><strong>Encabezado</strong><br><span class="desc">Enlace de salto para lectores de pantalla, barra con logo y navegación. El botón del menú lleva <code>data-menu</code> y <code>aria-expanded</code>.</span></td></tr><tr><td class="num">50–96</td><td><strong>Contenido</strong><br><span class="desc">Todo lo específico de la página. Los elementos interactivos llevan atributos <code>data-*</code> que el módulo JS usa como ganchos.</span></td></tr><tr><td class="num">99–100</td><td><strong>Pie</strong><br><span class="desc">Licencia, autoría y año dinámico con <code>data-anio</code>.</span></td></tr><tr><td class="num">103–106</td><td><strong>Scripts</strong><br><span class="desc">Primero <code>app.js</code> y después el módulo de la pantalla, ambos con <code>type="module"</code>. En el mapa, Leaflet se carga antes como script clásico.</span></td></tr></tbody></table>
+<h3>Ganchos de cada página</h3>
+<table><thead><tr><th>Página</th><th>Atributos <code>data-*</code></th></tr></thead><tbody>
+<tr><td><code>index.html</code></td><td><code>data-menu</code>, <code>data-nav</code>, <code>data-abierto</code>, <code>data-conexion</code>, <code>data-estado</code></td></tr><tr><td><code>directorio.html</code></td><td><code>data-menu</code>, <code>data-nav</code>, <code>data-abierto</code>, <code>data-filtros</code>, <code>data-buscador</code>, <code>data-geo</code>, <code>data-contador</code>, <code>data-lista</code></td></tr><tr><td><code>mapa.html</code></td><td><code>data-menu</code>, <code>data-nav</code>, <code>data-abierto</code>, <code>data-filtros</code>, <code>data-mapa</code>, <code>data-nota</code>, <code>data-geo</code>, <code>data-contador</code></td></tr><tr><td><code>escanear.html</code></td><td><code>data-menu</code>, <code>data-nav</code>, <code>data-abierto</code>, <code>data-video</code>, <code>data-foto</code>, <code>data-canvas</code>, <code>data-iniciar</code>, <code>data-capturar</code>, <code>data-reiniciar</code>, <code>data-mensaje</code>, <code>data-materiales</code>, <code>data-resultados</code></td></tr><tr><td><code>acerca.html</code></td><td><code>data-menu</code>, <code>data-nav</code>, <code>data-abierto</code></td></tr>
+</tbody></table>
+<details class="plegable"><summary>Ver el archivo completo con números de línea</summary><pre class="codigo"><span class="ln" id="html-index-l1">1</span>&lt;!DOCTYPE html&gt;
+<span class="ln" id="html-index-l2">2</span>&lt;html lang="es"&gt;
+<span class="ln" id="html-index-l3">3</span>&lt;head&gt;
+<span class="ln" id="html-index-l4">4</span>  &lt;meta charset="utf-8"&gt;
+<span class="ln" id="html-index-l5">5</span>  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+<span class="ln" id="html-index-l6">6</span>  &lt;meta name="description" content="Identifica tus residuos reciclables y encuentra el centro de acopio más cercano en Othón P. Blanco, Quintana Roo."&gt;
+<span class="ln" id="html-index-l7">7</span>  &lt;meta name="theme-color" content="#0f7a4d"&gt;
+<span class="ln" id="html-index-l8">8</span>  &lt;title&gt;ReciclaTech — Recicla fácil en Chetumal&lt;/title&gt;
+<span class="ln" id="html-index-l9">9</span>  &lt;link rel="stylesheet" href="css/base.css"&gt;
+<span class="ln" id="html-index-l10">10</span>  &lt;link rel="manifest" href="manifest.json"&gt;
+<span class="ln" id="html-index-l11">11</span>  &lt;link rel="apple-touch-icon" href="assets/icono-192.png"&gt;
+<span class="ln" id="html-index-l12">12</span>&lt;/head&gt;
+<span class="ln" id="html-index-l13">13</span>&lt;body&gt;
+<span class="ln" id="html-index-l14">14</span>  &lt;a class="salto" href="#contenido"&gt;Saltar al contenido&lt;/a&gt;
+<span class="ln" id="html-index-l15">15</span> 
+<span class="ln" id="html-index-l16">16</span>  &lt;header class="barra"&gt;
+<span class="ln" id="html-index-l17">17</span>    &lt;div class="envoltura barra__fila"&gt;
+<span class="ln" id="html-index-l18">18</span>      &lt;a class="marca" href="index.html"&gt;
+<span class="ln" id="html-index-l19">19</span>        &lt;svg class="marca__logo" viewBox="0 0 120 120" width="44" height="44" aria-hidden="true"&gt;
+<span class="ln" id="html-index-l20">20</span>          &lt;defs&gt;
+<span class="ln" id="html-index-l21">21</span>            &lt;linearGradient id="grad-planta" x1="0%" y1="0%" x2="0%" y2="100%"&gt;
+<span class="ln" id="html-index-l22">22</span>              &lt;stop offset="0%" style="stop-color: var(--logo-verde-claro)" /&gt;
+<span class="ln" id="html-index-l23">23</span>              &lt;stop offset="100%" style="stop-color: var(--logo-verde-oscuro)" /&gt;
+<span class="ln" id="html-index-l24">24</span>            &lt;/linearGradient&gt;
+<span class="ln" id="html-index-l25">25</span>            &lt;linearGradient id="grad-brillo" x1="0%" y1="0%" x2="0%" y2="100%"&gt;
+<span class="ln" id="html-index-l26">26</span>              &lt;stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" /&gt;
+<span class="ln" id="html-index-l27">27</span>              &lt;stop offset="100%" stop-color="#ffffff" stop-opacity="0" /&gt;
+<span class="ln" id="html-index-l28">28</span>            &lt;/linearGradient&gt;
+<span class="ln" id="html-index-l29">29</span>          &lt;/defs&gt;
+<span class="ln" id="html-index-l30">30</span>          &lt;circle cx="60" cy="60" r="54" fill="url(#grad-planta)" /&gt;
+<span class="ln" id="html-index-l31">31</span>          &lt;ellipse cx="60" cy="34" rx="40" ry="22" fill="url(#grad-brillo)" /&gt;
+<span class="ln" id="html-index-l32">32</span>          &lt;path class="hoja" d="M36 82 C42 64, 58 55, 84 55 C72 68, 56 76, 44 72 C40 76, 39 80, 38 85 Z" /&gt;
+<span class="ln" id="html-index-l33">33</span>          &lt;path class="hoja" d="M44 63 C54 50, 72 47, 87 55 C72 52, 56 54, 44 63 Z" /&gt;
+<span class="ln" id="html-index-l34">34</span>        &lt;/svg&gt;
+<span class="ln" id="html-index-l35">35</span>        &lt;span class="marca__texto"&gt;Recicla&lt;strong&gt;Tech&lt;/strong&gt;&lt;/span&gt;
+<span class="ln" id="html-index-l36">36</span>      &lt;/a&gt;
+<span class="ln" id="html-index-l37">37</span> 
+<span class="ln" id="html-index-l38">38</span>      &lt;button class="menu" type="button" data-menu aria-expanded="false"
+<span class="ln" id="html-index-l39">39</span>              aria-controls="nav-principal" aria-label="Abrir menú"&gt;☰&lt;/button&gt;
+<span class="ln" id="html-index-l40">40</span> 
+<span class="ln" id="html-index-l41">41</span>      &lt;nav id="nav-principal" class="nav" data-nav data-abierto="false" aria-label="Principal"&gt;
+<span class="ln" id="html-index-l42">42</span>        &lt;a href="escanear.html"&gt;Escanear&lt;/a&gt;
+<span class="ln" id="html-index-l43">43</span>        &lt;a href="mapa.html"&gt;Mapa&lt;/a&gt;
+<span class="ln" id="html-index-l44">44</span>        &lt;a href="directorio.html"&gt;Directorio&lt;/a&gt;
+<span class="ln" id="html-index-l45">45</span>        &lt;a href="acerca.html"&gt;Acerca&lt;/a&gt;
+<span class="ln" id="html-index-l46">46</span>      &lt;/nav&gt;
+<span class="ln" id="html-index-l47">47</span>    &lt;/div&gt;
+<span class="ln" id="html-index-l48">48</span>  &lt;/header&gt;
+<span class="ln" id="html-index-l49">49</span> 
+<span class="ln" id="html-index-l50">50</span>  &lt;main id="contenido"&gt;
+<span class="ln" id="html-index-l51">51</span>    &lt;section class="hero"&gt;
+<span class="ln" id="html-index-l52">52</span>      &lt;div class="envoltura"&gt;
+<span class="ln" id="html-index-l53">53</span>        &lt;p class="etiqueta"&gt;Othón P. Blanco · Quintana Roo&lt;/p&gt;
+<span class="ln" id="html-index-l54">54</span>        &lt;h1&gt;Fotografía tu residuo. Te decimos dónde llevarlo.&lt;/h1&gt;
+<span class="ln" id="html-index-l55">55</span>        &lt;p class="entrada"&gt;
+<span class="ln" id="html-index-l56">56</span>          Identifica PET, latas, cartón, papel, vidrio, metales y electrónicos, y encuentra
+<span class="ln" id="html-index-l57">57</span>          el centro de acopio más cercano que los recibe: horario y condiciones de entrega.
+<span class="ln" id="html-index-l58">58</span>        &lt;/p&gt;
+<span class="ln" id="html-index-l59">59</span>        &lt;div class="acciones"&gt;
+<span class="ln" id="html-index-l60">60</span>          &lt;a class="boton boton--primario" href="escanear.html"&gt;Escanear residuo&lt;/a&gt;
+<span class="ln" id="html-index-l61">61</span>          &lt;a class="boton boton--fantasma" href="directorio.html"&gt;Ver centros de acopio&lt;/a&gt;
+<span class="ln" id="html-index-l62">62</span>        &lt;/div&gt;
+<span class="ln" id="html-index-l63">63</span>        &lt;p class="conexion" data-conexion data-estado="online"&gt;Con conexión&lt;/p&gt;
+<span class="ln" id="html-index-l64">64</span>      &lt;/div&gt;
+<span class="ln" id="html-index-l65">65</span>    &lt;/section&gt;
+<span class="ln" id="html-index-l66">66</span> 
+<span class="ln" id="html-index-l67">67</span>    &lt;section class="envoltura seccion" aria-labelledby="titulo-problema"&gt;
+<span class="ln" id="html-index-l68">68</span>      &lt;h2 id="titulo-problema"&gt;El problema&lt;/h2&gt;
+<span class="ln" id="html-index-l69">69</span>      &lt;p&gt;
+<span class="ln" id="html-index-l70">70</span>        En Chetumal no existe un directorio público de centros de acopio. La mayoría de
+<span class="ln" id="html-index-l71">71</span>        los residuos aprovechables termina en la basura común y de ahí en ríos, lagunas y
+<span class="ln" id="html-index-l72">72</span>        la bahía. ReciclaTech conecta el residuo con quien lo compra.
+<span class="ln" id="html-index-l73">73</span>      &lt;/p&gt;
+<span class="ln" id="html-index-l74">74</span>    &lt;/section&gt;
+<span class="ln" id="html-index-l75">75</span> 
+<span class="ln" id="html-index-l76">76</span>    &lt;section class="envoltura seccion" aria-labelledby="titulo-pasos"&gt;
+<span class="ln" id="html-index-l77">77</span>      &lt;h2 id="titulo-pasos"&gt;Cómo funciona&lt;/h2&gt;
+<span class="ln" id="html-index-l78">78</span>      &lt;ol class="pasos"&gt;
+<span class="ln" id="html-index-l79">79</span>        &lt;li&gt;&lt;strong&gt;Fotografía&lt;/strong&gt; el residuo con la cámara del celular.&lt;/li&gt;
+<span class="ln" id="html-index-l80">80</span>        &lt;li&gt;&lt;strong&gt;Identifica&lt;/strong&gt; el material: PET, lata, cartón, papel, vidrio, metal o electrónico.&lt;/li&gt;
+<span class="ln" id="html-index-l81">81</span>        &lt;li&gt;&lt;strong&gt;Lleva&lt;/strong&gt; el material al centro más cercano que lo recibe.&lt;/li&gt;
+<span class="ln" id="html-index-l82">82</span>      &lt;/ol&gt;
+<span class="ln" id="html-index-l83">83</span>    &lt;/section&gt;
+<span class="ln" id="html-index-l84">84</span> 
+<span class="ln" id="html-index-l85">85</span>    &lt;section class="envoltura seccion" aria-labelledby="titulo-datos"&gt;
+<span class="ln" id="html-index-l86">86</span>      &lt;h2 id="titulo-datos"&gt;Estado de los datos&lt;/h2&gt;
+<span class="ln" id="html-index-l87">87</span>      &lt;p class="aviso"&gt;
+<span class="ln" id="html-index-l88">88</span>        El directorio tiene &lt;strong&gt;12 centros&lt;/strong&gt; levantados el 02/12/2026 con
+<span class="ln" id="html-index-l89">89</span>        fuentes públicas. Los precios se muestran como "Consultar" hasta que se
+<span class="ln" id="html-index-l90">90</span>        confirmen por teléfono.
+<span class="ln" id="html-index-l91">91</span>      &lt;/p&gt;
+<span class="ln" id="html-index-l92">92</span>      &lt;p&gt;
+<span class="ln" id="html-index-l93">93</span>        Hallazgo del levantamiento: el padrón público de la SEMA no tiene ningún
+<span class="ln" id="html-index-l94">94</span>        centro de acopio en Chetumal. Este directorio empieza a llenar ese vacío.
+<span class="ln" id="html-index-l95">95</span>      &lt;/p&gt;
+<span class="ln" id="html-index-l96">96</span>    &lt;/section&gt;
+<span class="ln" id="html-index-l97">97</span>  &lt;/main&gt;
+<span class="ln" id="html-index-l98">98</span> 
+<span class="ln" id="html-index-l99">99</span>  &lt;footer class="envoltura pie"&gt;
+<span class="ln" id="html-index-l100">100</span>    &lt;p&gt;ReciclaTech · Proyecto de código abierto · Licencia MIT · Chetumal, Quintana Roo&lt;/p&gt;
+<span class="ln" id="html-index-l101">101</span>  &lt;/footer&gt;
+<span class="ln" id="html-index-l102">102</span> 
+<span class="ln" id="html-index-l103">103</span>  &lt;script src="js/app.js" type="module"&gt;&lt;/script&gt;
+<span class="ln" id="html-index-l104">104</span>&lt;/body&gt;
+<span class="ln" id="html-index-l105">105</span>&lt;/html&gt;
+<span class="ln" id="html-index-l106">106</span> 
+<span class="ln" id="html-index-l107">107</span> </pre></details>
+<div class="nota">
+Los atributos <code>data-*</code> son la frontera entre HTML y JavaScript. Si renombras uno,
+debes renombrarlo en el módulo: no hay compilador que avise.
+</div>
+
+</section>
+<section id="flujo" class="seccion-manual">
+<h2><span class="num-seccion">13.</span> Cómo se arma una pantalla, paso a paso</h2>
+
+<p>Ejemplo real: abrir el directorio y filtrar por PET.</p>
+<ol class="flujo">
+<li>El navegador pide <code>directorio.html</code> y ejecuta <code>app.js</code> y
+<code>directorio.js</code> como módulos.</li>
+<li><code>directorio.js</code> importa <code>CENTROS</code> de <code>datos.js</code>. Como es un
+módulo ES, la importación se resuelve una sola vez y se comparte.</li>
+<li><code>crearFiltros()</code> lee <code>MATERIALES</code> y genera un botón por material.</li>
+<li>Al pulsar “Botella PET”, el estado cambia a <code>material: 'pet'</code> y se llama a
+<code>render()</code>.</li>
+<li><code>render()</code> filtra <code>CENTROS</code> con
+<code>c.materiales.includes('pet')</code>.</li>
+<li>Si hay GPS, calcula la distancia con <code>distanciaKm()</code> y ordena con
+<code>(a._distancia ?? Infinity)</code>.</li>
+<li><code>crearTarjeta()</code> arma el HTML, escapa cada texto con <code>esc()</code> y lo
+inserta en el elemento <code>data-lista</code>.</li>
+<li>Si el resultado es cero, se muestra un aviso que explica que aún no hay centro registrado
+para ese material.</li>
+</ol>
+<div class="aviso">
+<strong>Por qué importa:</strong> este flujo no consulta ningún servidor. Todo el trabajo ocurre
+en el dispositivo, con datos que ya están descargados. Es la razón por la que funciona en modo
+avión.
+</div>
+
+</section>
+<section id="ejecutar" class="seccion-manual">
+<h2><span class="num-seccion">14.</span> Cómo ejecutarlo y cómo publicarlo</h2>
+
+<h3>En la computadora</h3>
+<pre class="comando">cd /home/erik/RECICLA_TECH/VSCODE
+python3 -m http.server 8000</pre>
+<p>Y abrir <code>http://localhost:8000</code>. No uses doble clic: el protocolo
+<code>file://</code> bloquea los módulos ES, la cámara y el service worker.</p>
+
+<h3>En el teléfono, por la red local</h3>
+<pre class="comando">hostname -I        # muestra la IP, p. ej. 192.168.1.74</pre>
+<p>En el teléfono, con el mismo wifi: <code>http://192.168.1.74:8000</code>. Sirve para ver la
+app, pero <strong>la cámara y la instalación requieren HTTPS</strong>.</p>
+
+<h3>Publicada (recomendado para el demo)</h3>
+<pre class="comando">https://cervanteserick707-art.github.io/reciclatech/</pre>
+<p>GitHub Pages entrega HTTPS gratuito, así que la cámara funciona en cualquier teléfono y la
+PWA se puede instalar. La app funciona sin conexión después de la primera visita.</p>
+
+<h3>Actualizar la versión publicada</h3>
+<ol class="flujo">
+<li>Editar los archivos.</li>
+<li>Subir <code>CACHE</code> en <code>sw.js</code> (<code>v2</code> → <code>v3</code>).</li>
+<li>Commit y push con GitHub Desktop.</li>
+<li>Esperar 2–3 minutos (caché del CDN de GitHub).</li>
+<li>En el teléfono, abrir y recargar <strong>dos veces</strong>.</li>
+<li>Probar en modo avión.</li>
+</ol>
+
+</section>
+<section id="pruebas" class="seccion-manual">
+<h2><span class="num-seccion">15.</span> Pruebas realizadas</h2>
+
+<table>
+<thead><tr><th>Prueba</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>Sintaxis de los 6 módulos y del service worker</td><td>Correcta con <code>node --check</code></td></tr>
+<tr><td>Las 21 rutas de precarga</td><td>Todas responden 200</td></tr>
+<tr><td>Instalación de la PWA en Android</td><td>Ícono en pantalla de inicio, abre sin barra de direcciones</td></tr>
+<tr><td>Apertura en modo avión</td><td>Las 5 pantallas y los 12 centros cargan desde caché</td></tr>
+<tr><td>Tiles del mapa sin conexión</td><td>No cargan (esperado); los 12 puntos sí</td></tr>
+<tr><td>Cámara en el teléfono por HTTPS</td><td>Funciona</td></tr>
+<tr><td>Cámara en la laptop de desarrollo</td><td>No disponible: el equipo no tiene cámara; la app muestra el aviso y ofrece selección manual</td></tr>
+<tr><td><code>adb reverse</code> por USB</td><td>Se cuelga en este equipo (limitación de la ROM del teléfono)</td></tr>
+<tr><td>Bandera de Chrome para orígenes inseguros</td><td>Ignorada por Chrome 158; se descartó</td></tr>
+<tr><td>Despliegue en GitHub Pages</td><td>22 rutas verificadas, todas 200</td></tr>
+</tbody></table>
+<div class="nota">
+Las pruebas negativas también se documentan: explican por qué el demo se hace sobre una
+configuración concreta y qué alternativas se evaluaron.
+</div>
+
+</section>
+<section id="limites" class="seccion-manual">
+<h2><span class="num-seccion">16.</span> Limitaciones y siguiente etapa</h2>
+
+<h3>Lo que la app no hace (y no finge hacer)</h3>
+<ul>
+<li><strong>No clasifica residuos automáticamente.</strong> La persona confirma el material.
+El modelo queda para la etapa estatal, y solo si acierta al menos 16 de 20 fotos nuevas.</li>
+<li><strong>No conoce precios.</strong> Ninguna fuente los publica; el campo queda en
+<code>null</code> y la interfaz dice “Consultar el precio”.</li>
+<li><strong>No muestra calles sin internet.</strong> Los tiles de OpenStreetMap no se cachean
+por licencia; los puntos y los datos sí funcionan.</li>
+<li><strong>No tiene backend ni cuentas.</strong> No hay sincronización entre dispositivos ni
+comentarios de usuarios.</li>
+<li><strong>No está en Play Store.</strong> Publicar exige 25 USD y, para cuentas personales
+nuevas, 12 testers durante 14 días.</li>
+</ul>
+
+<h3>Qué sigue, en orden</h3>
+<ol class="flujo">
+<li>Visitar los 3 centros que siguen sin verificar y actualizar su estado.</li>
+<li>Obtener precios por kilogramo directamente de cada centro.</li>
+<li>Integrar el clasificador con umbral de confianza y respaldo manual.</li>
+<li>Empaquetar con Capacitor si se decide publicar como app nativa.</li>
+</ol>
+
+</section>
+<section id="glosario" class="seccion-manual">
+<h2><span class="num-seccion">17.</span> Glosario</h2>
+
+<table>
+<thead><tr><th>Término</th><th>Definición</th></tr></thead>
+<tbody>
+<tr><td><strong>PWA</strong></td><td>Aplicación web progresiva: se instala desde el navegador, tiene ícono y funciona sin conexión.</td></tr>
+<tr><td><strong>Service worker</strong></td><td>Script que el navegador ejecuta aparte y que intercepta las peticiones para servirlas desde caché.</td></tr>
+<tr><td><strong>Manifest</strong></td><td>Archivo JSON con el nombre, los íconos y el modo de visualización de la PWA.</td></tr>
+<tr><td><strong>Módulo ES</strong></td><td>Archivo JavaScript con <code>import</code> y <code>export</code>. Requiere HTTP; no funciona con doble clic.</td></tr>
+<tr><td><strong>Contexto seguro</strong></td><td>Origen HTTPS o <code>localhost</code>. La cámara y el service worker solo funcionan ahí.</td></tr>
+<tr><td><strong>Haversine</strong></td><td>Fórmula que calcula la distancia entre dos coordenadas sobre una esfera.</td></tr>
+<tr><td><strong>Tiles</strong></td><td>Las imágenes cuadradas que forman el mapa base.</td></tr>
+<tr><td><strong>DOM</strong></td><td>La representación en memoria de la página que el JavaScript lee y modifica.</td></tr>
+<tr><td><strong>XSS</strong></td><td>Inyección de código en la página. Se evita escapando el texto con <code>esc()</code>.</td></tr>
+</tbody></table>
+
+</section>
+  </main>
+</div>
+
+<footer class="pie">
+  ReciclaTech · Chetumal, Quintana Roo · Código abierto con licencia MIT<br>
+  Generado el 06/12/2026 a partir de los archivos del proyecto.
+</footer>
+
+</body>
+</html>

@@ -262,6 +262,14 @@ a { color: var(--verde-oscuro) }
 }
 .tarjeta__tel { font-size: .85rem; text-decoration: none; font-weight: 600 }
 
+/* Evidencia de verificación: solo aparece en centros verdes. */
+.tarjeta__evidencia {
+  margin: 0 0 .35rem;
+  font-size: .8rem; font-weight: 600;
+  color: var(--verde-oscuro);
+}
+.popup__evidencia { color: #0f7a4d; font-weight: 600 }
+
 .mapa {
   height: clamp(320px, 55vh, 520px);
   border: 1px solid var(--linea); border-radius: 16px;

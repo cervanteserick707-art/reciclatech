@@ -1,6 +1,5 @@
-// directorio.js — PANTALLA "CENTROS DE ACOPIO"
-// Flujo: crearFiltros() → render() → crearTarjeta()
-// render() filtra por material + texto + cercanía y pinta la lista.
+// app.js — COMPORTAMIENTO COMÚN A TODAS LAS PANTALLAS
+// Menú móvil, indicador de conexión, año del pie y registro del service worker.
 const botonMenu = document.querySelector('[data-menu]');
 const nav = document.querySelector('[data-nav]');
 

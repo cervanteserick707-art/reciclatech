@@ -39,10 +39,9 @@ blockquote { margin: 1rem 0; padding: .8rem 1rem; background: var(--suave);
 blockquote p { margin: 0 }
 .toc { background: var(--suave); border: 1px solid var(--linea); border-radius: 14px;
   padding: 1rem 1.2rem; margin: 1.5rem 0 }
-.toc h2 { border: 0; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em;
-  color: var(--gris); margin: 0 0 .5rem; padding: 0 }
-.toc ul { margin: 0; padding-left: 1.1rem }
+.toc > ul { margin: 0; padding-left: 1.1rem }
 .toc a { text-decoration: none }
+.toc ul ul { display: none }
 .aviso-final { margin: 2rem 0 0; padding: 1rem 1.1rem; background: #fff8e9;
   border-left: 4px solid var(--ambar); border-radius: 6px; font-size: .92rem }
 footer { border-top: 1px solid var(--linea); padding: 1.4rem 1.25rem; text-align: center;
@@ -70,7 +69,6 @@ footer { border-top: 1px solid var(--linea); padding: 1.4rem 1.25rem; text-align
 </header>
 <main class="ancho">
 <div class="toc"><span class="toctitle">Contenido</span><ul>
-<li><a href="#nota-del-modelo-reciclatech-ia-beta">Nota del modelo — ReciclaTech IA (beta)</a><ul>
 <li><a href="#ficha">Ficha</a></li>
 <li><a href="#entrada-y-salida-verificadas-con-onnxruntime">Entrada y salida (verificadas con onnxruntime)</a></li>
 <li><a href="#clases">Clases</a></li>
@@ -83,10 +81,7 @@ footer { border-top: 1px solid var(--linea); padding: 1.4rem 1.25rem; text-align
 <li><a href="#modelos-descartados-y-por-que">Modelos descartados y por qué</a></li>
 <li><a href="#como-actualizar-el-modelo">Cómo actualizar el modelo</a></li>
 </ul>
-</li>
-</ul>
 </div>
-<h1 id="nota-del-modelo-reciclatech-ia-beta">Nota del modelo — ReciclaTech IA (beta)</h1>
 <p>Documento técnico de la IA de <code>escanear-ia.html</code>. Los valores están verificados
 contra los archivos reales del repositorio, no contra la documentación del autor.</p>
 <h2 id="ficha">Ficha</h2>
@@ -287,11 +282,17 @@ pero <strong>no cubre los nueve materiales</strong>.</p>
 <li>Abrir <code>escanear-ia.html</code>.</li>
 <li>Activar cámara, centrar una botella de plástico y tomar la foto.</li>
 <li>Pulsar «Analizar con IA (beta)».</li>
-<li>Verificar: caja verde sobre el residuo, sugerencia con porcentaje y chip
-   «Plástico rígido» preseleccionado.</li>
-<li>Repetir con un objeto que <strong>no</strong> sea residuo (una mano, la mesa).
-   Debe responder «No detecté un residuo claro».</li>
-<li>Activar el modo avión y repetir: debe seguir funcionando tras la primera carga.</li>
+<li>
+<p>Verificar: caja verde sobre el residuo, sugerencia con porcentaje y chip
+   «Plástico rígido» preseleccionado.</p>
+</li>
+<li>
+<p>Repetir con un objeto que <strong>no</strong> sea residuo (una mano, la mesa).
+   Debe responder «No detecté un residuo claro».</p>
+</li>
+<li>
+<p>Activar el modo avión y repetir: debe seguir funcionando tras la primera carga.</p>
+</li>
 </ol>
 <h2 id="modelos-descartados-y-por-que">Modelos descartados y por qué</h2>
 <table>

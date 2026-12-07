@@ -39,10 +39,9 @@ blockquote { margin: 1rem 0; padding: .8rem 1rem; background: var(--suave);
 blockquote p { margin: 0 }
 .toc { background: var(--suave); border: 1px solid var(--linea); border-radius: 14px;
   padding: 1rem 1.2rem; margin: 1.5rem 0 }
-.toc h2 { border: 0; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em;
-  color: var(--gris); margin: 0 0 .5rem; padding: 0 }
-.toc ul { margin: 0; padding-left: 1.1rem }
+.toc > ul { margin: 0; padding-left: 1.1rem }
 .toc a { text-decoration: none }
+.toc ul ul { display: none }
 .aviso-final { margin: 2rem 0 0; padding: 1rem 1.1rem; background: #fff8e9;
   border-left: 4px solid var(--ambar); border-radius: 6px; font-size: .92rem }
 footer { border-top: 1px solid var(--linea); padding: 1.4rem 1.25rem; text-align: center;
@@ -70,17 +69,13 @@ footer { border-top: 1px solid var(--linea); padding: 1.4rem 1.25rem; text-align
 </header>
 <main class="ancho">
 <div class="toc"><span class="toctitle">Contenido</span><ul>
-<li><a href="#bitacora-de-reciclatech">Bitácora de ReciclaTech</a><ul>
 <li><a href="#declaracion-de-uso-de-inteligencia-artificial">Declaración de uso de inteligencia artificial</a></li>
 <li><a href="#2026-11-29-sesion-1-estructura-y-directorio">2026-11-29 · Sesión 1 — Estructura y directorio</a></li>
 <li><a href="#2026-12-02-sesion-2-directorio-real-12-centros">2026-12-02 · Sesión 2 — Directorio real (12 centros)</a></li>
 <li><a href="#2026-12-05-y-2026-12-06-sesion-3-pwa-correccion-del-semaforo-y-publicacion">2026-12-05 y 2026-12-06 · Sesión 3 — PWA, corrección del semáforo y publicación</a></li>
 <li><a href="#plantilla-para-las-siguientes-sesiones">Plantilla para las siguientes sesiones</a></li>
 </ul>
-</li>
-</ul>
 </div>
-<h1 id="bitacora-de-reciclatech">Bitácora de ReciclaTech</h1>
 <p>Registro de lo que se hizo, por qué y qué falló. Sirve para la defensa del proyecto:
 demuestra proceso, no solo resultado.</p>
 <h2 id="declaracion-de-uso-de-inteligencia-artificial">Declaración de uso de inteligencia artificial</h2>
@@ -95,156 +90,286 @@ de diseño y la responsabilidad sobre los datos son del autor.</p>
 replicarlo.</p>
 <hr />
 <h2 id="2026-11-29-sesion-1-estructura-y-directorio">2026-11-29 · Sesión 1 — Estructura y directorio</h2>
-<p><strong>Qué se hizo</strong>
-- Se revisó la versión 0.1 (<code>_borradores/RECICLA_v0.1.html</code>) y se documentaron 6 errores:
+<p><strong>Qué se hizo</strong></p>
+<ul>
+<li>
+<p>Se revisó la versión 0.1 (<code>_borradores/RECICLA_v0.1.html</code>) y se documentaron 6 errores:
   falta de <code>viewport</code>, <code>fill="var(--x)"</code> en atributos SVG, <code>xmlns</code> incorrecto,
-  <code>display:flex</code> en el logo, logo oscurecido en modo oscuro y duplicación de código.
-- Se creó la estructura de carpetas: <code>css/</code>, <code>js/</code>, <code>js/vendor/</code>, <code>_borradores/</code>.
-- Se migró el logo SVG al navbar de las 5 páginas y se resolvió el color con una
-  clase (<code>.hoja</code>) en lugar de atributo.
-- Se creó <code>js/datos.js</code> como única fuente de verdad (materiales, centros, Haversine).
-- Se creó <code>directorio.html</code> + <code>js/directorio.js</code> con filtros por material, búsqueda
-  por texto y orden por cercanía usando GPS.
-- Se creó <code>mapa.html</code> + <code>js/mapa.js</code> con Leaflet local (funciona sin CDN).
-- Se creó <code>escanear.html</code> + <code>js/escanear.js</code> con cámara y confirmación manual.</p>
-<p><strong>Decisiones</strong>
-- <strong>Leaflet en lugar de Google Maps</strong> para el mapa base: Google no permite uso offline
-  ni cacheo de tiles. Se conserva Google Maps solo para "Cómo llegar" (deep link, sin API key).
-- <strong>IA en modo manual</strong>: no hay dataset de imágenes, así que el prototipo no afirma
-  clasificar; la persona confirma el material. El modelo queda para la etapa estatal.
-- <strong>Datos de ejemplo marcados</strong>: los centros llevan <code>esEjemplo: true</code> y <code>estado: 'pendiente'</code>.
+  <code>display:flex</code> en el logo, logo oscurecido en modo oscuro y duplicación de código.</p>
+</li>
+<li>
+<p>Se creó la estructura de carpetas: <code>css/</code>, <code>js/</code>, <code>js/vendor/</code>, <code>_borradores/</code>.</p>
+</li>
+<li>
+<p>Se migró el logo SVG al navbar de las 5 páginas y se resolvió el color con una
+  clase (<code>.hoja</code>) en lugar de atributo.</p>
+</li>
+<li>
+<p>Se creó <code>js/datos.js</code> como única fuente de verdad (materiales, centros, Haversine).</p>
+</li>
+<li>
+<p>Se creó <code>directorio.html</code> + <code>js/directorio.js</code> con filtros por material, búsqueda
+  por texto y orden por cercanía usando GPS.</p>
+</li>
+<li>
+<p>Se creó <code>mapa.html</code> + <code>js/mapa.js</code> con Leaflet local (funciona sin CDN).</p>
+</li>
+<li>Se creó <code>escanear.html</code> + <code>js/escanear.js</code> con cámara y confirmación manual.</li>
+</ul>
+<p><strong>Decisiones</strong></p>
+<ul>
+<li>
+<p><strong>Leaflet en lugar de Google Maps</strong> para el mapa base: Google no permite uso offline
+  ni cacheo de tiles. Se conserva Google Maps solo para "Cómo llegar" (deep link, sin API key).</p>
+</li>
+<li>
+<p><strong>IA en modo manual</strong>: no hay dataset de imágenes, así que el prototipo no afirma
+  clasificar; la persona confirma el material. El modelo queda para la etapa estatal.</p>
+</li>
+<li>
+<p><strong>Datos de ejemplo marcados</strong>: los centros llevan <code>esEjemplo: true</code> y <code>estado: 'pendiente'</code>.
   No se inventaron precios: van en <code>null</code> → la interfaz muestra "Consultar el precio".</p>
-<p><strong>Qué falló / se corrigió</strong>
-- <code>var()</code> no se resuelve en atributos de presentación SVG → se movió a CSS.
-- Sin <code>viewport</code> el móvil usaba un lienzo de 980 px → texto diminuto.
-- <code>RECICLA.HTML</code> en mayúsculas habría dado 404 en servidores Linux.</p>
-<p><strong>Pendiente</strong>
-- Levantamiento de campo (mínimo 6 centros verificados).
-- Service worker + manifest para instalación offline.
-- Modelo de imágenes (Teachable Machine) para la siguiente etapa.</p>
+</li>
+</ul>
+<p><strong>Qué falló / se corrigió</strong></p>
+<ul>
+<li><code>var()</code> no se resuelve en atributos de presentación SVG → se movió a CSS.</li>
+<li>Sin <code>viewport</code> el móvil usaba un lienzo de 980 px → texto diminuto.</li>
+<li><code>RECICLA.HTML</code> en mayúsculas habría dado 404 en servidores Linux.</li>
+</ul>
+<p><strong>Pendiente</strong></p>
+<ul>
+<li>Levantamiento de campo (mínimo 6 centros verificados).</li>
+<li>Service worker + manifest para instalación offline.</li>
+<li>Modelo de imágenes (Teachable Machine) para la siguiente etapa.</li>
+</ul>
 <hr />
 <h2 id="2026-12-02-sesion-2-directorio-real-12-centros">2026-12-02 · Sesión 2 — Directorio real (12 centros)</h2>
-<p><strong>Qué se hizo</strong>
-- Se incorporó el "Directorio de centros de acopio de Chetumal" (consulta 02/12/2026)
-  con <strong>12 fichas reales</strong>, coordenadas incluidas.
-- Catálogo de materiales ampliado de 5 a 9: PET, lata/aluminio, cartón, papel, vidrio,
-  metales, plástico rígido, electrónicos y tapas.
-- Nuevo estado de datos: <code>verificado</code> · <code>no-verificado</code> · <code>itinerante</code>, visible en
-  tarjeta y en el color del marcador (verde / ámbar / azul).
-- Campo <code>nota</code> visible para inconsistencias entre fuentes (La Chatarra, Recicladora
-  del Sureste, Centro Industrial de Reciclaje del Sur).
-- Los 12 centros se describen como "compradores sin registro SEMA publicado".</p>
-<p><strong>Hallazgos del levantamiento</strong>
-- El padrón público de SEMA no tiene <strong>ningún</strong> centro en Chetumal: sus 15 registros
-  están en Cancún, Tulum e Isla Mujeres.
-- <strong>Ningún</strong> centro del directorio registra vidrio ni tapas plásticas. Se muestra
-  como vacío explícito, no se disimula.
-- Ningún precio está publicado en las fuentes: todos quedan en <code>null</code>.</p>
-<p><strong>Pendiente</strong>
-- Llamar a 3 centros y confirmar horario, materiales y precio.
-- Service worker + manifest.
-- Modelo de imágenes.</p>
+<p><strong>Qué se hizo</strong></p>
+<ul>
+<li>
+<p>Se incorporó el "Directorio de centros de acopio de Chetumal" (consulta 02/12/2026)
+  con <strong>12 fichas reales</strong>, coordenadas incluidas.</p>
+</li>
+<li>
+<p>Catálogo de materiales ampliado de 5 a 9: PET, lata/aluminio, cartón, papel, vidrio,
+  metales, plástico rígido, electrónicos y tapas.</p>
+</li>
+<li>
+<p>Nuevo estado de datos: <code>verificado</code> · <code>no-verificado</code> · <code>itinerante</code>, visible en
+  tarjeta y en el color del marcador (verde / ámbar / azul).</p>
+</li>
+<li>
+<p>Campo <code>nota</code> visible para inconsistencias entre fuentes (La Chatarra, Recicladora
+  del Sureste, Centro Industrial de Reciclaje del Sur).</p>
+</li>
+<li>
+<p>Los 12 centros se describen como "compradores sin registro SEMA publicado".</p>
+</li>
+</ul>
+<p><strong>Hallazgos del levantamiento</strong></p>
+<ul>
+<li>
+<p>El padrón público de SEMA no tiene <strong>ningún</strong> centro en Chetumal: sus 15 registros
+  están en Cancún, Tulum e Isla Mujeres.</p>
+</li>
+<li>
+<p><strong>Ningún</strong> centro del directorio registra vidrio ni tapas plásticas. Se muestra
+  como vacío explícito, no se disimula.</p>
+</li>
+<li>
+<p>Ningún precio está publicado en las fuentes: todos quedan en <code>null</code>.</p>
+</li>
+</ul>
+<p><strong>Pendiente</strong></p>
+<ul>
+<li>Llamar a 3 centros y confirmar horario, materiales y precio.</li>
+<li>Service worker + manifest.</li>
+<li>Modelo de imágenes.</li>
+</ul>
 <hr />
 <h2 id="2026-12-05-y-2026-12-06-sesion-3-pwa-correccion-del-semaforo-y-publicacion">2026-12-05 y 2026-12-06 · Sesión 3 — PWA, corrección del semáforo y publicación</h2>
-<p><strong>Qué se hizo</strong>
-- Se corrigió un error de credibilidad en el semáforo de estados:
-  - <code>'no-verificado'</code> tenía <code>visible: true</code> cambiado a <code>false</code> en <code>ESTADOS</code>, lo que
-    ocultaba la insignia "Sin verificar" en 10 tarjetas.
-  - El respaldo de color en <code>iconoDe()</code> era <code>#0f7a4d</code> (verde), así que todo estado
+<p><strong>Qué se hizo</strong></p>
+<ul>
+<li>Se corrigió un error de credibilidad en el semáforo de estados:</li>
+<li>
+<p><code>'no-verificado'</code> tenía <code>visible: true</code> cambiado a <code>false</code> en <code>ESTADOS</code>, lo que
+    ocultaba la insignia "Sin verificar" en 10 tarjetas.</p>
+</li>
+<li>
+<p>El respaldo de color en <code>iconoDe()</code> era <code>#0f7a4d</code> (verde), así que todo estado
     desconocido se pintaba como verificado. Ahora el respaldo es ámbar (<code>#d08a00</code>) y
-    <code>'no-verificado'</code> tiene su propio color.
-  - Regla adoptada: <strong>un dato desconocido nunca debe parecer verificado.</strong>
-- Se creó un respaldo completo del proyecto en <code>VSCODE_respaldo_05dic/</code> antes de tocar nada.
-- Se refactorizaron utilidades compartidas en <code>js/utils.js</code>: <code>esc</code>, <code>normalizar</code>,
-  <code>tieneCoordenadas</code> y la nueva <code>evidencia</code>.
-- Se añadió <code>evidencia(centro)</code>: devuelve la fecha y el método de verificación <strong>solo</strong>
-  si el centro está en estado <code>verificado</code>. Así ningún centro ámbar muestra una fecha.
-- Se muestra la evidencia en la tarjeta del directorio (<code>tarjeta__evidencia</code>) y en el
-  popup del mapa (<code>popup__evidencia</code>).
-- Se agregó la PWA completa: <code>manifest.json</code>, <code>sw.js</code> e íconos de 192 y 512 px.
-- Se enlazó el manifest y el <code>apple-touch-icon</code> en las cinco páginas.
-- Se verificó la precarga del service worker: <strong>21 rutas, todas con respuesta 200</strong>.
-- Se publicó la app en GitHub Pages (HTTPS):
-  <code>https://cervanteserick707-art.github.io/reciclatech/</code>
-- Se comprobó el despliegue desde fuera: <strong>22 rutas, todas 200</strong> (5 HTML, manifest,
-  service worker, CSS, 6 módulos JS, Leaflet, sus imágenes y los 2 íconos).
-- Se instaló la PWA en un teléfono Android y se comprobó que abre en <strong>modo avión</strong>,
-  sin wifi ni datos.
-- Se actualizó <code>CACHE</code> a <code>reciclatech-v2</code> para forzar la actualización del caché.</p>
-<p><strong>Verificación de campo</strong>
-- Se verificaron <strong>7 centros en persona</strong>: Los Inge's, Recuperadora de Cartón del
+    <code>'no-verificado'</code> tiene su propio color.</p>
+</li>
+<li>
+<p>Regla adoptada: <strong>un dato desconocido nunca debe parecer verificado.</strong></p>
+</li>
+<li>Se creó un respaldo completo del proyecto en <code>VSCODE_respaldo_05dic/</code> antes de tocar nada.</li>
+<li>
+<p>Se refactorizaron utilidades compartidas en <code>js/utils.js</code>: <code>esc</code>, <code>normalizar</code>,
+  <code>tieneCoordenadas</code> y la nueva <code>evidencia</code>.</p>
+</li>
+<li>
+<p>Se añadió <code>evidencia(centro)</code>: devuelve la fecha y el método de verificación <strong>solo</strong>
+  si el centro está en estado <code>verificado</code>. Así ningún centro ámbar muestra una fecha.</p>
+</li>
+<li>
+<p>Se muestra la evidencia en la tarjeta del directorio (<code>tarjeta__evidencia</code>) y en el
+  popup del mapa (<code>popup__evidencia</code>).</p>
+</li>
+<li>
+<p>Se agregó la PWA completa: <code>manifest.json</code>, <code>sw.js</code> e íconos de 192 y 512 px.</p>
+</li>
+<li>Se enlazó el manifest y el <code>apple-touch-icon</code> en las cinco páginas.</li>
+<li>Se verificó la precarga del service worker: <strong>21 rutas, todas con respuesta 200</strong>.</li>
+<li>
+<p>Se publicó la app en GitHub Pages (HTTPS):
+  <code>https://cervanteserick707-art.github.io/reciclatech/</code></p>
+</li>
+<li>
+<p>Se comprobó el despliegue desde fuera: <strong>22 rutas, todas 200</strong> (5 HTML, manifest,
+  service worker, CSS, 6 módulos JS, Leaflet, sus imágenes y los 2 íconos).</p>
+</li>
+<li>
+<p>Se instaló la PWA en un teléfono Android y se comprobó que abre en <strong>modo avión</strong>,
+  sin wifi ni datos.</p>
+</li>
+<li>
+<p>Se actualizó <code>CACHE</code> a <code>reciclatech-v2</code> para forzar la actualización del caché.</p>
+</li>
+</ul>
+<p><strong>Verificación de campo</strong></p>
+<ul>
+<li>
+<p>Se verificaron <strong>7 centros en persona</strong>: Los Inge's, Recuperadora de Cartón del
   Sureste, Centro de Acopio CHETUMAL, Chatarrería Rogelio, La Chatarra,
-  Recuperadora del Sur y Recicladora Los Peques.
-- Fechas registradas en el campo <code>verificado</code>: <code>2026-12-05</code> (llamadas) y
-  <code>2026-12-06</code> (visitas), con el método usado en cada caso.
-- <strong>3 centros quedan sin verificar</strong>: Los Chinitos 2, Recuperadora del Sureste y
-  Centro Industrial de Reciclaje del Sur. Se dejan en ámbar a propósito.
-- <strong>2 programas itinerantes</strong> permanecen en azul.
-- Ningún precio se publica: todos siguen en <code>null</code> porque ninguna fuente los confirma.</p>
-<p><strong>Decisiones</strong>
-- <strong>PWA en lugar de APK</strong>: instalar desde el navegador resuelve distribución, cámara
-  y funcionamiento sin conexión sin depender de tiendas ni compilación.
-- <strong>GitHub Pages como distribución</strong>: HTTPS gratuito, URL compartible y cámara
-  habilitada en cualquier teléfono (el contexto seguro es requisito de <code>getUserMedia</code>).
-- <strong>No cachear los tiles del mapa</strong>: la licencia de OpenStreetMap no permite descargar
+  Recuperadora del Sur y Recicladora Los Peques.</p>
+</li>
+<li>
+<p>Fechas registradas en el campo <code>verificado</code>: <code>2026-12-05</code> (llamadas) y
+  <code>2026-12-06</code> (visitas), con el método usado en cada caso.</p>
+</li>
+<li>
+<p><strong>3 centros quedan sin verificar</strong>: Los Chinitos 2, Recuperadora del Sureste y
+  Centro Industrial de Reciclaje del Sur. Se dejan en ámbar a propósito.</p>
+</li>
+<li>
+<p><strong>2 programas itinerantes</strong> permanecen en azul.</p>
+</li>
+<li>Ningún precio se publica: todos siguen en <code>null</code> porque ninguna fuente los confirma.</li>
+</ul>
+<p><strong>Decisiones</strong></p>
+<ul>
+<li>
+<p><strong>PWA en lugar de APK</strong>: instalar desde el navegador resuelve distribución, cámara
+  y funcionamiento sin conexión sin depender de tiendas ni compilación.</p>
+</li>
+<li>
+<p><strong>GitHub Pages como distribución</strong>: HTTPS gratuito, URL compartible y cámara
+  habilitada en cualquier teléfono (el contexto seguro es requisito de <code>getUserMedia</code>).</p>
+</li>
+<li>
+<p><strong>No cachear los tiles del mapa</strong>: la licencia de OpenStreetMap no permite descargar
   tiles en bloque. Sin conexión se muestran los 12 puntos sobre fondo gris y se avisa
-  en pantalla.
-- <strong>Play Store se pospone</strong>: cuesta 25 USD y, para cuentas personales nuevas, exige
+  en pantalla.</p>
+</li>
+<li>
+<p><strong>Play Store se pospone</strong>: cuesta 25 USD y, para cuentas personales nuevas, exige
   12 testers durante 14 días antes de publicar. No cabe en el calendario del concurso.</p>
-<p><strong>Qué falló / se corrigió</strong>
-- <code>adb reverse tcp:8000 tcp:8000</code> <strong>se cuelga</strong> en este equipo (<code>exit=124</code>), pese a que
+</li>
+</ul>
+<p><strong>Qué falló / se corrigió</strong></p>
+<ul>
+<li>
+<p><code>adb reverse tcp:8000 tcp:8000</code> <strong>se cuelga</strong> en este equipo (<code>exit=124</code>), pese a que
   <code>adb devices</code> reconoce el teléfono. Se probó reiniciar el servidor de adb y verificar
-  versiones (1.0.41, binario único). Se atribuye a la ROM del teléfono (HyperOS).
-- La bandera <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code> fue ignorada por
-  Chrome 158, incluso tras reiniciar el navegador. Se descartó esa vía.
-- La laptop de desarrollo <strong>no tiene cámara</strong> (<code>/dev/video*</code> no existe). La app mostró
+  versiones (1.0.41, binario único). Se atribuye a la ROM del teléfono (HyperOS).</p>
+</li>
+<li>
+<p>La bandera <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code> fue ignorada por
+  Chrome 158, incluso tras reiniciar el navegador. Se descartó esa vía.</p>
+</li>
+<li>
+<p>La laptop de desarrollo <strong>no tiene cámara</strong> (<code>/dev/video*</code> no existe). La app mostró
   <code>NotFoundError</code> con un mensaje claro y ofreció la selección manual: el manejo de
-  errores funcionó según lo diseñado.
-- Al subir archivos por la web de GitHub, las rutas se aplanaron (los archivos de <code>css/</code>
+  errores funcionó según lo diseñado.</p>
+</li>
+<li>
+<p>Al subir archivos por la web de GitHub, las rutas se aplanaron (los archivos de <code>css/</code>
   y <code>js/</code> quedaron en la raíz). Se corrigió usando GitHub Desktop y verificando que las
   rutas conservaran las diagonales.</p>
-<p><strong>Pruebas registradas</strong>
-- Sintaxis de los 6 módulos y del service worker: <code>node --check</code> sin errores.
-- Instalación de la PWA: ícono en pantalla de inicio, apertura sin barra de direcciones.
-- Modo avión: las 5 pantallas y los 12 centros cargan desde caché.
-- Mapa sin conexión: fondo gris, 12 puntos visibles, aviso en pantalla.
-- Cámara en el teléfono: funciona sobre HTTPS.
-- Tras publicar la actualización: las 9 rutas comprobadas responden 200 y <code>sw.js</code>
-  ya sirve <code>reciclatech-v2</code>.</p>
-<p><strong>Documentación del código</strong>
-- Se generó <code>docs/manual-codigo.html</code> con un script (<code>gen_manual.py</code>) que <strong>lee los
+</li>
+</ul>
+<p><strong>Pruebas registradas</strong></p>
+<ul>
+<li>Sintaxis de los 6 módulos y del service worker: <code>node --check</code> sin errores.</li>
+<li>Instalación de la PWA: ícono en pantalla de inicio, apertura sin barra de direcciones.</li>
+<li>Modo avión: las 5 pantallas y los 12 centros cargan desde caché.</li>
+<li>Mapa sin conexión: fondo gris, 12 puntos visibles, aviso en pantalla.</li>
+<li>Cámara en el teléfono: funciona sobre HTTPS.</li>
+<li>Tras publicar la actualización: las 9 rutas comprobadas responden 200 y <code>sw.js</code>
+  ya sirve <code>reciclatech-v2</code>.</li>
+</ul>
+<p><strong>Documentación del código</strong></p>
+<ul>
+<li>
+<p>Se generó <code>docs/manual-codigo.html</code> con un script (<code>gen_manual.py</code>) que <strong>lee los
   archivos reales</strong> del proyecto. Por eso los números de línea del manual coinciden
-  con el código: si el código cambia, se vuelve a ejecutar el script y se regenera.
-- El manual cubre 17 secciones: arquitectura, mapa de archivos, <code>datos.js</code>, <code>utils.js</code>,
+  con el código: si el código cambia, se vuelve a ejecutar el script y se regenera.</p>
+</li>
+<li>
+<p>El manual cubre 17 secciones: arquitectura, mapa de archivos, <code>datos.js</code>, <code>utils.js</code>,
   <code>app.js</code>, <code>directorio.js</code>, <code>mapa.js</code>, <code>escanear.js</code>, <code>sw.js</code>, <code>manifest.json</code>,
   <code>css/base.css</code>, las 5 páginas HTML, el flujo de una consulta, cómo ejecutarlo, las
-  pruebas, las limitaciones y un glosario.
-- Cada archivo incluye una tabla de bloques con el rango de líneas y su explicación,
-  además del código completo desplegable con numeración.
-- Se publicó junto con la app en
+  pruebas, las limitaciones y un glosario.</p>
+</li>
+<li>
+<p>Cada archivo incluye una tabla de bloques con el rango de líneas y su explicación,
+  además del código completo desplegable con numeración.</p>
+</li>
+<li>
+<p>Se publicó junto con la app en
   <code>https://cervanteserick707-art.github.io/reciclatech/docs/manual-codigo.html</code>.</p>
-<p><strong>Correcciones de la última pasada</strong>
-- <code>MATERIALES</code> incluía un elemento <code>todos</code> y, además, el directorio y el mapa
+</li>
+</ul>
+<p><strong>Correcciones de la última pasada</strong></p>
+<ul>
+<li>
+<p><code>MATERIALES</code> incluía un elemento <code>todos</code> y, además, el directorio y el mapa
   agregaban su propio chip "Todos". Resultado: <strong>dos chips "Todos"</strong> en el directorio
   y un botón "Todos" en el escáner que no correspondía a ningún material y devolvía
   cero centros. Se quitó <code>todos</code> del catálogo; las pantallas que lo necesitan lo
-  agregan por su cuenta. El escáner ahora lista solo los 9 materiales reales.
-- <code>chet-12</code> tenía <code>verificado: 'null'</code> (texto) en lugar de <code>null</code> (valor). Se corrigió:
-  un centro ámbar no puede cargar una cadena que parezca evidencia.
-- <code>chet-11</code> tenía <code>telefono: ''</code>; ahora es <code>null</code>, que es el valor que significa
-  "desconocido" en todo el esquema.
-- <code>js/app.js</code> conservaba el comentario de cabecera de <code>directorio.js</code> (copiado por
-  error). Se reescribió para describir lo que el archivo realmente hace.
-- Se añadió <code>evidencia()</code> en <code>utils.js</code> y se pintó en la tarjeta y en el popup, con
-  estilos propios (<code>tarjeta__evidencia</code>, <code>popup__evidencia</code>).
-- Regla que se deriva de todo esto: <strong>la evidencia se muestra solo si el estado es
+  agregan por su cuenta. El escáner ahora lista solo los 9 materiales reales.</p>
+</li>
+<li>
+<p><code>chet-12</code> tenía <code>verificado: 'null'</code> (texto) en lugar de <code>null</code> (valor). Se corrigió:
+  un centro ámbar no puede cargar una cadena que parezca evidencia.</p>
+</li>
+<li>
+<p><code>chet-11</code> tenía <code>telefono: ''</code>; ahora es <code>null</code>, que es el valor que significa
+  "desconocido" en todo el esquema.</p>
+</li>
+<li>
+<p><code>js/app.js</code> conservaba el comentario de cabecera de <code>directorio.js</code> (copiado por
+  error). Se reescribió para describir lo que el archivo realmente hace.</p>
+</li>
+<li>
+<p>Se añadió <code>evidencia()</code> en <code>utils.js</code> y se pintó en la tarjeta y en el popup, con
+  estilos propios (<code>tarjeta__evidencia</code>, <code>popup__evidencia</code>).</p>
+</li>
+<li>
+<p>Regla que se deriva de todo esto: <strong>la evidencia se muestra solo si el estado es
   <code>verificado</code></strong>. No basta con que el campo tenga texto.</p>
-<p><strong>Pendiente</strong>
-- Ensayo del demo en voz alta, cronometrado (3 veces).
-- Video de respaldo de 60 s con el modo avión visible.
-- Visitar los 3 centros sin verificar y completar precios cuando los confirmen.
-- Integrar el clasificador de imágenes en la etapa estatal, solo si acierta al menos
-  16 de 20 fotografías nuevas.</p>
+</li>
+</ul>
+<p><strong>Pendiente</strong></p>
+<ul>
+<li>Ensayo del demo en voz alta, cronometrado (3 veces).</li>
+<li>Video de respaldo de 60 s con el modo avión visible.</li>
+<li>Visitar los 3 centros sin verificar y completar precios cuando los confirmen.</li>
+<li>Integrar el clasificador de imágenes en la etapa estatal, solo si acierta al menos
+  16 de 20 fotografías nuevas.</li>
+</ul>
 <hr />
 <h2 id="plantilla-para-las-siguientes-sesiones">Plantilla para las siguientes sesiones</h2>
 <pre><code>## AAAA-MM-DD · Sesión N — Título

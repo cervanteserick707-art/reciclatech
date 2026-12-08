@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentación — ReciclaTech</title>
+<style>
+:root {
+  --verde: #0f7a4d; --verde-oscuro: #0a5737; --ambar: #d08a00;
+  --fondo: #fbfdfc; --tinta: #12211c; --gris: #5b6b64;
+  --linea: #dbe5e0; --suave: #eef5f1;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--fondo); color: var(--tinta);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { background: var(--verde); color: #fff; padding: clamp(2.2rem, 5vw, 3.2rem) 1.25rem }
+.ancho { max-width: 900px; margin: 0 auto }
+header h1 { margin: 0 0 .4rem; font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.02em }
+header p { margin: 0; opacity: .92; max-width: 65ch }
+main { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem 4rem }
+.rejilla { display: grid; gap: 1rem }
+@media (min-width: 720px) { .rejilla { grid-template-columns: 1fr 1fr } }
+.tarjeta { border: 1px solid var(--linea); border-radius: 16px; padding: 1.1rem 1.2rem;
+  background: #fff; display: flex; flex-direction: column; gap: .4rem }
+.tarjeta h2 { margin: 0; font-size: 1.1rem }
+.tarjeta p { margin: 0; font-size: .92rem; color: var(--gris) }
+.tarjeta .enlaces { margin-top: .5rem; display: flex; gap: .5rem; flex-wrap: wrap }
+.boton { display: inline-block; padding: .45rem .8rem; border-radius: 999px;
+  text-decoration: none; font-size: .85rem; font-weight: 600;
+  background: var(--verde); color: #fff }
+.boton--fantasma { background: transparent; color: var(--verde-oscuro);
+  border: 1px solid var(--linea) }
+.nota { margin-top: 2rem; padding: .9rem 1rem; background: var(--suave);
+  border-left: 4px solid var(--verde); border-radius: 6px; font-size: .9rem }
+footer { border-top: 1px solid var(--linea); padding: 1.4rem 1.25rem; text-align: center;
+  color: var(--gris); font-size: .85rem }
+@media (prefers-color-scheme: dark) {
+  :root { --fondo: #0f1513; --tinta: #e6efea; --gris: #9fb0a8;
+    --linea: #26332e; --suave: #16211d; }
+  header { background: #0b5c3a }
+  .tarjeta { background: #131c18 }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="ancho">
+    <h1>Documentación de ReciclaTech</h1>
+    <p>Bitácora, ficha técnica del modelo y manual del código. Todo en HTML para
+    consultar y en PDF para imprimir o estudiar.</p>
+  </div>
+</header>
+
+<main>
+  <div class="rejilla">
+
+    <article class="tarjeta">
+      <h2>Bitácora</h2>
+      <p>Qué se hizo cada día, qué falló, cómo se corrigió y qué queda pendiente.
+      Incluye la declaración de uso de IA y una chuleta de consulta rápida.</p>
+      <div class="enlaces">
+        <a class="boton" href="bitacora.html">Ver en HTML</a>
+        <a class="boton boton--fantasma" href="bitacora.pdf">PDF</a>
+      </div>
+    </article>
+
+    <article class="tarjeta">
+      <h2>Nota del modelo de IA</h2>
+      <p>Arquitectura, clases, preprocesado, umbrales, pruebas de aceptación y
+      modelos descartados. Los datos están verificados contra el archivo real.</p>
+      <div class="enlaces">
+        <a class="boton" href="nota-modelo.html">Ver en HTML</a>
+        <a class="boton boton--fantasma" href="nota-modelo.pdf">PDF</a>
+      </div>
+    </article>
+
+    <article class="tarjeta">
+      <h2>Manual del código</h2>
+      <p>Explicación archivo por archivo, con rangos de líneas, decisiones de diseño,
+      pruebas y glosario. El PDF incluye el código completo desplegado.</p>
+      <div class="enlaces">
+        <a class="boton" href="manual-codigo.html">Ver en HTML</a>
+        <a class="boton boton--fantasma" href="manual-codigo.pdf">PDF</a>
+      </div>
+    </article>
+
+    <article class="tarjeta">
+      <h2>La aplicación</h2>
+      <p>El prototipo publicado: directorio, mapa, escáner manual y escáner con IA
+      (beta). Funciona sin conexión después de la primera visita.</p>
+      <div class="enlaces">
+        <a class="boton" href="../index.html">Abrir ReciclaTech</a>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="nota">
+    El desarrollo contó con asistencia de inteligencia artificial. El autor definió el
+    alcance, verificó los centros de acopio en campo, probó el funcionamiento sin
+    conexión y validó cada cambio. El código es abierto con licencia MIT.
+  </p>
+</main>
+
+<footer>
+  ReciclaTech · Chetumal, Quintana Roo · Documentación del proyecto
+</footer>
+
+</body>
+</html>

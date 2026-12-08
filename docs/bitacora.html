@@ -73,6 +73,8 @@ footer { border-top: 1px solid var(--linea); padding: 1.4rem 1.25rem; text-align
 <li><a href="#2026-11-29-sesion-1-estructura-y-directorio">2026-11-29 · Sesión 1 — Estructura y directorio</a></li>
 <li><a href="#2026-12-02-sesion-2-directorio-real-12-centros">2026-12-02 · Sesión 2 — Directorio real (12 centros)</a></li>
 <li><a href="#2026-12-05-y-2026-12-06-sesion-3-pwa-correccion-del-semaforo-y-publicacion">2026-12-05 y 2026-12-06 · Sesión 3 — PWA, corrección del semáforo y publicación</a></li>
+<li><a href="#2026-12-07-sesion-4-escaner-con-ia-beta-revision-y-documentacion">2026-12-07 · Sesión 4 — Escáner con IA (beta), revisión y documentación</a></li>
+<li><a href="#anexo-chuleta-de-consulta-rapida">Anexo · Chuleta de consulta rápida</a></li>
 <li><a href="#plantilla-para-las-siguientes-sesiones">Plantilla para las siguientes sesiones</a></li>
 </ul>
 </div>
@@ -370,6 +372,238 @@ replicarlo.</p>
 <li>Integrar el clasificador de imágenes en la etapa estatal, solo si acierta al menos
   16 de 20 fotografías nuevas.</li>
 </ul>
+<hr />
+<h2 id="2026-12-07-sesion-4-escaner-con-ia-beta-revision-y-documentacion">2026-12-07 · Sesión 4 — Escáner con IA (beta), revisión y documentación</h2>
+<p><strong>Qué se hizo</strong></p>
+<ul>
+<li>
+<p>Se integró un detector de residuos que corre <strong>dentro del dispositivo</strong>:
+  ONNX Runtime Web 1.20.1 (WebAssembly, 1 hilo) y el modelo YOLOv8n <code>trashscan8n</code>
+  (licencia MIT, 12.3 MB) en <code>modelo/basura.onnx</code>.</p>
+</li>
+<li>
+<p>Se creó la pantalla <code>escanear-ia.html</code> + <code>js/escanear-ia.js</code>: cámara → foto →
+  «Analizar con IA» → caja sobre el residuo, sugerencia con porcentaje y
+  confirmación manual → centros que reciben ese material.</p>
+</li>
+<li>
+<p>Se creó <code>js/detector.js</code>: letterbox a 640×640, normalización <code>[0,1]</code>, formato
+  NCHW, umbral de confianza 0.45, NMS por clase con IoU 0.45 y deshacer el
+  letterbox para que las cajas coincidan con la foto.</p>
+</li>
+<li>
+<p>El modelo (12 MB) y el binario WASM (11 MB) <strong>no se precargan</strong>: se guardan en
+  caché la primera vez que se usan. Si fallan, el flujo manual sigue intacto.</p>
+</li>
+<li>
+<p>Se documentó todo en <code>NOTA_MODELO.md</code> y se generaron los HTML de consulta.</p>
+</li>
+</ul>
+<p><strong>Pruebas del detector</strong></p>
+<ul>
+<li>Botella de plástico: <code>plastic</code> 72 % → correcto.</li>
+<li>Latas, cartón y vidrio: sin detección o <code>other</code> rechazado → correcto (no inventa).</li>
+<li>El modelo <strong>cubre 3 de los 9 materiales</strong>; el resto se elige a mano.</li>
+<li>Primera carga: ~23 MB (modelo + runtime). Después queda en caché.</li>
+</ul>
+<p><strong>Decisiones</strong></p>
+<ul>
+<li>
+<p><strong>Mapear <code>plastic</code> → <code>pet</code></strong>: el modelo no distingue PET de plástico rígido, y
+  <code>pet</code> tiene 6 centros frente a 1 de <code>plastico</code>. La interfaz avisa de la ambigüedad
+  y la persona siempre confirma.</p>
+</li>
+<li>
+<p><strong>Inferencia local</strong>: la foto nunca sale del dispositivo. Cumple privacidad,
+  costo cero y funcionamiento sin señal.</p>
+</li>
+<li>
+<p><strong>Beta separada</strong> de <code>escanear.html</code>: si la IA falla, el escáner manual sigue
+  disponible sin cambios.</p>
+</li>
+<li>
+<p><strong>No precargar los 23 MB</strong>: si uno de los dos archivos falla, <code>addAll</code> rompería
+  toda la instalación de la PWA.</p>
+</li>
+</ul>
+<p><strong>Qué falló / se corrigió</strong></p>
+<ul>
+<li>
+<p>Al integrar la IA, <code>sw.js</code> perdió <code>./js/mapa.js</code> de la lista de precarga: en modo
+  avión el mapa cargaba Leaflet pero no pintaba los 12 puntos. Restaurado; ahora
+  son <strong>26 rutas</strong>, todas existentes.</p>
+</li>
+<li>
+<p>La rama local y <code>origin/main</code> <strong>divergieron</strong> (dos commits con el mismo mensaje).
+  Se reconcilió con <code>git reset --soft origin/main</code> y un solo commit; el push entró
+  limpio y sin perder archivos.</p>
+</li>
+<li>
+<p>Existían <strong>dos copias</strong> del proyecto (<code>VSCODE/</code> y <code>VSCODE/reciclatech/</code>) con
+  contenidos distintos. Se sincronizaron para que el servidor local y la versión
+  publicada muestren lo mismo.</p>
+</li>
+<li>
+<p>El README de la copia vieja indicaba <code>estado: 'pendiente'</code>, un estado que no
+  existe. Corregido en la versión publicada.</p>
+</li>
+</ul>
+<p><strong>Documentación</strong></p>
+<ul>
+<li><code>docs/bitacora.html</code> — esta bitácora, con índice y declaración de IA.</li>
+<li><code>docs/nota-modelo.html</code> — ficha técnica del detector.</li>
+<li><code>docs/manual-codigo.html</code> — explicación archivo por archivo, con números de línea.</li>
+<li>Versiones PDF para imprimir o estudiar sin distracciones.</li>
+<li>Declaración de uso de IA en <code>acerca.html</code>, <code>README.md</code>, esta bitácora y el manual.</li>
+</ul>
+<p><strong>Pendiente</strong></p>
+<ul>
+<li>
+<p>Medir la inferencia en el teléfono real y sustituir el «Pendiente» de
+  <code>NOTA_MODELO.md</code> por el tiempo obtenido.</p>
+</li>
+<li>
+<p>Confirmar que la IA sigue funcionando en modo avión después de la primera carga.</p>
+</li>
+<li>Revisar el mapa en modo avión con la versión <code>v4</code> del caché.</li>
+</ul>
+<hr />
+<h2 id="anexo-chuleta-de-consulta-rapida">Anexo · Chuleta de consulta rápida</h2>
+<p><strong>Direcciones</strong></p>
+<table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App publicada</td>
+<td><code>https://cervanteserick707-art.github.io/reciclatech/</code></td>
+</tr>
+<tr>
+<td>Bitácora</td>
+<td><code>.../docs/bitacora.html</code></td>
+</tr>
+<tr>
+<td>Nota del modelo</td>
+<td><code>.../docs/nota-modelo.html</code></td>
+</tr>
+<tr>
+<td>Manual del código</td>
+<td><code>.../docs/manual-codigo.html</code></td>
+</tr>
+<tr>
+<td>Repositorio</td>
+<td><code>https://github.com/cervanteserick707-art/reciclatech</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comandos</strong></p>
+<pre><code class="language-bash"># Ver la app en local (nunca con doble clic)
+cd /home/erik/RECICLA_TECH/VSCODE/reciclatech
+python3 -m http.server 8000
+
+# Publicar un cambio
+cd /home/erik/RECICLA_TECH/VSCODE/reciclatech
+git add -A
+git commit -m &quot;descripcion del cambio&quot;
+git push origin main
+</code></pre>
+<p><strong>Regla de oro del caché</strong></p>
+<p>Cada vez que se edita un archivo <strong>hay que subir <code>CACHE</code> en <code>sw.js</code></strong>
+(<code>v4</code> → <code>v5</code>) antes de publicar. Si no, el teléfono sigue mostrando la versión
+anterior y parece que el cambio no se guardó.</p>
+<p><strong>Datos</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Centros</td>
+<td>12 (7 verdes, 3 ámbar, 2 azules)</td>
+</tr>
+<tr>
+<td>Materiales</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Precios confirmados</td>
+<td>ninguno (<code>null</code> = desconocido, <code>0</code> = gratis)</td>
+</tr>
+<tr>
+<td>Verificación de campo</td>
+<td>6 de diciembre de 2026, antes de la lluvia</td>
+</tr>
+<tr>
+<td>Padrón SEMA en Chetumal</td>
+<td>0 centros registrados</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Archivos clave</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code></td>
+<td>Portada y presentación del problema</td>
+</tr>
+<tr>
+<td><code>directorio.html</code> + <code>js/directorio.js</code></td>
+<td>Lista, filtros, búsqueda y distancia</td>
+</tr>
+<tr>
+<td><code>mapa.html</code> + <code>js/mapa.js</code></td>
+<td>Mapa Leaflet con marcadores por estado</td>
+</tr>
+<tr>
+<td><code>escanear.html</code> + <code>js/escanear.js</code></td>
+<td>Escáner manual</td>
+</tr>
+<tr>
+<td><code>escanear-ia.html</code> + <code>js/escanear-ia.js</code></td>
+<td>Escáner con IA beta</td>
+</tr>
+<tr>
+<td><code>js/detector.js</code></td>
+<td>Modelo ONNX: preprocesado, inferencia y NMS</td>
+</tr>
+<tr>
+<td><code>js/datos.js</code></td>
+<td>Única fuente de verdad (materiales y centros)</td>
+</tr>
+<tr>
+<td><code>js/utils.js</code></td>
+<td>Escapado, normalización, coordenadas y evidencia</td>
+</tr>
+<tr>
+<td><code>sw.js</code></td>
+<td>Service worker: precarga y modo sin conexión</td>
+</tr>
+<tr>
+<td><code>manifest.json</code></td>
+<td>Identidad e instalación de la PWA</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Frases para la defensa</strong></p>
+<ol>
+<li>«En el padrón público de la SEMA no hay un solo centro de acopio en Chetumal.»</li>
+<li>«Verifiqué 7 de 12 centros en persona; los que no visité siguen marcados en ámbar.»</li>
+<li>«La IA corre en el teléfono: la foto nunca sale del dispositivo.»</li>
+<li>«Sin internet la app pierde las calles del mapa, no los datos: degrada a una lista.»</li>
+</ol>
 <hr />
 <h2 id="plantilla-para-las-siguientes-sesiones">Plantilla para las siguientes sesiones</h2>
 <pre><code>## AAAA-MM-DD · Sesión N — Título

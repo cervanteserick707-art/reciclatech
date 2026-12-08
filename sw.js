@@ -2,7 +2,7 @@
 // sw.js — SERVICE WORKER (modo offline)
 // Guarda la app en caché la primera visita y luego sirve desde ahí.
 // Si cambias archivos, sube la versión de CACHE para forzar recarga.
-const CACHE = 'reciclatech-v5';
+const CACHE = 'reciclatech-v6';
 
 const ARCHIVOS = [
   './',
